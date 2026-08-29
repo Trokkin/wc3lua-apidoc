@@ -1,0 +1,139 @@
+
+---@alias float number
+
+---@alias Race
+---| 'commoner' # Commoner
+---| 'creeps' # Creeps
+---| 'critters' # Critters
+---| 'demon' # Demon
+---| 'human' # Human
+---| 'naga' # Naga
+---| 'nightelf' # Nightelf
+---| 'orc' # Orc
+---| 'other' # Other
+---| 'undead' # Undead
+---| 'unknown' # Unknown
+
+---@alias AllowWhenFull
+---| 0 # Never --
+---| 1 # LifeOnly --
+---| 2 # ManaOnly --
+---| 3 # Always --
+
+---@alias StackingType
+---| 0 # Damage --
+---| 1 # Movement --
+---| 2 # AttackRate --
+---| 3 # KillUnit --
+
+---@alias ArmorType
+---| 'normal' # Normal
+---| 'small' # Small
+---| 'medium' # Medium
+---| 'large' # Large
+---| 'fort' # Fortified
+---| 'hero' # Hero
+---| 'divine' # Divine
+---| 'none' # Unarmored
+
+---@alias MovementType
+---| 'foot' # Foot --
+---| 'horse' # Horse --
+---| 'fly' # Fly --
+---| 'hover' # Hover --
+---| 'float' # Float --
+---| 'amph' # Amphipic --
+
+---@alias WeaponType
+---| 'normal' # Normal
+---| 'instant' # Instant
+---| 'artillery' # Artillery
+---| 'aline' # ArtilleryLine
+---| 'missile' # Missile
+---| 'msplash' # MissileSplash
+---| 'mbounce' # MissileBounce
+---| 'mline' # MissileLine
+---| '_' # None
+
+---@alias WeaponSound
+---| 'Nothing' # Nothing
+---| 'AxeMediumChop' # AxeMediumChop
+---| 'MetalHeavyBash' # MetalHeavyBash
+---| 'MetalHeavyChop' # MetalHeavyChop
+---| 'MetalHeavySlice' # MetalHeavySlice
+---| 'MetalLightChop' # MetalLightChop
+---| 'MetalLightSlice' # MetalLightSlice
+---| 'MetalMediumBash' # MetalMediumBash
+---| 'MetalMediumChop' # MetalMediumChop
+---| 'MetalMediumSlice' # MetalMediumSlice
+---| 'RockHeavyBash' # RockHeavyBash
+---| 'WoodHeavyBash' # WoodHeavyBash
+---| 'WoodLightBash' # WoodLightBash
+---| 'WoodMediumBash' # WoodMediumBash
+
+---@alias AttackType
+---| 'unknown' # Unknown
+---| 'normal' # Normal
+---| 'pierce' # Pierce
+---| 'siege' # Siege
+---| 'spells' # Spells
+---| 'chaos' # Chaos
+---| 'magic' # Magic
+---| 'hero' # Hero
+
+---@alias ArmorSoundType
+---| 'Ethereal' # Ethereal --
+---| 'Flesh' # Flesh --
+---| 'Wood' # Wood --
+---| 'Stone' # Stone --
+---| 'Metal' # Metal --
+
+---@alias UpgradeClass
+---| '' # None
+---| 'armor' # Armor
+---| 'artillery' # Artillery
+---| 'melee' # Melee
+---| 'ranged' # Ranged
+---| 'caster' # Caster
+
+---@alias UpgradeEffectType
+---| '' # None
+---| 'rlev' # AbilityLevelBonus
+---| 'rauv' # AddUltravision
+---| 'ratt' # ApplyAttackUpgradeBonus
+---| 'rarm' # ApplyDefenseUpgradeBonus
+---| 'ratx' # AttackDamageBonus
+---| 'radl' # AttackDamageLoss
+---| 'ratd' # AttackDiceBonus
+---| 'ratr' # AttackRangeBonus
+---| 'rats' # AttackSpeedBonus
+---| 'rasd' # AttackSpillDistanceBonus
+---| 'rasr' # AttackSpillRadiusBonus
+---| 'ratc' # AttackTargetCountBonus
+---| 'raud' # AuraDataBonus
+---| 'rart' # DefenseTypeChange
+---| 'renw' # EnableAttacks
+---| 'rroo' # EnableAttacksRooted
+---| 'ruro' # EnableAttacksUprooted
+---| 'rmin' # GoldHarvestBonus
+---| 'rent' # GoldHarvestBonusEntangle
+---| 'rhpx' # HitPointBonus
+---| 'rhpo' # HitPointBonusPercent
+---| 'rhpr' # HitPointRegeneration
+---| 'rlum' # LumberHarvestBonus
+---| 'rmim' # MagicImmunity
+---| 'rmnx' # ManaPointBonus
+---| 'rman' # ManaPointBonusPercent
+---| 'rmnr' # ManaRegeneration
+---| 'rmvx' # MovementSpeedBonus
+---| 'rmov' # MovementspeedBonusPercent
+---| 'rrai' # RaiseDeadDurationBonus
+---| 'rsig' # SightRangeBonus
+---| 'rspi' # SpikedBarricades
+---| 'rtma' # UnitAvailabilityChange
+
+---@alias AttacksEnabled
+---| 0 # None --
+---| 1 # AttackOneOnly --
+---| 2 # AttackTwoOnly --
+---| 3 # Both --
