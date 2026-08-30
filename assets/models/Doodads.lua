@@ -1,5 +1,7 @@
-ModelDoodads = {
-    	aRockArch = "Doodads\\Ashenvale\\Structures\\ARockArch\\ARockArch.mdx",
+---@meta
+Model = Model or {}
+Model.Doodads = {
+	aRockArch = "Doodads\\Ashenvale\\Structures\\ARockArch\\ARockArch.mdx",
 	aRockArch45 = "Doodads\\Ashenvale\\Structures\\ARockArch45\\ARockArch45.mdx",
 	altar1 = "Doodads\\Outland\\Props\\Altar\\Altar.mdx",
 	ancientZiggurat0 = "Doodads\\Northrend\\Structures\\AncientZiggurat\\AncientZiggurat0.mdx",
@@ -1614,4 +1616,5 @@ ModelDoodads = {
 	worldtree = "Doodads\\Ashenvale\\Structures\\Worldtree\\Worldtree.mdx",
 	wyvernCage0 = "Doodads\\Barrens\\Terrain\\WyvernCage\\WyvernCage0.mdx",
 	wyvernCage1 = "Doodads\\Barrens\\Terrain\\WyvernCage\\WyvernCage1.mdx",
+
 }

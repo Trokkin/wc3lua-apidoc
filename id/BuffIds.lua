@@ -1,11 +1,13 @@
-BuffIds = {
+---@meta
+Ids = Ids or {}
+Ids.Buff = {
     acidBomb                     = 'BNab',
     aerialShackles               = 'Bmlt',
     aerialShacklesCaster         = 'Bmlc',
     animateDead                  = 'BUan',
     animateDeadExtra             = 'BUad',
-    antiMagicShell               = 'Bams', -- (Spell cannot target),
-    antiMagicShellExtra          = 'Bam2', -- (Shell absord spell damage),
+    antiMagicShell               = 'Bams', -- (Spell cannot target)
+    antiMagicShellExtra          = 'Bam2', -- (Shell absord spell damage)
     auraofBlight                 = 'Babr',
     avatar                       = 'BHav',
     banish                       = 'BHbn',
@@ -144,8 +146,8 @@ BuffIds = {
     pandarenElemental            = 'BNef',
     parasite                     = 'BNpa',
     parasiteMinion               = 'BNpm',
-    permanentImmolationGreen     = 'BNpi', -- (Neutral Hostile 1),
-    permanentImmolationRed       = 'Bpig', -- (Neutral Hostile 2),
+    permanentImmolationGreen     = 'BNpi', -- (Neutral Hostile 1)
+    permanentImmolationRed       = 'Bpig', -- (Neutral Hostile 2)
     phaseShift                   = 'Bpsh',
     phoenix                      = 'Bphx',
     phoenixFire                  = 'Bpxf',

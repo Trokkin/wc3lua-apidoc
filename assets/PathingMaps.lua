@@ -1,4 +1,5 @@
-PathingMaps = {
+---@meta
+PathingMap = {
     -- Destructable from units/destructabledata.slk
     caveGate1Path = "PathTextures\\CaveGate1Path.tga",
     caveGate2Path = "PathTextures\\CaveGate2Path.tga",

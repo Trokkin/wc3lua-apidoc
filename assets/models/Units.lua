@@ -1,7 +1,9 @@
-ModelUnits = {
-    	abomination1 = "Units\\Undead\\Abomination\\Abomination.mdx",
-	abominationCIN = "Units\\Undead\\AbominationCIN\\AbominationCIN.mdx",
-	abominationCIN_Portrait = "Units\\Undead\\AbominationCIN\\AbominationCIN_Portrait.mdx",
+---@meta
+Model = Model or {}
+Model.Units = {
+	abomination1 = "Units\\Undead\\Abomination\\Abomination.mdx",
+	abominationCIN = "Units\\Undead\\Abomination\\AbominationCIN.mdx",
+	abominationCIN_Portrait = "Units\\Undead\\Abomination\\AbominationCIN_Portrait.mdx",
 	abominationExplosion = "Units\\Undead\\Abomination\\AbominationExplosion.mdx",
 	abomination_Portrait = "Units\\Undead\\Abomination\\Abomination_Portrait.mdx",
 	acolyte1 = "Units\\Undead\\Acolyte\\Acolyte.mdx",
@@ -662,7 +664,7 @@ ModelUnits = {
 	sylvanusWindrunner1 = "Units\\Creeps\\SylvanusWindrunner\\SylvanusWindrunner.mdx",
 	sylvanusWindrunner_Portrait = "Units\\Creeps\\SylvanusWindrunner\\SylvanusWindrunner_Portrait.mdx",
 	tNTBarrel = "Units\\Other\\TNTBarrel\\TNTBarrel.mdx",
-	t_AbominationExplosion = "Units\\Undead\\Abomination\\T_AbominationExplosion.mdx",
+	t_AbominationExplosion = "Units\\Undead\\Abomination\\AbominationExplosion.mdx",
 	tauren = "Units\\Orc\\Tauren\\Tauren.mdx",
 	tauren_Portrait = "Units\\Orc\\Tauren\\Tauren_Portrait.mdx",
 	tempArt = "Units\\Creeps\\TempArt\\TempArt.mdx",
@@ -747,4 +749,5 @@ ModelUnits = {
 	zergling1 = "Units\\Critters\\zergling\\zergling.mdx",
 	zombie = "Units\\Creeps\\Zombie\\Zombie.mdx",
 	zombie_Portrait = "Units\\Creeps\\Zombie\\Zombie_Portrait.mdx",
+
 }

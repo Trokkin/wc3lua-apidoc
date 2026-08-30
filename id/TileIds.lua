@@ -1,4 +1,8 @@
-TileIds = {
+---@meta
+Ids = Ids or {}
+-- ref: https://www.thehelper.net/threads/terrain-type-raw-value.105981/
+
+Ids.Tile = {
 	-- Lordaeron Summer
 	lordaeron_Summer_Dirt = 'Ldrt',
 	lordaeron_Summer_Rough_Dirt = 'Ldro',

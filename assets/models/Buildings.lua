@@ -1,4 +1,6 @@
-ModelBuildings = {
+---@meta
+Model = Model or {}
+Model.Buildings = {
 	altarOfDarkness = "Buildings\\Undead\\AltarOfDarkness\\AltarOfDarkness.mdx",
 	altarOfDepths1 = "buildings\\Naga\\AltarOfDepths\\AltarOfDepths.mdx",
 	altarOfElders = "Buildings\\NightElf\\AltarOfElders\\AltarOfElders.mdx",
@@ -182,4 +184,6 @@ ModelBuildings = {
 	wyvernCage = "Buildings\\Other\\WyvernCage\\WyvernCage.mdx",
 	wyvernCage2 = "Buildings\\Other\\WyvernCage2\\WyvernCage2.mdx",
 	ziggurat1 = "Buildings\\Undead\\Ziggurat\\Ziggurat.mdx",
+
+
 }

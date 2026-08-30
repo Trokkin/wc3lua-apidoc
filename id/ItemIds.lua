@@ -1,4 +1,6 @@
-ItemIds = {
+---@meta
+Ids = Ids or {}
+Ids.Item = {
     alleriasFluteofAccuracy       = 'afac',
     amuletofRecall                = 'amrc',
     amuletofSpellShield           = 'spsh',
@@ -116,7 +118,7 @@ ItemIds = {
     orbofCorruption               = 'ocor',
     orbofDarkness                 = 'odef',
     orbofFire                     = 'ofir',
-    orbofFireNew                  = 'ofr2', -- (Reduce Healing),
+    orbofFireNew                  = 'ofr2', -- (Reduce Healing)
     orbofFrost                    = 'ofro',
     orbofKiljaeden                = 'gldo',
     orbofLightning                = 'olig',
@@ -272,7 +274,7 @@ ItemIds = {
     wandofShadowsight             = 'wshs',
     wandoftheWind                 = 'wcyc',
     warsongBattleDrums            = 'ward',
-    warsongBattleDrums2           = 'war2', -- (Rexxar campaign item),
+    warsongBattleDrums2           = 'war2', -- (Rexxar campaign item)
     wirtsLeg                      = 'wtlg',
     wirtsOtherLeg                 = 'wolg',
 }

@@ -1,5 +1,7 @@
-ModelUI = {
-    	alliance_Exp = "UI\\Glues\\SinglePlayer\\Alliance_Exp\\Alliance_Exp.mdx",
+---@meta
+Model = Model or {}
+Model.UI = {
+	alliance_Exp = "UI\\Glues\\SinglePlayer\\Alliance_Exp\\Alliance_Exp.mdx",
 	ashenvaleBackground = "UI\\Glues\\Loading\\Backgrounds\\Campaigns\\AshenvaleBackground.mdx",
 	ashenvaleExpansionBackground = "UI\\Glues\\Loading\\Backgrounds\\Campaigns\\AshenvaleExpansionBackground.mdx",
 	barrensBackground = "UI\\Glues\\Loading\\Backgrounds\\Campaigns\\BarrensBackground.mdx",
@@ -149,4 +151,5 @@ ModelUI = {
 	waypointFlag = "UI\\Feedback\\WaypointFlags\\WaypointFlag.mdx",
 	waypointFlag1 = "UI\\Feedback\\WaypointFlags\\WaypointFlag.mdx",
 	xpBarConsole = "UI\\Feedback\\XpBar\\XpBarConsole.mdx",
+
 }

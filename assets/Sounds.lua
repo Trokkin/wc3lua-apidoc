@@ -1,4 +1,5 @@
-Sounds = {
+---@meta
+Sound = {
 	a01Garithos01 = "Sound\\Dialogue\\HumanExpCamp\\Human01x\\A01Garithos01.mp3",
 	a01Garithos03 = "Sound\\Dialogue\\HumanExpCamp\\Human01x\\A01Garithos03.mp3",
 	a01Garithos05 = "Sound\\Dialogue\\HumanExpCamp\\Human01x\\A01Garithos05.mp3",
@@ -6367,7 +6368,7 @@ Sounds = {
 	wispYes3 = "Units\\NightElf\\Wisp\\WispYes3.wav",
 	witchDoctorCastAttack1 = "Abilities\\Weapons\\WitchDoctorMissile\\WitchDoctorCastAttack1.wav",
 	witchDoctorDeath = "Units\\Orc\\WitchDoctor\\WitchDoctorDeath.wav",
-	witchDoctorMissileHit = "Abilities\\Weapons\\WitchDoctorMissile\\WitchDoctorMissileHit.wav",
+	witchDoctorMissileHit = "Abilities\\Weapons\\WitchDoctorMissile\\WitchDoctorMissileHit1.wav",
 	witchDoctorMissileHit2 = "Abilities\\Weapons\\WitchDoctorMissile\\WitchDoctorMissileHit2.wav",
 	witchDoctorMissileHit3 = "Abilities\\Weapons\\WitchDoctorMissile\\WitchDoctorMissileHit3.wav",
 	witchDoctorPissed1 = "Units\\Orc\\WitchDoctor\\WitchDoctorPissed1.wav",
@@ -6481,4 +6482,5 @@ Sounds = {
 	zigguratUpgrade = "Buildings\\Undead\\Ziggurat\\ZigguratUpgrade.wav",
 	zigguratWhat = "Buildings\\Undead\\Ziggurat\\ZigguratWhat.wav",
 	zombieDeath1 = "Units\\Creeps\\Zombie\\ZombieDeath1.wav",
+
 }

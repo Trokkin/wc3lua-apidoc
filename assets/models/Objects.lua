@@ -1,4 +1,6 @@
-ModelObjects = {
+---@meta
+Model = Model or {}
+Model.Objects = {
 	battleStandard = "Objects\\InventoryItems\\BattleStandard\\BattleStandard.mdx",
 	battrollBlood = "Objects\\Spawnmodels\\Orc\\OrcBlood\\BattrollBlood.mdx",
 	beastmasterBlood = "Objects\\Spawnmodels\\Other\\BeastmasterBlood\\BeastmasterBlood.mdx",
@@ -113,10 +115,10 @@ ModelObjects = {
 	shimmerweed = "Objects\\InventoryItems\\Shimmerweed\\Shimmerweed.mdx",
 	smallFlameSpawn = "Objects\\Spawnmodels\\Human\\SmallFlameSpawn\\SmallFlameSpawn.mdx",
 	startLocation = "Objects\\StartLocation\\StartLocation.mdx",
-	t_HumanLargeDeathExplode = "Objects\\Spawnmodels\\Human\\HumanLargeDeathExplode\\T_HumanLargeDeathExplode.mdx",
-	t_HumanSmallDeathExplode = "Objects\\Spawnmodels\\Human\\HumanSmallDeathExplode\\T_HumanSmallDeathExplode.mdx",
-	t_OrcLargeDeathExplode = "Objects\\Spawnmodels\\Orc\\OrcLargeDeathExplode\\T_OrcLargeDeathExplode.mdx",
-	t_OrcSmallDeathExplode = "Objects\\Spawnmodels\\Orc\\OrcSmallDeathExplode\\T_OrcSmallDeathExplode.mdx",
+	t_HumanLargeDeathExplode = "Objects\\Spawnmodels\\Human\\HumanLargeDeathExplode\\HumanLargeDeathExplode.mdx",
+	t_HumanSmallDeathExplode = "Objects\\Spawnmodels\\Human\\HumanSmallDeathExplode\\HumanSmallDeathExplode.mdx",
+	t_OrcLargeDeathExplode = "Objects\\Spawnmodels\\Orc\\OrcLargeDeathExplode\\OrcLargeDeathExplode.mdx",
+	t_OrcSmallDeathExplode = "Objects\\Spawnmodels\\Orc\\OrcSmallDeathExplode\\OrcSmallDeathExplode.mdx",
 	thunderLizardEgg1 = "Objects\\InventoryItems\\ThunderLizardEgg\\ThunderLizardEgg.mdx",
 	tome1 = "Objects\\InventoryItems\\tome\\tome.mdx",
 	tomeBlue1 = "Objects\\InventoryItems\\tomeBlue\\tomeBlue.mdx",
@@ -140,4 +142,5 @@ ModelObjects = {
 	undeadCaptureFlag1 = "Objects\\InventoryItems\\UndeadCaptureFlag\\UndeadCaptureFlag.mdx",
 	undeadDissipate = "Objects\\Spawnmodels\\Undead\\UndeadDissipate\\UndeadDissipate.mdx",
 	undeadLargeDeathExplode = "Objects\\Spawnmodels\\Undead\\UndeadLargeDeathExplode\\UndeadLargeDeathExplode.mdx",
+
 }
