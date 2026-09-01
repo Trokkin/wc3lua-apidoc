@@ -148,6 +148,17 @@ bj_CAMPAIGN_INDEX_XN = 5	---@type integer
 bj_CAMPAIGN_INDEX_XH = 6	---@type integer
 bj_CAMPAIGN_INDEX_XU = 7	---@type integer
 bj_CAMPAIGN_INDEX_XO = 8	---@type integer
+---@alias campIndex
+---|0 # bj_CAMPAIGN_INDEX_T
+---|1 # bj_CAMPAIGN_INDEX_H
+---|2 # bj_CAMPAIGN_INDEX_U
+---|3 # bj_CAMPAIGN_INDEX_O
+---|4 # bj_CAMPAIGN_INDEX_N
+---|5 # bj_CAMPAIGN_INDEX_XN
+---|6 # bj_CAMPAIGN_INDEX_XH
+---|7 # bj_CAMPAIGN_INDEX_XU
+---|8 # bj_CAMPAIGN_INDEX_XO
+
 --  Campaign offset constants (for mission indexing)
 bj_CAMPAIGN_OFFSET_T = 0	---@type integer
 bj_CAMPAIGN_OFFSET_H = 1	---@type integer
@@ -267,6 +278,19 @@ bj_CINEMATICINDEX_NOP = 7	---@type integer
 bj_CINEMATICINDEX_NED = 8	---@type integer
 bj_CINEMATICINDEX_XOP = 9	---@type integer
 bj_CINEMATICINDEX_XED = 10	---@type integer
+---@alias cineIndex
+---|0 # bj_CINEMATICINDEX_TOP
+---|1 # bj_CINEMATICINDEX_HOP
+---|2 # bj_CINEMATICINDEX_HED
+---|3 # bj_CINEMATICINDEX_OOP
+---|4 # bj_CINEMATICINDEX_OED
+---|5 # bj_CINEMATICINDEX_UOP
+---|6 # bj_CINEMATICINDEX_UED
+---|7 # bj_CINEMATICINDEX_NOP
+---|8 # bj_CINEMATICINDEX_NED
+---|9 # bj_CINEMATICINDEX_XOP
+---|10 # bj_CINEMATICINDEX_XED
+
 --  Alliance settings
 bj_ALLIANCE_UNALLIED = 0	---@type integer
 bj_ALLIANCE_UNALLIED_VISION = 1	---@type integer
@@ -276,30 +300,70 @@ bj_ALLIANCE_ALLIED_UNITS = 4	---@type integer
 bj_ALLIANCE_ALLIED_ADVUNITS = 5	---@type integer
 bj_ALLIANCE_NEUTRAL = 6	---@type integer
 bj_ALLIANCE_NEUTRAL_VISION = 7	---@type integer
+---@alias allianceState
+---|0 # bj_ALLIANCE_UNALLIED
+---|1 # bj_ALLIANCE_UNALLIED_VISION
+---|2 # bj_ALLIANCE_ALLIED
+---|3 # bj_ALLIANCE_ALLIED_VISION
+---|4 # bj_ALLIANCE_ALLIED_UNITS
+---|5 # bj_ALLIANCE_ALLIED_ADVUNITS
+---|6 # bj_ALLIANCE_NEUTRAL
+---|7 # bj_ALLIANCE_NEUTRAL_VISION
+
 --  Keyboard Event Types
 bj_KEYEVENTTYPE_DEPRESS = 0	---@type integer
 bj_KEYEVENTTYPE_RELEASE = 1	---@type integer
+---@alias keyEventType
+---|0 # bj_KEYEVENTTYPE_DEPRESS
+---|1 # bj_KEYEVENTTYPE_RELEASE
+
 --  Keyboard Event Keys
 bj_KEYEVENTKEY_LEFT = 0	---@type integer
 bj_KEYEVENTKEY_RIGHT = 1	---@type integer
 bj_KEYEVENTKEY_DOWN = 2	---@type integer
 bj_KEYEVENTKEY_UP = 3	---@type integer
+---@alias keyEventKey
+---|0 # bj_KEYEVENTKEY_LEFT
+---|1 # bj_KEYEVENTKEY_RIGHT
+---|2 # bj_KEYEVENTKEY_DOWN
+---|3 # bj_KEYEVENTKEY_UP
+
 --  Mouse Event Types
 bj_MOUSEEVENTTYPE_DOWN = 0	---@type integer
 bj_MOUSEEVENTTYPE_UP = 1	---@type integer
 bj_MOUSEEVENTTYPE_MOVE = 2	---@type integer
+---@alias mouseEvent
+---|0 # bj_MOUSEEVENTTYPE_DOWN
+---|1 # bj_MOUSEEVENTTYPE_UP
+---|2 # bj_MOUSEEVENTTYPE_MOVE
+
 --  Transmission timing methods
 bj_TIMETYPE_ADD = 0	---@type integer
 bj_TIMETYPE_SET = 1	---@type integer
 bj_TIMETYPE_SUB = 2	---@type integer
+---@alias timeType
+---| 0 # bj_TIMETYPE_ADD - If the transmission is extending beyond the sound's length, wait for it to finish, and then wait the additional time.
+---| 1 # bj_TIMETYPE_SET - If we have a static duration wait, just perform the wait.
+---| 2 # bj_TIMETYPE_SUB - If the transmission is cutting off the sound, wait for the sound to be mostly finished.
+
 --  Camera bounds adjustment methods
 bj_CAMERABOUNDS_ADJUST_ADD = 0	---@type integer
 bj_CAMERABOUNDS_ADJUST_SUB = 1	---@type integer
+---@alias boundsAdjust
+---| 0 # bj_CAMERABOUNDS_ADJUST_ADD
+---| 1 # bj_CAMERABOUNDS_ADJUST_SUB
+
 --  Quest creation states
 bj_QUESTTYPE_REQ_DISCOVERED = 0	---@type integer
 bj_QUESTTYPE_REQ_UNDISCOVERED = 1	---@type integer
 bj_QUESTTYPE_OPT_DISCOVERED = 2	---@type integer
 bj_QUESTTYPE_OPT_UNDISCOVERED = 3	---@type integer
+---@alias questState
+---|0 # bj_QUESTTYPE_REQ_DISCOVERED
+---|1 # bj_QUESTTYPE_REQ_UNDISCOVERED
+---|2 # bj_QUESTTYPE_OPT_DISCOVERED
+---|3 # bj_QUESTTYPE_OPT_UNDISCOVERED
+
 --  Quest message types
 bj_QUESTMESSAGE_DISCOVERED = 0	---@type integer
 bj_QUESTMESSAGE_UPDATED = 1	---@type integer
@@ -314,72 +378,176 @@ bj_QUESTMESSAGE_UNITACQUIRED = 9	---@type integer
 bj_QUESTMESSAGE_UNITAVAILABLE = 10	---@type integer
 bj_QUESTMESSAGE_ITEMACQUIRED = 11	---@type integer
 bj_QUESTMESSAGE_WARNING = 12	---@type integer
+---@alias questMsgType
+---|0 # bj_QUESTMESSAGE_DISCOVERED
+---|1 # bj_QUESTMESSAGE_UPDATED
+---|2 # bj_QUESTMESSAGE_COMPLETED
+---|3 # bj_QUESTMESSAGE_FAILED
+---|4 # bj_QUESTMESSAGE_REQUIREMENT
+---|5 # bj_QUESTMESSAGE_MISSIONFAILED
+---|6 # bj_QUESTMESSAGE_ALWAYSHINT
+---|7 # bj_QUESTMESSAGE_HINT
+---|8 # bj_QUESTMESSAGE_SECRET
+---|9 # bj_QUESTMESSAGE_UNITACQUIRED
+---|10 # bj_QUESTMESSAGE_UNITAVAILABLE
+---|11 # bj_QUESTMESSAGE_ITEMACQUIRED
+---|12 # bj_QUESTMESSAGE_WARNING
+
 --  Leaderboard sorting methods
 bj_SORTTYPE_SORTBYVALUE = 0	---@type integer
 bj_SORTTYPE_SORTBYPLAYER = 1	---@type integer
 bj_SORTTYPE_SORTBYLABEL = 2	---@type integer
+---@alias sortType
+---|0 # bj_SORTTYPE_SORTBYVALUE
+---|1 # bj_SORTTYPE_SORTBYPLAYER
+---|2 # bj_SORTTYPE_SORTBYLABEL
+
 --  Cinematic fade filter methods
 bj_CINEFADETYPE_FADEIN = 0	---@type integer
 bj_CINEFADETYPE_FADEOUT = 1	---@type integer
 bj_CINEFADETYPE_FADEOUTIN = 2	---@type integer
+---@alias fadeType
+---| 0 # bj_CINEFADETYPE_FADEIN - Fade in from the requested color.
+---| 1 # bj_CINEFADETYPE_FADEOUT - Fade out to the requested color.
+---| 2 # bj_CINEFADETYPE_FADEOUTIN - Fade out to the requested color, and then fade back in from it.
+
 --  Buff removal methods
 bj_REMOVEBUFFS_POSITIVE = 0	---@type integer
 bj_REMOVEBUFFS_NEGATIVE = 1	---@type integer
 bj_REMOVEBUFFS_ALL = 2	---@type integer
 bj_REMOVEBUFFS_NONTLIFE = 3	---@type integer
+---@alias removeBuffs
+---|0 # bj_REMOVEBUFFS_POSITIVE
+---|1 # bj_REMOVEBUFFS_NEGATIVE
+---|2 # bj_REMOVEBUFFS_ALL
+---|3 # bj_REMOVEBUFFS_NONTLIFE
+
 --  Buff properties - polarity
 bj_BUFF_POLARITY_POSITIVE = 0	---@type integer
 bj_BUFF_POLARITY_NEGATIVE = 1	---@type integer
 bj_BUFF_POLARITY_EITHER = 2	---@type integer
+---@alias buffPolarity
+---|0 # bj_BUFF_POLARITY_POSITIVE
+---|1 # bj_BUFF_POLARITY_NEGATIVE
+---|2 # bj_BUFF_POLARITY_EITHER
+
 --  Buff properties - resist type
 bj_BUFF_RESIST_MAGIC = 0	---@type integer
 bj_BUFF_RESIST_PHYSICAL = 1	---@type integer
 bj_BUFF_RESIST_EITHER = 2	---@type integer
 bj_BUFF_RESIST_BOTH = 3	---@type integer
+---@alias buffResist
+---|0 # bj_BUFF_RESIST_MAGIC
+---|1 # bj_BUFF_RESIST_PHYSICAL
+---|2 # bj_BUFF_RESIST_EITHER
+---|3 # bj_BUFF_RESIST_BOTH
+
 --  Hero stats
 bj_HEROSTAT_STR = 0	---@type integer
 bj_HEROSTAT_AGI = 1	---@type integer
 bj_HEROSTAT_INT = 2	---@type integer
+---@alias heroStat
+---|0 # bj_HEROSTAT_STR
+---|1 # bj_HEROSTAT_AGI
+---|2 # bj_HEROSTAT_INT
+
 --  Hero skill point modification methods
 bj_MODIFYMETHOD_ADD = 0	---@type integer
 bj_MODIFYMETHOD_SUB = 1	---@type integer
 bj_MODIFYMETHOD_SET = 2	---@type integer
+---@alias modifyMethod
+---|0 # bj_MODIFYMETHOD_ADD
+---|1 # bj_MODIFYMETHOD_SUB
+---|2 # bj_MODIFYMETHOD_SET
+
 --  Unit state adjustment methods (for replaced units)
 bj_UNIT_STATE_METHOD_ABSOLUTE = 0	---@type integer
 bj_UNIT_STATE_METHOD_RELATIVE = 1	---@type integer
 bj_UNIT_STATE_METHOD_DEFAULTS = 2	---@type integer
 bj_UNIT_STATE_METHOD_MAXIMUM = 3	---@type integer
+---@alias unitStateAdjMethod
+---|0 # bj_UNIT_STATE_METHOD_ABSOLUTE
+---|1 # bj_UNIT_STATE_METHOD_RELATIVE
+---|2 # bj_UNIT_STATE_METHOD_DEFAULTS
+---|3 # bj_UNIT_STATE_METHOD_MAXIMUM
+
 --  Gate operations
 bj_GATEOPERATION_CLOSE = 0	---@type integer
 bj_GATEOPERATION_OPEN = 1	---@type integer
 bj_GATEOPERATION_DESTROY = 2	---@type integer
+---@alias gateOp
+---|0 # bj_GATEOPERATION_CLOSE
+---|1 # bj_GATEOPERATION_OPEN
+---|2 # bj_GATEOPERATION_DESTROY
+
 --  Game cache value types
 bj_GAMECACHE_BOOLEAN = 0	---@type integer
 bj_GAMECACHE_INTEGER = 1	---@type integer
 bj_GAMECACHE_REAL = 2	---@type integer
 bj_GAMECACHE_UNIT = 3	---@type integer
 bj_GAMECACHE_STRING = 4	---@type integer
+---@alias cacheType
+---|0 # bj_GAMECACHE_BOOLEAN
+---|1 # bj_GAMECACHE_INTEGER
+---|2 # bj_GAMECACHE_REAL
+---|3 # bj_GAMECACHE_UNIT
+---|4 # bj_GAMECACHE_STRING
+
 --  Hashtable value types
 bj_HASHTABLE_BOOLEAN = 0	---@type integer
 bj_HASHTABLE_INTEGER = 1	---@type integer
 bj_HASHTABLE_REAL = 2	---@type integer
 bj_HASHTABLE_STRING = 3	---@type integer
 bj_HASHTABLE_HANDLE = 4	---@type integer
+---@alias htType
+---|0 # bj_HASHTABLE_BOOLEAN
+---|1 # bj_HASHTABLE_INTEGER
+---|2 # bj_HASHTABLE_REAL
+---|3 # bj_HASHTABLE_STRING
+---|4 # bj_HASHTABLE_HANDLE
+
 --  Item status types
+---@see IsItemVisible
 bj_ITEM_STATUS_HIDDEN = 0	---@type integer
+---@see IsItemOwned
 bj_ITEM_STATUS_OWNED = 1	---@type integer
+---@see IsItemInvulnerable
 bj_ITEM_STATUS_INVULNERABLE = 2	---@type integer
+---@see IsItemPowerup
 bj_ITEM_STATUS_POWERUP = 3	---@type integer
+---@see IsItemSellable
 bj_ITEM_STATUS_SELLABLE = 4	---@type integer
+---@see IsItemPawnable
 bj_ITEM_STATUS_PAWNABLE = 5	---@type integer
+---@alias itemStatus
+---|0 # bj_ITEM_STATUS_HIDDEN
+---|1 # bj_ITEM_STATUS_OWNED
+---|2 # bj_ITEM_STATUS_INVULNERABLE
+---|3 # bj_ITEM_STATUS_POWERUP
+---|4 # bj_ITEM_STATUS_SELLABLE
+---|5 # bj_ITEM_STATUS_PAWNABLE
+
 --  Itemcode status types
+---@see IsItemIdPawnable
 bj_ITEMCODE_STATUS_POWERUP = 0	---@type integer
+---@see IsItemIdSellable
 bj_ITEMCODE_STATUS_SELLABLE = 1	---@type integer
+---@see IsItemIdPowerup
 bj_ITEMCODE_STATUS_PAWNABLE = 2	---@type integer
+---@alias itemCodeStatus
+---|0 # bj_ITEMCODE_STATUS_POWERUP
+---|1 # bj_ITEMCODE_STATUS_SELLABLE
+---|2 # bj_ITEMCODE_STATUS_PAWNABLE
+
 --  Minimap ping styles
 bj_MINIMAPPINGSTYLE_SIMPLE = 0	---@type integer
 bj_MINIMAPPINGSTYLE_FLASHY = 1	---@type integer
 bj_MINIMAPPINGSTYLE_ATTACK = 2	---@type integer
+---@alias pingStyle
+---|0 # bj_MINIMAPPINGSTYLE_SIMPLE default shape of a rotating circle with 4 arrows pointing inwards and periodically emitting a growing circle that fades out like a pulse. There is also a dot in the center.
+---|1 # bj_MINIMAPPINGSTYLE_FLASHY adds some extra effects
+---|2 # bj_MINIMAPPINGSTYLE_ATTACK is always red
+
 --  Campaign Minimap icon styles
 bj_CAMPPINGSTYLE_PRIMARY = 0	---@type integer
 bj_CAMPPINGSTYLE_PRIMARY_GREEN = 1	---@type integer
@@ -390,11 +558,26 @@ bj_CAMPPINGSTYLE_BOSS = 5	---@type integer
 bj_CAMPPINGSTYLE_CONTROL_ALLY = 6	---@type integer
 bj_CAMPPINGSTYLE_CONTROL_NEUTRAL = 7	---@type integer
 bj_CAMPPINGSTYLE_CONTROL_ENEMY = 8	---@type integer
+---@alias campIconStyle
+---|0 # bj_CAMPPINGSTYLE_PRIMARY
+---|1 # bj_CAMPPINGSTYLE_PRIMARY_GREEN
+---|2 # bj_CAMPPINGSTYLE_PRIMARY_RED
+---|3 # bj_CAMPPINGSTYLE_BONUS
+---|4 # bj_CAMPPINGSTYLE_TURNIN
+---|5 # bj_CAMPPINGSTYLE_BOSS
+---|6 # bj_CAMPPINGSTYLE_CONTROL_ALLY
+---|7 # bj_CAMPPINGSTYLE_CONTROL_NEUTRAL
+---|8 # bj_CAMPPINGSTYLE_CONTROL_ENEMY
+
 --  Corpse creation settings
 bj_CORPSE_MAX_DEATH_TIME = 8.00	---@type number
 --  Corpse creation styles
 bj_CORPSETYPE_FLESH = 0	---@type integer
 bj_CORPSETYPE_BONE = 1	---@type integer
+---@alias corpseCreation
+---|0 # bj_CORPSETYPE_FLESH
+---|1 # bj_CORPSETYPE_BONE
+
 --  Elevator pathing-blocker destructable code
 bj_ELEVATOR_BLOCKER_CODE = FourCC('DTep')	---@type integer
 bj_ELEVATOR_CODE01 = FourCC('DTrf')	---@type integer
@@ -405,15 +588,32 @@ bj_ELEVATOR_WALL_TYPE_EAST = 1	---@type integer
 bj_ELEVATOR_WALL_TYPE_NORTH = 2	---@type integer
 bj_ELEVATOR_WALL_TYPE_SOUTH = 3	---@type integer
 bj_ELEVATOR_WALL_TYPE_WEST = 4	---@type integer
+---@alias elevatorWall
+---|0 # bj_ELEVATOR_WALL_TYPE_ALL
+---|1 # bj_ELEVATOR_WALL_TYPE_EAST
+---|2 # bj_ELEVATOR_WALL_TYPE_NORTH
+---|3 # bj_ELEVATOR_WALL_TYPE_SOUTH
+---|4 # bj_ELEVATOR_WALL_TYPE_WEST
+
 -- -----------------------------------------------------------------------
 --  Variables
 --
+
 --  Force predefs
+
+--- 'Nothing - All Players'. Includes unused and neutral players.
+--- Better loop over [ 0; bj_MAX_PLAYER_SLOTS ) to enumerate this force.
 bj_FORCE_ALL_PLAYERS = nil	---@type force
 bj_FORCE_PLAYER = {}	---@type force
 bj_MELEE_MAX_TWINKED_HEROES = 0	---@type integer
+
 --  Map area rects
+
+--- This is the area to which units are restricted.
+--- This area typically extends just beyond the camera bounds.
+---@see GetCameraMargin
 bj_mapInitialPlayableArea = nil	---@type rect
+--- This is the area to which the camera target is restricted at map initialization.
 bj_mapInitialCameraBounds = nil	---@type rect
 --  Utility function vars
 bj_forLoopAIndex = 0	---@type integer
@@ -421,8 +621,8 @@ bj_forLoopBIndex = 0	---@type integer
 bj_forLoopAIndexEnd = 0	---@type integer
 bj_forLoopBIndexEnd = 0	---@type integer
 bj_slotControlReady = false	---@type boolean
-bj_slotControlUsed = {}	---@type boolean
-bj_slotControl = {}	---@type mapcontrol
+bj_slotControlUsed = {}	---@type { [integer]: boolean }
+bj_slotControl = {}	---@type { [integer]: mapControl }
 --  Game started detection vars
 bj_gameStartedTimer = nil	---@type timer
 bj_gameStarted = false	---@type boolean
@@ -460,7 +660,7 @@ bj_stockAllowedPermanent = {}	---@type boolean
 bj_stockAllowedCharged = {}	---@type boolean
 bj_stockAllowedArtifact = {}	---@type boolean
 bj_stockPickedItemLevel = 0	---@type integer
--- bj_stockPickedItemType	---@type itemtype
+-- bj_stockPickedItemType	---@type itemType
 --  Melee vars
 bj_meleeVisibilityTrained = nil	---@type trigger
 bj_meleeVisibilityIsDay = true	---@type boolean
@@ -538,7 +738,7 @@ bj_makeUnitRescuableFlag = true	---@type boolean
 bj_pauseAllUnitsFlag = true	---@type boolean
 bj_enumDestructableCenter = nil	---@type location
 bj_enumDestructableRadius = 0	---@type number
-bj_setPlayerTargetColor = nil	---@type playercolor
+bj_setPlayerTargetColor = nil	---@type playerColor
 bj_isUnitGroupDeadResult = true	---@type boolean
 bj_isUnitGroupEmptyResult = true	---@type boolean
 bj_isUnitGroupInRectResult = true	---@type boolean
@@ -674,9 +874,10 @@ end
 
 -- ===========================================================================
 
+--- 'Math - Min'. <br> "Min(`Value 1`, `Value 2`)"
 ---@param a integer
 ---@param b integer
----@return integer
+---@return integer min
 function IMinBJ(a, b)
 	if (a < b) then
 		return a
@@ -687,9 +888,10 @@ end
 
 -- ===========================================================================
 
+--- 'Math - Max'. <br> "Max(`Value 1`, `Value 2`)"
 ---@param a integer
 ---@param b integer
----@return integer
+---@return integer max
 function IMaxBJ(a, b)
 	if (a < b) then
 		return b
@@ -700,8 +902,10 @@ end
 
 -- ===========================================================================
 
+--- 'Math - Abs'. Calculates the absolute value of a number.
+--- <br> "Abs(`Value`)"
 ---@param a integer
----@return integer
+---@return integer abs
 function IAbsBJ(a)
 	if (a >= 0) then
 		return a
@@ -712,8 +916,11 @@ end
 
 -- ===========================================================================
 
+--- 'Math - Sign'. Calculates the sign of a number.
+--- The sign of a negative number is -1. The sign of a nonnegative number is 1.
+--- <br> "Sign(`Value`)"
 ---@param a integer
----@return integer
+---@return integer sign limits: `1` or `-1`
 function ISignBJ(a)
 	if (a >= 0) then
 		return 1
@@ -732,7 +939,9 @@ end
 
 -- ===========================================================================
 
----@param degrees number
+--- 'Math - Cosine'. The angle specified is expected to be in degrees.
+---@see Cos
+---@param degrees number default: `GetUnitFacing()`
 ---@return number
 function CosBJ(degrees)
 	return Cos(degrees * bj_DEGTORAD)
@@ -748,22 +957,28 @@ end
 
 -- ===========================================================================
 
----@param degrees number
----@return number
+--- 'Math - Arcsine'. The angle returned is in degrees.
+---@see Asin
+---@param degrees number limits: `[-1,1]`
+---@return number `0` for invalid input
 function AsinBJ(degrees)
 	return Asin(degrees) * bj_RADTODEG
 end
 
 -- ===========================================================================
 
----@param degrees number
----@return number
+--- 'Math - Arccosine'. The angle returned is in degrees.
+---@see Acos
+---@param degrees number limits: [-1,1]
+---@return number `0` for invalid input
 function AcosBJ(degrees)
 	return Acos(degrees) * bj_RADTODEG
 end
 
 -- ===========================================================================
 
+--- 'Math - Arctangent (From Angle)'. The angle returned is in degrees.
+---@see Atan
 ---@param degrees number
 ---@return number
 function AtanBJ(degrees)
@@ -772,27 +987,38 @@ end
 
 -- ===========================================================================
 
+--- 'Math - Arctangent (From Deltas)'. The angle returned is in degrees.
+---@see Atan2
+---@see AngleBetweenPoints
 ---@param y number
 ---@param x number
----@return number
+---@return number `0`, if `x=0` and `y=0`
 function Atan2BJ(y, x)
 	return Atan2(y, x) * bj_RADTODEG
 end
 
 -- ===========================================================================
 
----@param locA location
----@param locB location
----@return number
+--- 'Math - Angle Between Points'. Returns the angle of a line from one point to another.
+--- The angle is in degrees counting counter-clockwise from East.
+--- <br> "Angle from `Point` to `Point`"
+---@see Atan2
+---@param locA location default: `GetUnitLoc`
+---@param locB location default: `GetUnitLoc`
+---@return number `0`, if `locA=locB`
 function AngleBetweenPoints(locA, locB)
 	return bj_RADTODEG * Atan2(GetLocationY(locB) - GetLocationY(locA), GetLocationX(locB) - GetLocationX(locA))
 end
 
 -- ===========================================================================
 
----@param locA location
----@param locB location
+--- 'Math - Distance Between Points'.
+--- Returns the Euclidean distance between two points, ignoring height.
+--- <br> "Distance between `Point` and `Point`"
+---@param locA location default: `GetUnitLoc`
+---@param locB location default: `GetUnitLoc`
 ---@return number
+---@see SquareRoot
 function DistanceBetweenPoints(locA, locB)
 	local dx = GetLocationX(locB) - GetLocationX(locA)
 	local dy = GetLocationY(locB) - GetLocationY(locA)
@@ -813,39 +1039,51 @@ end
 
 -- ===========================================================================
 
----@return number
+--- 'Math - Random Angle'. This is a random real number in the range of 0 to 360, for use as an angle or a unit facing.
+--- <br> "Random angle"
+---@see GetRandomReal
+---@return number degree limits: `[0;360]`
 function GetRandomDirectionDeg()
 	return GetRandomReal(0, 360)
 end
 
 -- ===========================================================================
 
----@return number
+--- 'Math - Random Percentage'. This is a random real number in the range of 0 to 100, for use as a percentage.
+--- <br> "Random percentage"
+---@see GetRandomReal
+---@return number randomPercent limits: `[0;100]`
 function GetRandomPercentageBJ()
 	return GetRandomReal(0, 100)
 end
 
 -- ===========================================================================
 
----@param whichRect rect
----@return location
+--- 'Nothing - Random Point In Region'. <br> "Random point in `Region`"
+---@see RemoveLocation
+---@param whichRect rect default: `GetPlayableMapRect`
+---@return location randomLoc
 function GetRandomLocInRect(whichRect)
 	return Location(GetRandomReal(GetRectMinX(whichRect), GetRectMaxX(whichRect)), GetRandomReal(GetRectMinY(whichRect), GetRectMaxY(whichRect)))
 end
 
 -- ===========================================================================
 
---  Calculate the modulus/remainder of (dividend) divided by (divisor).
---  Examples:  18 mod 5 = 3.  15 mod 5 = 0.  -8 mod 5 = 2.
+--- 'Math - Modulo'. Calculates the modulus/remainder of a division.
+--- Examples: 18 mod 5 = 3. 15 mod 5 = 0. 12 mod 5 = 2. -8 mod 5 = 2.
+--- <br> "`Dividend` mod `Divisor`"
+--- > If the dividend was negative, the above modulus calculation will
+--- > be negative, but within (-divisor..0).  We can add (divisor) to
+--- > shift this result into the desired range of (0..divisor).
 ---@param dividend integer
 ---@param divisor integer
 ---@return integer
 function ModuloInteger(dividend, divisor)
 	local modulus = dividend - (dividend / divisor) * divisor
 
-	--  If the dividend was negative, the above modulus calculation will
-	--  be negative, but within (-divisor..0).  We can add (divisor) to
-	--  shift this result into the desired range of (0..divisor).
+    --  If the dividend was negative, the above modulus calculation will
+    --  be negative, but within (-divisor..0).  We can add (divisor) to
+    --  shift this result into the desired range of (0..divisor).
 	if (modulus < 0) then
 		modulus = modulus + divisor
 	end
@@ -855,8 +1093,12 @@ end
 
 -- ===========================================================================
 
---  Calculate the modulus/remainder of (dividend) divided by (divisor).
---  Examples:  13.000 mod 2.500 = 0.500.  -6.000 mod 2.500 = 1.500.
+--- 'Math - Modulo'. Calculates the modulus/remainder of a division.
+--- Examples: 13.000 mod 2.500 = 0.500. 9.0 mod 2.5 = 1.5. -6.000 mod 2.500 = 1.500.
+--- <br> "`Dividend` mod `Divisor`"
+--- > If the dividend was negative, the above modulus calculation will
+--- > be negative, but within (-divisor..0).  We can add (divisor) to
+--- > shift this result into the desired range of (0..divisor).
 ---@param dividend number
 ---@param divisor number
 ---@return number
@@ -875,9 +1117,11 @@ end
 
 -- ===========================================================================
 
----@param loc location
----@param dx number
----@param dy number
+--- 'Nothing - Point With Offset'. The offset values are (X, Y).
+--- <br> "`Point` offset by (`X`, `Y`)"
+---@param loc location default: `GetRectCenter`
+---@param dx number default: `0`
+---@param dy number default: `0`
 ---@return location
 function OffsetLocation(loc, dx, dy)
 	return Location(GetLocationX(loc) + dx, GetLocationY(loc) + dy)
@@ -885,9 +1129,12 @@ end
 
 -- ===========================================================================
 
+--- 'Nothing - Region With Offset'. The offset values are (X, Y).,"."
+--- <br> "`Region` offset by (`X`, `Y`)","."
+---@see OffsetRect
 ---@param r rect
----@param dx number
----@param dy number
+---@param dx number default: `0`
+---@param dy number default: `0`
 ---@return rect
 function OffsetRectBJ(r, dx, dy)
 	return Rect(GetRectMinX(r) + dx, GetRectMinY(r) + dy, GetRectMaxX(r) + dx, GetRectMaxY(r) + dy)
@@ -957,7 +1204,11 @@ end
 
 -- ===========================================================================
 
+--- 'Trigger - Run (Checking Conditions)'.
 --  Runs the trigger's actions if the trigger's conditions evaluate to true.
+--- <br> "Run `Trigger` (checking conditions)"
+---@see TriggerEvaluate
+---@see TriggerExecute
 ---@param trig trigger
 function ConditionalTriggerExecute(trig)
 	if TriggerEvaluate(trig) then
@@ -1024,8 +1275,12 @@ end
 
 -- ===========================================================================
 
---  Searches the queue for a given trigger, returning the index of the
---  trigger within the queue if it is found, or -1 if it is not found.
+--- 'Trigger - Index Of Queued Trigger.'
+--- Searches the queue for a given trigger, returning the index of the
+--- trigger within the queue if it is found, or -1 if it is not found.
+--- <br> "Index of `whichTrigger` in the trigger queue."
+---@see QueuedTriggerAddBJ
+---@see QueuedTriggerRemoveBJ
 ---@param trig trigger
 ---@return integer
 function QueuedTriggerGetIndex(trig)
@@ -1188,6 +1443,11 @@ end
 
 -- ===========================================================================
 
+--- 'Trigger - Trigger Queue Is Empty'. Use 'Trigger - Add To Trigger Queue'
+--- and 'Trigger - Remove From Trigger Queue' to manipulate the trigger queue.
+--- <br> "The trigger queue is empty"
+---@see QueuedTriggerAddBJ
+---@see QueuedTriggerRemoveBJ
 ---@return boolean
 function IsTriggerQueueEmptyBJ()
 	return bj_queuedExecTotal <= 0
@@ -1195,6 +1455,12 @@ end
 
 -- ===========================================================================
 
+--- 'Trigger - Trigger Is Queued'. Use 'Trigger - Add To Trigger Queue' and
+--- 'Trigger - Remove From Trigger Queue' to manipulate the trigger queue.
+--- <br> "`Trigger` is queued"
+---@see QueuedTriggerGetIndex
+---@see QueuedTriggerAddBJ
+---@see QueuedTriggerRemoveBJ
 ---@param trig trigger
 ---@return boolean
 function IsTriggerQueuedBJ(trig)
@@ -1203,7 +1469,9 @@ end
 
 -- ===========================================================================
 
+--- 'For Loop - For Loop Integer A'. <br> "Integer A"
 ---@return integer
+---@see bj_forLoopAIndex
 function GetForLoopIndexA()
 	return bj_forLoopAIndex
 end
@@ -1217,7 +1485,9 @@ end
 
 -- ===========================================================================
 
+--- 'For Loop - For Loop Integer B'. <br> "Integer B"
 ---@return integer
+---@see bj_forLoopBIndex
 function GetForLoopIndexB()
 	return bj_forLoopBIndex
 end
@@ -1231,8 +1501,10 @@ end
 
 -- ===========================================================================
 
---  We can't do game-time waits, so this simulates one by starting a timer
---  and polling until the timer expires.
+--- 'Wait (Game-Time)'. The duration of this wait is specified in game-time seconds.
+--- Simulates game-time wait by starting a timer and polling until it expires.
+--- This is a polled wait, so it may last slightly longer than requested.
+--- <br>"Wait `Time` game-time seconds."
 ---@param duration number
 function PolledWait(duration)
 	local t
@@ -1281,14 +1553,17 @@ end
 
 -- ===========================================================================
 
+--- 'Nothing - Do Nothing'. <br> "Do nothing"
 function DoNothing()
 end
 
 -- ===========================================================================
 
+--- 'Comment - Comment'.
 --  This function does nothing.  WorldEdit should should eventually ignore
 --  CommentString triggers during script generation, but until such a time,
 --  this function will serve as a stub.
+--- <br>"-------- `commentString Text` --------"
 ---@param commentString string
 function CommentString(commentString)
 end
@@ -1304,6 +1579,7 @@ end
 
 -- ===========================================================================
 
+--- 'Condition - And'. <br> "`Condition 1` and `Condition 2`"
 ---@param valueA boolean
 ---@param valueB boolean
 ---@return boolean
@@ -1313,6 +1589,7 @@ end
 
 -- ===========================================================================
 
+--- 'Condition - Or'. <br> "`Condition 1` or `Condition 2`"
 ---@param valueA boolean
 ---@param valueB boolean
 ---@return boolean
@@ -1350,7 +1627,11 @@ end
 
 -- ===========================================================================
 
----@return number
+--- 'Game - Time Of Day'. This is in game time, not real time.
+--- <br> "In-game time of day"
+---@see SetTimeOfDay
+---@see GAME_STATE_TIME_OF_DAY
+---@return number time
 function GetTimeOfDay()
 	return GetFloatGameState(GAME_STATE_TIME_OF_DAY)
 end
@@ -1371,7 +1652,12 @@ end
 
 -- ===========================================================================
 
----@return number
+--- 'Game - Time Of Day Speed'.
+--- This returns the time of day speed as a percentage of the default time of day speed.
+--- <br> "Current time of day speed"
+---@see GetTimeOfDayScale
+---@see GAME_STATE_TIME_OF_DAY
+---@return number timeScale
 function GetTimeOfDayScalePercentBJ()
 	return GetTimeOfDayScale() * 100
 end
@@ -1422,7 +1708,10 @@ end
 
 -- ===========================================================================
 
+--- 'Nothing - Current Camera'. Creates a camera setup matching the current camera.
+--- <br> "Current camera"
 ---@return camerasetup
+---@see CreateCameraSetup
 function GetCurrentCameraSetup()
 	local theCam = CreateCameraSetup()
 	local duration = 0
@@ -1442,10 +1731,13 @@ end
 
 -- ===========================================================================
 
----@param doPan boolean
+--- 'Camera - Apply Camera Object (Timed)'.
+--- <br> "`Apply Method` `Camera Object` for `Player` over `Time` seconds"
+---@see CameraSetupApplyForceDuration
+---@param doPan boolean default: `true`
 ---@param whichSetup camerasetup
----@param whichPlayer player
----@param duration number
+---@param whichPlayer player default: `Player(0)`
+---@param duration number default: `0`, limits: `[0,-)`
 function CameraSetupApplyForPlayer(doPan, whichSetup, whichPlayer, duration)
 	if (GetLocalPlayer() == whichPlayer) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -1455,13 +1747,20 @@ end
 
 -- ===========================================================================
 
----@param doPan boolean
+--- 'Camera - Apply Camera Object (Timed with Ease in/out)'.
+--- Camera will accelerate over the specified ease in time, and decelerate
+--- over the specified ease out time, smooth factor is the ratio between
+--- the Primary coefficient and quadratic coefficient in the velocity equation
+--- <br> "`Apply Method` `Camera Object` for `Player` over `Time` seconds
+--- with ease in time: `Ease In Time` seconds, ease out time: `Ease Out Time` seconds, and smooth factor: `Smooth Factor`"
+---@see BlzCameraSetupApplyForceDurationSmooth
+---@param doPan boolean default: `true`
 ---@param whichSetup camerasetup
----@param whichPlayer player
----@param forcedDuration number
----@param easeInDuration number
----@param easeOutDuration number
----@param smoothFactor number
+---@param whichPlayer player default: `Player(0)`
+---@param forcedDuration number default: `0`, limits: `[0,-)`
+---@param easeInDuration number default: `0`, limits: `[0,-)`
+---@param easeOutDuration number default: `0`, limits: `[0,-)`
+---@param smoothFactor number default: `0`, limits: `[-1,-)`
 function CameraSetupApplyForPlayerSmooth(doPan, whichSetup, whichPlayer, forcedDuration, easeInDuration, easeOutDuration, smoothFactor)
 	if (GetLocalPlayer() == whichPlayer) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -1471,7 +1770,8 @@ end
 
 -- ===========================================================================
 
----@param whichField camerafield
+--- 'Camera - Camera Field Of Camera Object'. <br> "`Camera Field` of `Camera Object`"
+---@param whichField cameraField default: `CAMERA_FIELD_TARGET_DISTANCE `
 ---@param whichSetup camerasetup
 ---@return number
 function CameraSetupGetFieldSwap(whichField, whichSetup)
@@ -1480,8 +1780,10 @@ end
 
 -- ===========================================================================
 
+--- 'Set Camera Field (Timed)'. <br> "Set `Player`'s camera `Field` to `Value` over `Time` seconds."
+---@see SetCameraField
 ---@param whichPlayer player
----@param whichField camerafield
+---@param whichField cameraField
 ---@param value number
 ---@param duration number
 function SetCameraFieldForPlayer(whichPlayer, whichField, value, duration)
@@ -1493,6 +1795,9 @@ end
 
 -- ===========================================================================
 
+--- 'Lock Camera Target To Unit'. The camera target is offset by (X, Y) from the center of the unit's feet.
+--- <br>"Lock camera target for `Player` to `Unit`, offset by (`X`, `Y`) using `Rotation Source`."
+---@see SetCameraTargetController
 ---@param whichPlayer player
 ---@param whichUnit unit
 ---@param xoffset number
@@ -1530,6 +1835,8 @@ end
 
 -- ===========================================================================
 
+--- 'Rotate Camera Around Point'. <br> "Rotate camera `Angle` degrees around `Point` for `Player` over `Time` seconds."
+---@see SetCameraRotateMode
 ---@param degrees number
 ---@param loc location
 ---@param whichPlayer player
@@ -1579,9 +1886,11 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param loc location
----@param duration number
+--- 'Camera - Pan Camera (Timed)'. <br> "Pan camera for `Player` to `Point` over `Time` seconds"
+---@see PanCameraToTimed
+---@param whichPlayer player default: `Player(0)`
+---@param loc location default: `GetRectCenter`
+---@param duration number default: `0`, limits: `[0,-)`
 function PanCameraToTimedLocForPlayer(whichPlayer, loc, duration)
 	if (GetLocalPlayer() == whichPlayer) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -1591,10 +1900,13 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param loc location
----@param zOffset number
----@param duration number
+--- 'Camera - Pan Camera With Interpolated Height (Timed)'. The camera will not drop below the terrain height during its camera path.
+--- <br> "Pan camera for `Player` to `Point` with height `Z` above the terrain over `Time` seconds"
+---@see PanCameraToTimedWithZ
+---@param whichPlayer player default: `Player(0)`
+---@param loc location default: `GetRectCenter`
+---@param zOffset number default: `0`
+---@param duration number default: `0`, limits: `[0,-)`
 function PanCameraToTimedLocWithZForPlayer(whichPlayer, loc, zOffset, duration)
 	if (GetLocalPlayer() == whichPlayer) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -1604,6 +1916,14 @@ end
 
 -- ===========================================================================
 
+--- 'Pan Camera As Necessary (Timed)'.
+--- - If the camera is very far from the destination, it will snap instead of pan.
+--- - If the camera is very close to the destination, the pan request will be skipped.
+---
+--- "Pan camera as necessary for `Player` to `Point` over `Time` seconds."
+---@see PanCameraToTimed
+---@see bj_SMARTPAN_TRESHOLD_PAN
+---@see bj_SMARTPAN_TRESHOLD_SNAP
 ---@param whichPlayer player
 ---@param loc location
 ---@param duration number
@@ -1629,6 +1949,8 @@ end
 
 -- ===========================================================================
 
+--- 'Play Cinematic Camera'. <br> "Run camera for `Player` through `Camera File` cinematic camera."
+---@see SetCinematicCamera
 ---@param whichPlayer player
 ---@param cameraModelFile string
 function SetCinematicCameraForPlayer(whichPlayer, cameraModelFile)
@@ -1640,6 +1962,8 @@ end
 
 -- ===========================================================================
 
+--- 'Reset Game Camera'. <br> "Reset camera for `Player` to standard game-view over `Time` seconds."
+---@see ResetToGameCamera
 ---@param whichPlayer player
 ---@param duration number
 function ResetToGameCameraForPlayer(whichPlayer, duration)
@@ -1651,9 +1975,14 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param magnitude number
----@param velocity number
+--- 'Camera - Sway Camera Source'. This constantly sways the camera source until
+--- it is reset with 'Camera - Reset Game Camera' or 'Camera - Stop Swaying Camera'.
+--- <br> "Sway the camera source for `Player` with magnitude `Magnitude` and velocity `Velocity`"
+---@see CameraSetSourceNoise
+---@see CameraClearNoiseForPlayer
+---@param whichPlayer player default: `Players(0)`
+---@param magnitude number default: `10`
+---@param velocity number default: `0.1`
 function CameraSetSourceNoiseForPlayer(whichPlayer, magnitude, velocity)
 	if (GetLocalPlayer() == whichPlayer) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -1663,9 +1992,14 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param magnitude number
----@param velocity number
+--- 'Camera - Sway Camera Target'. This constantly sways the camera target until
+--- it is reset with 'Camera - Reset Game Camera' or 'Camera - Stop Swaying Camera'.
+--- <br> "Sway the camera target for `Player` with magnitude `Magnitude` and velocity `Velocity`"
+---@see CameraSetTargetNoise
+---@see CameraClearNoiseForPlayer
+---@param whichPlayer player default: `Players(0)`
+---@param magnitude number default: `10`
+---@param velocity number default: `0.1`
 function CameraSetTargetNoiseForPlayer(whichPlayer, magnitude, velocity)
 	if (GetLocalPlayer() == whichPlayer) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -1675,8 +2009,14 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param magnitude number
+--- 'Camera - Shake Camera'. This constantly shakes the camera until it is reset
+--- with 'Camera - Reset Game Camera' or 'Camera - Stop Swaying/Shaking Camera'.
+--- <br> "Shake the camera for `Player` with magnitude `Magnitude`"
+---@see CameraSetTargetNoiseEx
+---@see CameraSetSourceNoiseEx
+---@see CameraClearNoiseForPlayer
+---@param whichPlayer player default: `Player(0)`
+---@param magnitude number default: `3`, limits:  `[0,-)`
 function CameraSetEQNoiseForPlayer(whichPlayer, magnitude)
 	local richter = magnitude
 	if (richter > 5.0) then
@@ -1694,7 +2034,12 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
+--- 'Camera - Stop Swaying/Shaking Camera'. This stops the camera from swaying
+--- after a 'Camera - Sway Camera' or 'Camera - Shake Camera' action is used.
+--- <br> "Stop swaying/shaking the camera for `Player`."
+---@see CameraSetSourceNoise
+---@see CameraSetTargetNoise
+---@param whichPlayer player default: `Player(0)`
 function CameraClearNoiseForPlayer(whichPlayer)
 	if (GetLocalPlayer() == whichPlayer) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -1705,42 +2050,62 @@ end
 
 -- ===========================================================================
 
---  Query the current camera bounds.
---
----@return rect
+--- 'Nothing - Current Camera Bounds'. Query the current bounds of the local player's camera.
+--- This is the area to which the camera target is currently restricted.
+--- <br> "Current camera bounds"
+---@see GetCameraBoundMinX
+---@see GetCameraBoundMinY
+---@see GetCameraBoundMaxX
+---@see GetCameraBoundMaxY
+---@return rect cameraBounds
 function GetCurrentCameraBoundsMapRectBJ()
 	return Rect(GetCameraBoundMinX(), GetCameraBoundMinY(), GetCameraBoundMaxX(), GetCameraBoundMaxY())
 end
 
 -- ===========================================================================
 
---  Query the initial camera bounds, as defined at map init.
---
----@return rect
+--- 'Nothing - Initial Camera Bounds'. Query the initial camera bounds, as defined at map init.
+--- This is the area to which the camera target is restricted at map initialization.
+--- <br> "Initial camera bounds"
+---@see GetCurrentCameraBoundsMapRectBJ
+---@see bj_mapInitialCameraBounds
+---@return rect bj_mapInitialCameraBounds
 function GetCameraBoundsMapRect()
 	return bj_mapInitialCameraBounds
 end
 
 -- ===========================================================================
 
---  Query the playable map area, as defined at map init.
---
----@return rect
+--- 'Nothing - Playable Map Area'. Query the playable map area, as defined at map init.
+--- This is the area to which units are restricted.
+--- This area typically extends just beyond the camera bounds.
+--- <br> "Playable map area"
+---@see GetCurrentCameraBoundsMapRectBJ the Camera Bounds rect
+---@see GetCameraMargin increased by the Camera margins
+---@see bj_mapInitialPlayableArea
+---@return rect bj_mapInitialPlayableArea
 function GetPlayableMapRect()
 	return bj_mapInitialPlayableArea
 end
 
 -- ===========================================================================
 
---  Query the entire map area, as defined at map init.
---
+--- 'Nothing - Entire Map'. Query the entire map area, as defined at map init.
+--- This is the entire map, including areas which cannot normally be reached by units.
+--- <br> "Entire map"
 ---@return rect
+---@see GetWorldBounds
 function GetEntireMapRect()
 	return GetWorldBounds()
 end
 
 -- ===========================================================================
 
+--- 'Set Camera Bounds'. This restricts the game camera to the specified region.
+--- Changing the camera bounds does not change the scale of the minimap.
+--- This should only be called while the camera is facing north.
+--- <br>"Set the camera bounds to `Region`."
+---@see SetCameraBounds
 ---@param r rect
 function SetCameraBoundsToRect(r)
 	local minX = GetRectMinX(r)
@@ -1752,6 +2117,11 @@ end
 
 -- ===========================================================================
 
+--- 'Set Camera Bounds'. This restricts the game camera to the specified region.
+--- Changing the camera bounds does not change the scale of the minimap.
+--- This should only be called while the camera is facing north.
+--- <br>"Set the camera bounds for `Player` to `Region`."
+---@see SetCameraBoundsToRect
 ---@param whichPlayer player
 ---@param r rect
 function SetCameraBoundsToRectForPlayerBJ(whichPlayer, r)
@@ -1763,11 +2133,14 @@ end
 
 -- ===========================================================================
 
----@param adjustMethod integer
----@param dxWest number
----@param dxEast number
----@param dyNorth number
----@param dySouth number
+--- 'Camera - Extend/Shrink Camera Bounds'. <br> "`Extend/Shrink` the camera bounds
+--- west by `West`, east by `East`, north by `North`, and south by `South`"
+---@see SetCameraBounds
+---@param adjustMethod boundsAdjust default: `0` (add)
+---@param dxWest number default: `0`
+---@param dxEast number default: `0`
+---@param dyNorth number default: `0`
+---@param dySouth number default: `0`
 function AdjustCameraBoundsBJ(adjustMethod, dxWest, dxEast, dyNorth, dySouth)
 	local minX = 0
 	local minY = 0
@@ -1806,12 +2179,16 @@ end
 
 -- ===========================================================================
 
----@param adjustMethod integer
----@param whichPlayer player
----@param dxWest number
----@param dxEast number
----@param dyNorth number
----@param dySouth number
+--- 'Camera - Extend/Shrink Camera Bounds'. <br> "`Extend/Shrink` the camera bounds
+--- for `Player` west by `West`, east by `East`, north by `North`, and south by `South`"
+---@see AdjustCameraBoundsBJ
+---@see SetCameraBounds
+---@param adjustMethod boundsAdjust default: `0` (add)
+---@param whichPlayer player default: `Player(0)`
+---@param dxWest number default: `0`
+---@param dxEast number default: `0`
+---@param dyNorth number default: `0`
+---@param dySouth number default: `0`
 function AdjustCameraBoundsForPlayerBJ(adjustMethod, whichPlayer, dxWest, dxEast, dyNorth, dySouth)
 	if (GetLocalPlayer() == whichPlayer) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -1833,6 +2210,9 @@ end
 
 -- ===========================================================================
 
+--- 'Set Spacebar-Point'. A spacebar-point is a location that the game camera jumps to when the player presses the spacebar.
+--- <br>"Set a spacebar-point for `Player` at `Point`."
+---@see SetCameraQuickPosition
 ---@param whichPlayer player
 ---@param loc location
 function SetCameraQuickPositionLocForPlayer(whichPlayer, loc)
@@ -1851,6 +2231,8 @@ end
 
 -- ===========================================================================
 
+--- 'Stop Camera'. <br> "Stop the camera for `Player`."
+---@see StopCamera
 ---@param whichPlayer player
 function StopCameraForPlayerBJ(whichPlayer)
 	if (GetLocalPlayer() == whichPlayer) then
@@ -1861,6 +2243,8 @@ end
 
 -- ===========================================================================
 
+--- 'Lock Camera Orientation To Unit'. <br> "Lock camera orientation for `Player` to `Unit`, offset by (`X`, `Y`)."
+---@see SetCameraOrientController
 ---@param whichPlayer player
 ---@param whichUnit unit
 ---@param xoffset number
@@ -1874,13 +2258,19 @@ end
 
 -- ===========================================================================
 
----@param factor number
+--- 'Camera - Change Camera Smoothing Factor'. <br> "Change camera smoothing factor to `Factor`"
+--- 'Change Camera Smoothing Factor'. <br> "Change camera smoothing factor to `Factor`."
+---@see CameraSetSmoothingFactor
+---@param factor number default: `1`, limits: `[0,-)`
 function CameraSetSmoothingFactorBJ(factor)
 	CameraSetSmoothingFactor(factor)
 end
 
 -- ===========================================================================
 
+--- 'Camera - Reset Camera Smoothing Factor'. <br> "Reset camera smoothing factor to 0."
+---@see CameraSetSmoothingFactor
+---@see CinematicModeExBJ usage example
 function CameraResetSmoothingFactorBJ()
 	CameraSetSmoothingFactor(0)
 end
@@ -1892,8 +2282,13 @@ end
 
 -- ===========================================================================
 
----@param toForce force
+--- 'Game - Text Message (Auto-Timed)'.
+--- The text is shown for an amount of time that automatically increases with the text length.
+--- Always shows fully opaque text, regardless of alpha value set.
+--- <br> "Display to `Player Group` the text: `Text`"
+---@param toForce force default: `GetPlayersAll`
 ---@param message string
+---@see DisplayTextToPlayer
 function DisplayTextToForce(toForce, message)
 	if (IsPlayerInForce(GetLocalPlayer(), toForce)) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -1903,9 +2298,13 @@ end
 
 -- ===========================================================================
 
----@param toForce force
----@param duration number
+--- 'Game - Text Message (Explicitly Timed)'.
+--- Always shows fully opaque text, regardless of alpha value set.
+--- <br> "Display to `Player Group` for `Time` seconds the text: `Text`"
+---@param toForce force default: `GetPlayersAll`
+---@param duration number default: `30`, limits: `[0,-)`
 ---@param message string
+---@see DisplayTimedTextToPlayer
 function DisplayTimedTextToForce(toForce, duration, message)
 	if (IsPlayerInForce(GetLocalPlayer(), toForce)) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -1915,7 +2314,9 @@ end
 
 -- ===========================================================================
 
----@param toForce force
+--- 'Cinematic - Clear Text Messages'. <br> "Clear the screen of text messages for `Player Group`."
+---@see ClearTextMessages
+---@param toForce force default: `GetPlayersAll()`
 function ClearTextMessagesBJ(toForce)
 	if (IsPlayerInForce(GetLocalPlayer(), toForce)) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -1935,8 +2336,11 @@ function SubStringBJ(source, start, end_)
 	return SubString(source, start - 1, end_)
 end
 
+--- 'Hashtable - Get Handle ID'. Creates a key from a handle for use in the hashtable.
+--- <br> "Key `Handle`."
 ---@param h handle
 ---@return integer
+---@see GetHandleId
 function GetHandleIdBJ(h)
 	return GetHandleId(h)
 end
@@ -1954,6 +2358,9 @@ end
 
 -- ===========================================================================
 
+--- 'Periodic Event'. Creates it's own timer and triggers when it expires.
+--- <br>"Every `Time` seconds of game time."
+---@see TriggerRegisterTimerEventSingle
 ---@param trig trigger
 ---@param timeout number
 ---@return event
@@ -1963,6 +2370,10 @@ end
 
 -- ===========================================================================
 
+--- 'Time Elapsed'. Creates it's own timer and triggers when it expires.
+--- <br>"Elapsed game time is `Time` seconds."
+---@see TriggerRegisterTimerEvent
+---@see TriggerRegisterTimerEventPeriodic
 ---@param trig trigger
 ---@param timeout number
 ---@return event
@@ -1972,6 +2383,10 @@ end
 
 -- ===========================================================================
 
+--- 'Timer Expires'. A timer expires when it reaches 0. Repeating timers expire every time they reach 0.
+--- Use 'Event Response - Expiring Timer' to refer to the timer that is expiring.
+--- <br>"`Timer` expires"
+---@see TriggerRegisterTimerExpireEvent
 ---@param trig trigger
 ---@param t timer
 ---@return event
@@ -1981,9 +2396,12 @@ end
 
 -- ===========================================================================
 
+--- 'Player-Owned Unit Event'. <br> "A unit owned by `Player` `Event`."
+---@see TriggerRegisterPlayerUnitEvent
+---@see ConvertPlayerUnitEvent
 ---@param trig trigger
 ---@param whichPlayer player
----@param whichEvent playerunitevent
+---@param whichEvent playerUnitEvent
 ---@return event
 function TriggerRegisterPlayerUnitEventSimple(trig, whichPlayer, whichEvent)
 	return TriggerRegisterPlayerUnitEvent(trig, whichPlayer, whichEvent, nil)
@@ -1991,8 +2409,11 @@ end
 
 -- ===========================================================================
 
+--- 'Generic Unit Event'. <br> "A unit `Event`."
+---@see TriggerRegisterPlayerUnitEvent
+---@see ConvertPlayerUnitEvent
 ---@param trig trigger
----@param whichEvent playerunitevent
+---@param whichEvent playerUnitEvent
 function TriggerRegisterAnyUnitEventBJ(trig, whichEvent)
 	local index
 
@@ -2007,6 +2428,10 @@ end
 
 -- ===========================================================================
 
+--- 'Selection Event'. Use 'Event Response - Triggering Unit' to refer to the unit being selected or deselected.
+--- <br>"`Player` `Selects/Deselects` a unit"
+---@see EVENT_PLAYER_UNIT_SELECTED
+---@see EVENT_PLAYER_UNIT_DESELECTED
 ---@param trig trigger
 ---@param whichPlayer player
 ---@param selected boolean
@@ -2021,10 +2446,11 @@ end
 
 -- ===========================================================================
 
+--- 'Keyboard Event'. <br> "`Player` `Presses/Releases` the `Key` key"
 ---@param trig trigger
 ---@param whichPlayer player
----@param keType integer
----@param keKey integer
+---@param keType keyEventType
+---@param keKey keyEventKey
 ---@return event
 function TriggerRegisterPlayerKeyEventBJ(trig, whichPlayer, keType, keKey)
 	if (keType == bj_KEYEVENTTYPE_DEPRESS) then
@@ -2065,7 +2491,7 @@ end
 
 ---@param trig trigger
 ---@param whichPlayer player
----@param meType integer
+---@param meType mouseEvent
 ---@return event
 function TriggerRegisterPlayerMouseEventBJ(trig, whichPlayer, meType)
 	if (meType == bj_MOUSEEVENTTYPE_DOWN) then
@@ -2085,6 +2511,8 @@ end
 
 -- ===========================================================================
 
+--- 'Victory'. <br> "`Player` leaves the game with a victory"
+---@see EVENT_PLAYER_VICTORY
 ---@param trig trigger
 ---@param whichPlayer player
 ---@return event
@@ -2094,6 +2522,8 @@ end
 
 -- ===========================================================================
 
+--- 'Defeat'. <br> "`Player` leaves the game with a defeat"
+---@see EVENT_PLAYER_DEFEAT
 ---@param trig trigger
 ---@param whichPlayer player
 ---@return event
@@ -2103,6 +2533,9 @@ end
 
 -- ===========================================================================
 
+--- 'Leaves Game'. This event occurs regardless of how the player left the game.
+--- <br>"`Player` leaves the game"
+---@see EVENT_PLAYER_LEAVE
 ---@param trig trigger
 ---@param whichPlayer player
 ---@return event
@@ -2112,6 +2545,9 @@ end
 
 -- ===========================================================================
 
+--- 'Alliance Change (Any)'. <br> "`Player` changes alliance settings"
+---@see TriggerRegisterPlayerAllianceChange "'Alliacnce Change (specific)'"
+---@see EVENT_PLAYER_ALLIANCE_CHANGED
 ---@param trig trigger
 ---@param whichPlayer player
 ---@return event
@@ -2121,6 +2557,9 @@ end
 
 -- ===========================================================================
 
+--- 'Cinematic Skipped'. This event occurs whenever the player presses the 'Escape' key (regardless of whether or not they are viewing a cinematic).
+--- <br>"`Player` skips a cinematic sequence"
+---@see EVENT_PLAYER_END_CINEMATIC
 ---@param trig trigger
 ---@param whichPlayer player
 ---@return event
@@ -2130,8 +2569,12 @@ end
 
 -- ===========================================================================
 
+--- 'Time Of Day'. A game day is 24 hours long.  Six a.m. is 6.00, and six p.m. is 18.00.
+--- <br>"The in-game time of day becomes `Operation` `Time`."
+---@see GAME_STATE_TIME_OF_DAY
+---@see ConvertLimitOp
 ---@param trig trigger
----@param opcode limitop
+---@param opcode limitOp
 ---@param limitval number
 ---@return event
 function TriggerRegisterGameStateEventTimeOfDay(trig, opcode, limitval)
@@ -2158,6 +2601,11 @@ end
 
 -- ===========================================================================
 
+--- 'Unit Enters Region'. Use 'Event Response - Entering Unit' to refer to the unit entering the region.
+--- Converts a rect to region.
+--- <br>"A unit enters `Region`."
+---@see TriggerRegisterEnterRegion
+---@see EVENT_GAME_ENTER_REGION
 ---@param trig trigger
 ---@param r rect
 ---@return event
@@ -2169,6 +2617,11 @@ end
 
 -- ===========================================================================
 
+--- 'Unit Leaves Region'. Use 'Event Response - Leaving Unit' to refer to the unit leaving the region.
+--- Converts a rect to region.
+--- <br>"A unit leaves `Region`."
+---@see TriggerRegisterLeaveRegion
+---@see EVENT_GAME_LEAVE_REGION
 ---@param trig trigger
 ---@param r rect
 ---@return event
@@ -2191,6 +2644,9 @@ end
 
 -- ===========================================================================
 
+--- 'Unit Within Range'. Use 'Event Response - Triggering Unit' to refer to the unit that is entering within range.
+--- <br>"A unit comes within `Range` of `Unit`."
+---@see TriggerRegisterUnitInRange
 ---@param trig trigger
 ---@param range number
 ---@param whichUnit unit
@@ -2201,9 +2657,12 @@ end
 
 -- ===========================================================================
 
+--- 'Life'. <br> "`Unit`'s life becomes `Operation` `Value`"
+---@see UNIT_STATE_LIFE
+---@see ConvertLimitOp
 ---@param trig trigger
 ---@param whichUnit unit
----@param opcode limitop
+---@param opcode limitOp
 ---@param limitval number
 ---@return event
 function TriggerRegisterUnitLifeEvent(trig, whichUnit, opcode, limitval)
@@ -2212,9 +2671,12 @@ end
 
 -- ===========================================================================
 
+--- 'Mana'. <br> "`Unit`'s mana becomes `Operation` `Value`"
+---@see UNIT_STATE_LIFE
+---@see ConvertLimitOp
 ---@param trig trigger
 ---@param whichUnit unit
----@param opcode limitop
+---@param opcode limitOp
 ---@param limitval number
 ---@return event
 function TriggerRegisterUnitManaEvent(trig, whichUnit, opcode, limitval)
@@ -2223,6 +2685,8 @@ end
 
 -- ===========================================================================
 
+--- 'Dialog Button Click'. <br> "A dialog button is clicked for `Dialog`."
+---@see TriggerRegisterDialogEvent
 ---@param trig trigger
 ---@param whichDialog dialog
 ---@return event
@@ -2232,6 +2696,9 @@ end
 
 -- ===========================================================================
 
+--- 'Hero Abilities Button Clicked'. This event should only be used in single-player maps.
+--- <br>"The 'Hero Abilities' button is clicked."
+---@see EVENT_GAME_SHOW_SKILL
 ---@param trig trigger
 ---@return event
 function TriggerRegisterShowSkillEventBJ(trig)
@@ -2240,6 +2707,9 @@ end
 
 -- ===========================================================================
 
+--- 'Build Structure Button Clicked'. This event should only be used in single-player maps.
+--- <br>"The 'Build Structure' button is clicked."
+---@see EVENT_GAME_BUILD_SUBMENU
 ---@param trig trigger
 ---@return event
 function TriggerRegisterBuildSubmenuEventBJ(trig)
@@ -2289,6 +2759,9 @@ end
 
 -- ===========================================================================
 
+--- 'Game Load'. This fires immediately after the saved game is finished loading.
+--- <br>"A saved game is loaded."
+---@see EVENT_GAME_LOADED
 ---@param trig trigger
 ---@return event
 function TriggerRegisterGameLoadedEventBJ(trig)
@@ -2297,6 +2770,10 @@ end
 
 -- ===========================================================================
 
+--- 'Game Save'. This fires immediately before the game is saved.
+--- <br>"The game is about to be saved."
+---@see EVENT_GAME_SAVE
+---@see GetSaveBasicFilename refers to the name of the file being saved.
 ---@param trig trigger
 ---@return event
 function TriggerRegisterGameSavedEventBJ(trig)
@@ -2314,6 +2791,11 @@ end
 
 -- ===========================================================================
 
+--- 'Destructible Within Region Dies'. Only the first 64 destructibles
+--- within the region when this event is registered are monitored for death.
+--- It is best to use this event for regions containing only a few destructibles.
+--- <br>"A destructible within `Region` dies."
+---@see TriggerRegisterDeathEvent
 ---@param trig trigger
 ---@param r rect
 function TriggerRegisterDestDeathInRegionEvent(trig, r)
@@ -2329,8 +2811,12 @@ end
 
 -- ===========================================================================
 
----@param where rect
----@param effectID integer
+--- 'Environment - Create Weather Effect'.
+--- <br> "Create at `Region` the weather effect `Weather Id`"
+---@see AddWeatherEffect
+---@see GetLastCreatedWeatherEffect
+---@param where rect default: `GetPlayableMapRect()`
+---@param effectID weathereffectId default: `FourCC 'RAhr'`
 ---@return weathereffect
 function AddWeatherEffectSaveLast(where, effectID)
 	bj_lastCreatedWeatherEffect = AddWeatherEffect(where, effectID)
@@ -2339,6 +2825,9 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Weather Effect'. This is the last weather effect created via an 'Environment - Create Weather Effect' trigger action.
+--- <br> "Last created weather effect"
+---@see AddWeatherEffectSaveLast
 ---@return weathereffect
 function GetLastCreatedWeatherEffect()
 	return bj_lastCreatedWeatherEffect
@@ -2353,6 +2842,7 @@ end
 
 -- ===========================================================================
 
+---@see GetLastCreatedTerrainDeformation
 ---@param duration number
 ---@param permanent boolean
 ---@param where location
@@ -2366,6 +2856,7 @@ end
 
 -- ===========================================================================
 
+---@see GetLastCreatedTerrainDeformation
 ---@param duration number
 ---@param limitNeg boolean
 ---@param where location
@@ -2394,6 +2885,7 @@ end
 
 -- ===========================================================================
 
+---@see GetLastCreatedTerrainDeformation
 ---@param duration number
 ---@param source location
 ---@param target location
@@ -2422,6 +2914,7 @@ end
 
 -- ===========================================================================
 
+---@see GetLastCreatedTerrainDeformation
 ---@param duration number
 ---@param where location
 ---@param radius number
@@ -2444,6 +2937,12 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Terrain Deformation'. This is the last terrain deformation created via any of the 'Environment - Create Terrain Deformation' trigger actions.
+--- <br> "Last created terrain deformation"
+---@see TerrainDeformationRandomBJ
+---@see TerrainDeformationCraterBJ
+---@see TerrainDeformationRippleBJ
+---@see TerrainDeformationWaveBJ
 ---@return terraindeformation
 function GetLastCreatedTerrainDeformation()
 	return bj_lastCreatedTerrainDeformation
@@ -2451,9 +2950,13 @@ end
 
 -- ===========================================================================
 
----@param codeName string
----@param where1 location
----@param where2 location
+--- 'Lightning - Create Lightning Effect'.
+--- <br> "Create a `Type` lightning effect from source `Point` to target `Point`"
+---@see AddLightningEx
+---@see GetLastCreatedLightningBJ
+---@param codeName lightningCode  default: `'CLPB'`
+---@param where1 location default: `GetUnitLoc`
+---@param where2 location default: `GetRectCenter`
 ---@return lightning
 function AddLightningLoc(codeName, where1, where2)
 	bj_lastCreatedLightning = AddLightningEx(codeName, true, GetLocationX(where1), GetLocationY(where1), GetLocationZ(where1), GetLocationX(where2), GetLocationY(where2), GetLocationZ(where2))
@@ -2462,7 +2965,9 @@ end
 
 -- ===========================================================================
 
----@param whichBolt lightning
+--- 'Lightning - Destroy Lightning Effect'. <br> "Destroy `Lightning`"
+---@see DestroyLightning
+---@param whichBolt lightning default: `GetLastCreatedLightningBJ`
 ---@return boolean
 function DestroyLightningBJ(whichBolt)
 	return DestroyLightning(whichBolt)
@@ -2470,9 +2975,11 @@ end
 
 -- ===========================================================================
 
----@param whichBolt lightning
----@param where1 location
----@param where2 location
+--- 'Lightning - Move Lightning Effect'. <br> "Move `Lightning` to source `Point` and target `Point`"
+---@see MoveLightningEx
+---@param whichBolt lightning default: `GetLastCreatedLightningBJ`
+---@param where1 location default: `GetUnitLoc`
+---@param where2 location default: `GetRectCenter`
 ---@return boolean
 function MoveLightningLoc(whichBolt, where1, where2)
 	return MoveLightningEx(whichBolt, true, GetLocationX(where1), GetLocationY(where1), GetLocationZ(where1), GetLocationX(where2), GetLocationY(where2), GetLocationZ(where2))
@@ -2480,32 +2987,44 @@ end
 
 -- ===========================================================================
 
----@param whichBolt lightning
----@return number
+--- 'Lightning - Alpha Value of Lightning'. <br> "Alpha value of `Lightning`"
+---@see GetLightningColorA
+---@see SetLightningColor Use 'Lightning - Set Lightning Effect Color' to change the alpha value of a Lightning Effect.
+---@param whichBolt lightning default: `GetLastCreatedLightningBJ`
+---@return number alpha limits: `[0;1]`. A value of 0 corresponds to a completely invisible lightning effect.
 function GetLightningColorABJ(whichBolt)
 	return GetLightningColorA(whichBolt)
 end
 
 -- ===========================================================================
 
----@param whichBolt lightning
----@return number
+--- 'Lightning - Red Color of Lightning'. <br> "Red color of `Lightning`"
+---@see GetLightningColorR
+---@see SetLightningColor Use 'Lightning - Set Lightning Effect Color' to change the color of a Lightning Effect.
+---@param whichBolt lightning default: `GetLastCreatedLightningBJ`
+---@return number red limits: `[0;1]`
 function GetLightningColorRBJ(whichBolt)
 	return GetLightningColorR(whichBolt)
 end
 
 -- ===========================================================================
 
----@param whichBolt lightning
----@return number
+--- 'Lightning - Green Color of Lightning'. <br> "Green color of `Lightning`"
+---@see GetLightningColorG
+---@see SetLightningColor Use 'Lightning - Set Lightning Effect Color' to change the color of a Lightning Effect.
+---@param whichBolt lightning default: `GetLastCreatedLightningBJ`
+---@return number green limits: `[0;1]`
 function GetLightningColorGBJ(whichBolt)
 	return GetLightningColorG(whichBolt)
 end
 
 -- ===========================================================================
 
----@param whichBolt lightning
----@return number
+--- 'Lightning - Blue Color of Lightning'. <br> "Blue Color of `Lightning`"
+---@see GetLightningColorB
+---@see SetLightningColor Use 'Lightning - Set Lightning Effect Color' to change the color of a Lightning Effect.
+---@param whichBolt lightning default: `GetLastCreatedLightningBJ`
+---@return number blue limits: `[0;1]`
 function GetLightningColorBBJ(whichBolt)
 	return GetLightningColorB(whichBolt)
 end
@@ -2524,6 +3043,8 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Lightning Effect'. <br> "Last created lightning effect"
+---@see AddLightningLoc
 ---@return lightning
 function GetLastCreatedLightningBJ()
 	return bj_lastCreatedLightning
@@ -2531,42 +3052,54 @@ end
 
 -- ===========================================================================
 
+--- 'Game - Ability Effect Art Path'. This returns the model file path of an ability's effect art.
+--- <br> "Art path of `Ability`.`EffectType` (index `Index`)"
 ---@param abilcode integer
----@param t effecttype
----@param index integer
+---@param t effectType default: `EffectTypeEffect`
+---@param index integer default: `0`
 ---@return string
+---@see GetAbilityEffectById
 function GetAbilityEffectBJ(abilcode, t, index)
 	return GetAbilityEffectById(abilcode, t, index)
 end
 
 -- ===========================================================================
 
+--- 'Game - Ability Effect Sound Name'. <br> "Name of `Ability`.`SoundType`"
 ---@param abilcode integer
----@param t soundtype
+---@param t soundType default: `SoundTypeEffect`
 ---@return string
+---@see GetAbilitySoundById
 function GetAbilitySoundBJ(abilcode, t)
 	return GetAbilitySoundById(abilcode, t)
 end
 
 -- ===========================================================================
 
----@param where location
----@return integer
+--- 'Environment - Terrain Cliff Level'. Cliff level values start at zero.
+--- <br> "Terrain cliff level at `Location`"
+---@see GetTerrainCliffLevel
+---@param where location default: `GetRectCenter`
+---@return integer cliffLevel
 function GetTerrainCliffLevelBJ(where)
 	return GetTerrainCliffLevel(GetLocationX(where), GetLocationY(where))
 end
 
 -- ===========================================================================
 
----@param where location
----@return integer
+--- 'Environment - Terrain Type'. <br> "Terrain type at `Location`"
+---@see GetTerrainType
+---@param where location default: `GetRectCenter`
+---@return integer terrainType
 function GetTerrainTypeBJ(where)
 	return GetTerrainType(GetLocationX(where), GetLocationY(where))
 end
 
 -- ===========================================================================
 
----@param where location
+--- 'Environment - Terrain Variance'. <br> "Terrain variance at `Location`"
+---@see GetTerrainVariance
+---@param where location default: `GetRectCenter`
 ---@return integer
 function GetTerrainVarianceBJ(where)
 	return GetTerrainVariance(GetLocationX(where), GetLocationY(where))
@@ -2585,8 +3118,13 @@ end
 
 -- ===========================================================================
 
----@param where location
----@param t pathingtype
+--- 'Environment - Terrain Pathing Is Off'.
+--- Terrain pathing is off if it is not pathable to the given pathing type.
+--- For example, 'Buildability' is off if the pathing cell is unbuildable.
+--- <br> "Terrain pathing at `Location` of type `Pathing Type` is off"
+---@see SetTerrainPathable Use 'Environment - Turn Terrain Pathing On/Off' to change terrain pathing.
+---@param where location default: `GetRectCenter`
+---@param t pathingType default: `PathingTypeWalkability`
 ---@return boolean
 function IsTerrainPathableBJ(where, t)
 	return IsTerrainPathable(GetLocationX(where), GetLocationY(where), t)
@@ -2595,7 +3133,7 @@ end
 -- ===========================================================================
 
 ---@param where location
----@param t pathingtype
+---@param t pathingType
 ---@param flag boolean
 function SetTerrainPathableBJ(where, t, flag)
 	SetTerrainPathable(GetLocationX(where), GetLocationY(where), t, flag)
@@ -2614,7 +3152,7 @@ end
 -- ===========================================================================
 
 ---@param whichPlayer player
----@param whichFogState fogstate
+---@param whichFogState fogState
 ---@param r rect
 ---@param afterUnits boolean
 ---@return fogmodifier
@@ -2626,7 +3164,7 @@ end
 -- ===========================================================================
 
 ---@param whichPlayer player
----@param whichFogState fogstate
+---@param whichFogState fogState
 ---@param center location
 ---@param radius number
 ---@param afterUnits boolean
@@ -2638,13 +3176,16 @@ end
 
 -- ===========================================================================
 
+--- 'Visibility - Create Visibility Modifier Region'.
+--- <br> "Create an initially `Enabled/Disabled` visibility modifier for `Player` emitting `Visibility State` across `Region`"
 --  Version of CreateFogModifierRect that assumes use of sharedVision and
 --  gives the option of immediately enabling the modifier, so that triggers
 --  can default to modifiers that are immediately enabled.
----@param enabled boolean
----@param whichPlayer player
----@param whichFogState fogstate
----@param r rect
+---@see CreateFogModifierRect
+---@param enabled boolean default: `EnabledDisabledEnabled`
+---@param whichPlayer player default: `Player(0)`
+---@param whichFogState fogState default: `FogStateVisible`
+---@param r rect default: `GetPlayableMapRect`
 ---@return fogmodifier
 function CreateFogModifierRectBJ(enabled, whichPlayer, whichFogState, r)
 	bj_lastCreatedFogModifier = CreateFogModifierRect(whichPlayer, whichFogState, r, true, false)
@@ -2656,14 +3197,18 @@ end
 
 -- ===========================================================================
 
+--- 'Visibility - Create Visibility Modifier Circle'.
 --  Version of CreateFogModifierRadius that assumes use of sharedVision and
 --  gives the option of immediately enabling the modifier, so that triggers
 --  can default to modifiers that are immediately enabled.
----@param enabled boolean
----@param whichPlayer player
----@param whichFogState fogstate
----@param center location
----@param radius number
+--- <br> "Create an initially `Enabled/Disabled` visibility modifier for `Player`
+--- emitting `Visibility State` from `Point` to a radius of `Radius`."
+---@see CreateFogModifierRadiusLoc
+---@param enabled boolean default: `true`
+---@param whichPlayer player default: `Player(0)`
+---@param whichFogState fogState default: `FOG_OF_WAR_VISIBLE`
+---@param center location default: `GetRectCenter()`
+---@param radius number default: `512.0`, limits: `[0,-)`
 ---@return fogmodifier
 function CreateFogModifierRadiusLocBJ(enabled, whichPlayer, whichFogState, center, radius)
 	bj_lastCreatedFogModifier = CreateFogModifierRadiusLoc(whichPlayer, whichFogState, center, radius, true, false)
@@ -2675,6 +3220,9 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Visibility Modifier'. This is the last visibility modifier created via a 'Visibility - Create Visibility Modifier' trigger action.
+--- <br> "Last created visibility modifier"
+---@see CreateFogModifierRect
 ---@return fogmodifier
 function GetLastCreatedFogModifier()
 	return bj_lastCreatedFogModifier
@@ -2682,24 +3230,32 @@ end
 
 -- ===========================================================================
 
+--- 'Visibility - Enable Fog Of War'. <br> "Enable fog of war"
+---@see FogEnable
 function FogEnableOn()
 	FogEnable(true)
 end
 
 -- ===========================================================================
 
+--- 'Visibility - Disable Fog Of War'. <br> "Disable fog of war"
+---@see FogEnable
 function FogEnableOff()
 	FogEnable(false)
 end
 
 -- ===========================================================================
 
+--- 'Visibility - Enable Black Mask'. <br> "Enable black mask"
+---@see FogMaskEnable
 function FogMaskEnableOn()
 	FogMaskEnable(true)
 end
 
 -- ===========================================================================
 
+--- 'Visibility - Disable Black Mask'. <br> "Disable black mask"
+---@see FogMaskEnable
 function FogMaskEnableOff()
 	FogMaskEnable(false)
 end
@@ -2732,6 +3288,9 @@ end
 
 -- ===========================================================================
 
+--- 'Animation - Play Animation For Doodads In Circle'. Special animation names: 'show', 'hide', 'soundon', 'soundoff'
+--- <br>"Play the `Animation Name` animation for all doodads of type `Doodad Type` within `Radius` of `Point`."
+---@see SetDoodadAnimation
 ---@param animName string
 ---@param doodadID integer
 ---@param radius number
@@ -2742,6 +3301,9 @@ end
 
 -- ===========================================================================
 
+--- 'Animation - Play Animation For Doodads In Region'. Special animation names: 'show', 'hide', 'soundon', 'soundoff'
+--- <br>"Play the `Animation Name` animation for all doodads of type `Doodad Type` within `Rect`."
+---@see SetDoodadAnimationRect
 ---@param animName string
 ---@param doodadID integer
 ---@param r rect
@@ -2751,8 +3313,10 @@ end
 
 -- ===========================================================================
 
----@param add boolean
----@param animProperties string
+--- 'Animation - Add/Remove Unit Animation Tag'. <br> "`Add/Remove` the `Tag` animation tag to `Unit`"
+---@see AddUnitAnimationProperties
+---@param add boolean default: `true`
+---@param animProperties string default: `'gold'`
 ---@param whichUnit unit
 function AddUnitAnimationPropertiesBJ(add, animProperties, whichUnit)
 	AddUnitAnimationProperties(whichUnit, animProperties, add)
@@ -2760,11 +3324,17 @@ end
 
 -- ============================================================================
 
----@param file string
----@param size number
----@param where location
----@param zOffset number
----@param imageType integer
+--- 'Image - Create'. Use 'Image - Change Render Always State' to toggle display of this image.
+--- By default, images are not rendered.  The point specified is used as the bottom-left corner of the image.
+--- Images need an alpha channel in order to be displayed properly.
+--- <br> "Create an image using `Image` of size `Size` at `Point` with Z offset `Z` using image type `Type`"
+---@see CreateImage
+---@see GetLastCreatedImage
+---@param file string default: `"ReplaceableTextures\Splats\AuraRune9b.blp"`
+---@param size number default: `256`
+---@param where location default: `GetRectCenter`
+---@param zOffset number default: `0`
+---@param imageType integer default: `ImageTypeIndicator`
 ---@return image
 function CreateImageBJ(file, size, where, zOffset, imageType)
 	bj_lastCreatedImage = CreateImage(file, size, size, size, GetLocationX(where), GetLocationY(where), zOffset, 0, 0, 0, imageType)
@@ -2801,6 +3371,8 @@ end
 
 -- ============================================================================
 
+--- 'Last - Last Created Image'. <br> "Last created image"
+---@see CreateImageBJ
 ---@return image
 function GetLastCreatedImage()
 	return bj_lastCreatedImage
@@ -2808,14 +3380,22 @@ end
 
 -- ============================================================================
 
----@param where location
----@param name string
----@param red number
----@param green number
----@param blue number
----@param alpha number
----@param forcePaused boolean
----@param noBirthTime boolean
+--- 'Ubersplat - Create'. The color values are (Red, Green, Blue).
+--- A 100% transparent color is completely invisible.
+--- Use 'Ubersplat - Change Render Always State' to toggle display of this ubersplat.
+--- By default, ubersplats are not rendered.
+--- <br> "Create ubersplat at `Location` of type `Type` with color (`Red`%, `Green`%, `Blue`%)
+--- and `Transparency`% transparency (`Enable/Disable` paused state, `Enble/Disable` skipping birth time)"
+---@see CreateUbersplat
+---@see GetLastCreatedUbersplat
+---@param where location default: `GetRectCenter`
+---@param name string default: `UbersplatTypeNGOL`
+---@param red integer default: `100`
+---@param green integer default: `100`
+---@param blue integer default: `100`
+---@param alpha integer default: `0`
+---@param forcePaused boolean default: `EnableDisableDisable`
+---@param noBirthTime boolean default: `EnableDisableDisable`
 ---@return ubersplat
 function CreateUbersplatBJ(where, name, red, green, blue, alpha, forcePaused, noBirthTime)
 	bj_lastCreatedUbersplat = CreateUbersplat(GetLocationX(where), GetLocationY(where), name, PercentTo255(red), PercentTo255(green), PercentTo255(blue), PercentTo255(100.0 - alpha), forcePaused, noBirthTime)
@@ -2832,6 +3412,8 @@ end
 
 -- ============================================================================
 
+--- 'Last - Last Created Ubersplat'. <br> "Last created ubersplat"
+---@see CreateUbersplatBJ
 ---@return ubersplat
 function GetLastCreatedUbersplat()
 	return bj_lastCreatedUbersplat
@@ -2839,6 +3421,11 @@ end
 
 -- ============================================================================
 
+--- 'Last - Last Created Minimap Icon'. This is the last minimap icon created via a Create Minimap Icon trigger action.
+--- <br> "Last created minimap icon"
+---@see CreateMinimapIconBJ
+---@see CreateMinimapIconAtLocBJ
+---@see CreateMinimapIconOnUnitBJ
 ---@return minimapicon
 function GetLastCreatedMinimapIcon()
 	return bj_lastCreatedMinimapIcon
@@ -2846,12 +3433,17 @@ end
 
 -- ============================================================================
 
----@param whichUnit unit
----@param red integer
----@param green integer
----@param blue integer
+--- 'Cinematic - Create Minimap Icon On Unit'.
+--- <br> "Create Minimap Icon on `Unit` of color (`Red`, `Green`, `Blue`)
+--- using `Model File` and fog visibility `Hidden in Fog`"
+---@see CreateMinimapIconOnUnit
+---@see GetLastCreatedMinimapIcon
+---@param whichUnit unit default: `GetTriggerUnit`
+---@param red integer default: `255`
+---@param green integer default: `255`
+---@param blue integer default: `255`
 ---@param pingPath string
----@param fogVisibility fogstate
+---@param fogVisibility fogState
 ---@return minimapicon
 function CreateMinimapIconOnUnitBJ(whichUnit, red, green, blue, pingPath, fogVisibility)
 	bj_lastCreatedMinimapIcon = CreateMinimapIconOnUnit(whichUnit, red, green, blue, pingPath, fogVisibility)
@@ -2860,12 +3452,17 @@ end
 
 -- ============================================================================
 
+--- 'Cinematic - Create Minimap Icon At Point'.
+--- <br> "Create Minimap Icon at `Location` of color (`Red`, `Green`, `Blue`)
+--- using `Model File` and fog visibility `Hidden in Fog`"
+---@see CreateMinimapIconAtLoc
+---@see GetLastCreatedMinimapIcon
 ---@param where location
----@param red integer
----@param green integer
----@param blue integer
+---@param red integer default: `255`
+---@param green integer default: `255`
+---@param blue integer default: `255`
 ---@param pingPath string
----@param fogVisibility fogstate
+---@param fogVisibility fogState
 ---@return minimapicon
 function CreateMinimapIconAtLocBJ(where, red, green, blue, pingPath, fogVisibility)
 	bj_lastCreatedMinimapIcon = CreateMinimapIconAtLoc(where, red, green, blue, pingPath, fogVisibility)
@@ -2874,13 +3471,18 @@ end
 
 -- ============================================================================
 
+--- 'Cinematic - Create Minimap Icon'.
+--- <br> "Create Minimap Icon at (`X`, `Y`) of color (`Red`, `Green`, `Blue`)
+--- using `Model File` and fog visibility `Hidden in Fog`"
+---@see CreateMinimapIcon
+---@see GetLastCreatedMinimapIcon
 ---@param x number
 ---@param y number
----@param red integer
----@param green integer
----@param blue integer
+---@param red integer default: `255`
+---@param green integer default: `255`
+---@param blue integer default: `255`
 ---@param pingPath string
----@param fogVisibility fogstate
+---@param fogVisibility fogState
 ---@return minimapicon
 function CreateMinimapIconBJ(x, y, red, green, blue, pingPath, fogVisibility)
 	bj_lastCreatedMinimapIcon = CreateMinimapIcon(x, y, red, green, blue, pingPath, fogVisibility)
@@ -2889,8 +3491,10 @@ end
 
 -- ============================================================================
 
----@param whichUnit unit
----@param style integer
+--- 'Quest - Create Campaign Quest Ping On Unit'.
+--- <br> "Create Campaign Quest Icon on `Unit` using `Style` style"
+---@param whichUnit unit default: `GetTriggerUnit()`
+---@param style campIconStyle default: `bj_CAMPPINGSTYLE_BONUS`
 function CampaignMinimapIconUnitBJ(whichUnit, style)
 	local red
 	local green
@@ -2955,10 +3559,10 @@ function CampaignMinimapIconUnitBJ(whichUnit, style)
 	SetMinimapIconOrphanDestroy(bj_lastCreatedMinimapIcon, true)
 end
 
--- ============================================================================
-
+--- 'Quest - Create Campaign Quest Ping At Point'.
+--- <br> "Create Campaign Quest Icon at `Location` using `Style` style"
 ---@param where location
----@param style integer
+---@param style campIconStyle default: `bj_CAMPPINGSTYLE_BONUS`
 function CampaignMinimapIconLocBJ(where, style)
 	local red
 	local green
@@ -3088,6 +3692,10 @@ end
 
 -- ===========================================================================
 
+--- 'Sound - Attach 3D Sound To Unit'.
+--- This should only be used on sounds that have the '3D Sound' flag set in the Sound Editor.
+--- <br> "Attach `3D Sound` to `Unit`"
+---@see AttachSoundToUnit
 ---@param soundHandle sound
 ---@param whichUnit unit
 function AttachSoundToUnitBJ(soundHandle, whichUnit)
@@ -3106,6 +3714,10 @@ end
 
 -- ===========================================================================
 
+--- 'Sound - Destroy Sound'. If the sound is already playing, it will be destroyed upon finishing.
+--- <br> "Destroy `Sound`"
+---@see StopSound to stop the sound in case it is playing
+---@see KillSoundWhenDone
 ---@param soundHandle sound
 function KillSoundWhenDoneBJ(soundHandle)
 	KillSoundWhenDone(soundHandle)
@@ -3147,6 +3759,9 @@ end
 
 -- ===========================================================================
 
+--- 'Sound - Play Music'. <br> "Play `Music`"
+---@see PlayMusic
+---@see GetLastPlayedMusic
 ---@param musicFileName string
 function PlayMusicBJ(musicFileName)
 	bj_lastPlayedMusic = musicFileName
@@ -3155,6 +3770,8 @@ end
 
 -- ===========================================================================
 
+---@see PlayMusic
+---@see GetLastPlayedMusic
 ---@param musicFileName string
 ---@param startingOffset number
 ---@param fadeInTime number
@@ -3194,6 +3811,8 @@ end
 
 -- ===========================================================================
 
+--- 'Sound - Stop Music Theme'. <br> "Stop the currently playing music theme"
+---@see EndThematicMusic
 function EndThematicMusicBJ()
 	EndThematicMusic()
 end
@@ -3227,8 +3846,12 @@ end
 
 -- ===========================================================================
 
----@param soundHandle sound
----@return number
+--- 'Sound - Sound Length'. This returns the duration of a sound, in seconds.
+--- <br> "Length of `Sound`"
+---@see bj_NOTHING_SOUND_DURATION in case the handle is nil
+---@see GetSoundDuration in milliseconds
+---@param soundHandle sound default: `GetLastPlayedSound`
+---@return number durationSeconds
 function GetSoundDurationBJ(soundHandle)
 	if (soundHandle == nil) then
 		return bj_NOTHING_SOUND_DURATION
@@ -3239,14 +3862,24 @@ end
 
 -- ===========================================================================
 
----@param musicFileName string
----@return number
+--- 'Sound - Music Length'. This returns the duration of a music score, in seconds.
+--- <br> "Length of `Music`"
+---@see GetSoundFileDuration in milliseconds
+---@param musicFileName string default: `GetLastPlayedMusic`
+---@return number durationSeconds
 function GetSoundFileDurationBJ(musicFileName)
 	return I2R(GetSoundFileDuration(musicFileName)) * 0.001
 end
 
 -- ===========================================================================
 
+--- 'Last - Last Played Sound'. This is the last sound played via a 'Sound - Play Sound' or 'Cinematic - Transmission' trigger action.
+--- <br> "Last played sound"
+---@see PlaySoundBJ
+---@see PlayDialogueFromSpeakerEx
+---@see PlayDialogueFromSpeakerTypeEx
+---@see TransmissionFromUnitWithNameBJ
+---@see TransmissionFromUnitTypeWithNameBJ
 ---@return sound
 function GetLastPlayedSound()
 	return bj_lastPlayedSound
@@ -3254,6 +3887,10 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Played Music'. This is the last music played via a 'Sound - Play Music' trigger action.
+--- <br> "Last played music"
+---@see PlayMusicBJ
+---@see PlayMusicExBJ
 ---@return string
 function GetLastPlayedMusic()
 	return bj_lastPlayedMusic
@@ -3261,7 +3898,7 @@ end
 
 -- ===========================================================================
 
----@param vgroup volumegroup
+---@param vgroup volumeGroup
 ---@param percent number
 function VolumeGroupSetVolumeBJ(vgroup, percent)
 	VolumeGroupSetVolume(vgroup, percent * 0.01)
@@ -3282,6 +3919,7 @@ end
 
 -- ===========================================================================
 
+---@see CinematicModeExBJ usage example
 function SetCineModeVolumeGroupsBJ()
 	--  Delay the request if it occurs at map init.
 	if bj_gameStarted then
@@ -3342,6 +3980,10 @@ end
 
 -- ===========================================================================
 
+--- 'Wait For Sound'. This action only waits if the sound is currently playing.
+--- If the sound has not yet started, or has already finished, this action does nothing.
+--- <br>"Wait for `Sound` to be `Time` seconds from finished playing."
+---@see TriggerWaitForSound
 ---@param soundHandle sound
 ---@param offset number
 function WaitForSoundBJ(soundHandle, offset)
@@ -3365,6 +4007,9 @@ end
 
 -- ===========================================================================
 
+--- 'Sound - Clear Music List'.
+--- Clearing the music list will cause music to cease after the currently playing music ends.
+---@see ClearMapMusic
 function ClearMapMusicBJ()
 	ClearMapMusic()
 end
@@ -3399,7 +4044,7 @@ end
 -- ===========================================================================
 
 ---@param whichPlayer player
----@param vgroup volumegroup
+---@param vgroup volumeGroup
 ---@param scale number
 function VolumeGroupSetVolumeForPlayerBJ(whichPlayer, vgroup, scale)
 	if (GetLocalPlayer() == whichPlayer) then
@@ -3409,7 +4054,11 @@ end
 
 -- ===========================================================================
 
----@param flag boolean
+--- 'Sound - Enable/Disable Dawn And Dusk Sounds'.
+--- Refers to the sound of Dawn/Dusk transition (wolf/rooster)
+--- <br> "`Enable/Disable` dawn and dusk sounds"
+---@see CinematicModeExBJ usage example
+---@param flag boolean default: `EnableDisableEnable`
 function EnableDawnDusk(flag)
 	bj_useDawnDuskSounds = flag
 end
@@ -3475,8 +4124,11 @@ end
 
 -- ===========================================================================
 
----@param where location
----@param modelName string
+--- 'Special Effect - Create Special Effect At Point'.
+--- <br> "Create a special effect at `Point` using `Model File`"
+---@see AddSpecialEffectLoc
+---@param where location default: `GetRectCenter`
+---@param modelName string default: `"Abilities\Spells\Human\ThunderClap\ThunderClapCaster.mdl"`
 ---@return effect
 function AddSpecialEffectLocBJ(where, modelName)
 	bj_lastCreatedEffect = AddSpecialEffectLoc(modelName, where)
@@ -3485,9 +4137,12 @@ end
 
 -- ===========================================================================
 
----@param attachPointName string
----@param targetWidget widget
----@param modelName string
+--- 'Special Effect - Create Special Effect On Unit'.
+--- <br> "Create a special effect attached to the `Attachment Point` of `Unit` using `Model File`"
+---@see AddSpecialEffectTarget
+---@param attachPointName string default: `'overhead'`
+---@param targetWidget widget default: `GetTriggerUnit`
+---@param modelName string default: `"Abilities\Spells\Other\TalkToMe\TalkToMe.mdl"`
 ---@return effect
 function AddSpecialEffectTargetUnitBJ(attachPointName, targetWidget, modelName)
 	bj_lastCreatedEffect = AddSpecialEffectTarget(modelName, targetWidget, attachPointName)
@@ -3518,14 +4173,19 @@ end
 
 -- ===========================================================================
 
----@param whichEffect effect
+--- 'Special Effect - Destroy Special Effect'.  <br> "Destroy `Special Effect`"
+---@param whichEffect effect default: `GetLastCreatedEffectBJ`
+---@see DestroyEffect
 function DestroyEffectBJ(whichEffect)
 	DestroyEffect(whichEffect)
 end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Special Effect'. <br> "Last created special effect"
 ---@return effect
+---@see AddSpecialEffect
+---@see AddSpecialEffectTarget
 function GetLastCreatedEffectBJ()
 	return bj_lastCreatedEffect
 end
@@ -3537,9 +4197,12 @@ end
 
 -- ===========================================================================
 
+--- 'Game - Create Ability Button Effect'.
+--- <br> "Create Ability Button Effect for `Ability` and `OrderID`"
 ---@param abilityId integer
 ---@param order string
 ---@return commandbuttoneffect
+---@see CreateCommandButtonEffect
 function CreateCommandButtonEffectBJ(abilityId, order)
 	bj_lastCreatedCommandButtonEffect = CreateCommandButtonEffect(abilityId, order)
 	return bj_lastCreatedCommandButtonEffect
@@ -3547,8 +4210,10 @@ end
 
 -- ===========================================================================
 
+--- 'Game - Create Train Button Effect'. <br> "Create Train Button Effect for `unitcode`"
 ---@param unitId integer
 ---@return commandbuttoneffect
+---@see CreateCommandButtonEffect
 function CreateTrainCommandButtonEffectBJ(unitId)
 	bj_lastCreatedCommandButtonEffect = CreateCommandButtonEffect(FourCC('Aque'), UnitId2String(unitId))
 	return bj_lastCreatedCommandButtonEffect
@@ -3556,8 +4221,10 @@ end
 
 -- ===========================================================================
 
+--- 'Game - Create Research Button Effect'. <br> "Create Research Button Effect for `techcode`"
 ---@param techId integer
 ---@return commandbuttoneffect
+---@see CreateUpgradeCommandButtonEffect
 function CreateUpgradeCommandButtonEffectBJ(techId)
 	bj_lastCreatedCommandButtonEffect = CreateUpgradeCommandButtonEffect(techId)
 	return bj_lastCreatedCommandButtonEffect
@@ -3565,8 +4232,10 @@ end
 
 -- ===========================================================================
 
+--- 'Game - Create Common Button Effect'. <br> "Create Common Button Effect for `skill`"
 ---@param order string
 ---@return commandbuttoneffect
+---@see CreateCommandButtonEffect
 function CreateCommonCommandButtonEffectBJ(order)
 	bj_lastCreatedCommandButtonEffect = CreateCommandButtonEffect(0, order)
 	return bj_lastCreatedCommandButtonEffect
@@ -3574,8 +4243,10 @@ end
 
 -- ===========================================================================
 
+--- 'Game - Create Learn Button Effect'.  <br> "Create Learn Button Effect for `skill`"
 ---@param abilityId integer
 ---@return commandbuttoneffect
+---@see CreateLearnCommandButtonEffect
 function CreateLearnCommandButtonEffectBJ(abilityId)
 	bj_lastCreatedCommandButtonEffect = CreateLearnCommandButtonEffect(abilityId)
 	return bj_lastCreatedCommandButtonEffect
@@ -3583,8 +4254,10 @@ end
 
 -- ===========================================================================
 
+--- 'Game - Create Build Button Effect'. <br> "Create Build Button Effect for `unitcode`"
 ---@param unitId integer
 ---@return commandbuttoneffect
+---@see CreateCommandButtonEffect
 function CreateBuildCommandButtonEffectBJ(unitId)
 	local r = GetPlayerRace(GetLocalPlayer())
 	local abilityId
@@ -3605,7 +4278,9 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Button Effect'. <br> "Last created Button effect"
 ---@return commandbuttoneffect
+---@see CreateCommandButtonEffectBJ
 function GetLastCreatedCommandButtonEffectBJ()
 	return bj_lastCreatedCommandButtonEffect
 end
@@ -3617,16 +4292,21 @@ end
 
 -- ===========================================================================
 
----@param whichItem item
+--- 'Item - Position Of Item'. <br> "Position of `Item`"
+---@param whichItem item default: `GetLastCreatedItem`
 ---@return location
+---@see GetItemX
+---@see GetItemY
 function GetItemLoc(whichItem)
 	return Location(GetItemX(whichItem), GetItemY(whichItem))
 end
 
 -- ===========================================================================
 
----@param whichWidget widget
+--- 'Item - Item Life'. <br> "Current life of `Item`"
+---@param whichWidget widget default: `GetLastCreatedItem`
 ---@return number
+---@see GetWidgetLife
 function GetItemLifeBJ(whichWidget)
 	return GetWidgetLife(whichWidget)
 end
@@ -3641,9 +4321,11 @@ end
 
 -- ===========================================================================
 
----@param xpToAdd integer
----@param whichHero unit
----@param showEyeCandy boolean
+--- 'Hero - Add Experience'. <br> "Add `Quantity` experience to `Hero`, `Show/Hide` level-up graphics"
+---@see AddHeroXP
+---@param xpToAdd integer default: 1000
+---@param whichHero unit default: `GetTriggerUnit()`
+---@param showEyeCandy boolean default: false
 function AddHeroXPSwapped(xpToAdd, whichHero, showEyeCandy)
 	AddHeroXP(whichHero, xpToAdd, showEyeCandy)
 end
@@ -3651,7 +4333,7 @@ end
 -- ===========================================================================
 
 ---@param whichHero unit
----@param newLevel integer
+---@param newLevel integer default: `0`, limits: `[0,-)`
 ---@param showEyeCandy boolean
 function SetHeroLevelBJ(whichHero, newLevel, showEyeCandy)
 	local oldLevel = GetHeroLevel(whichHero)
@@ -3667,8 +4349,12 @@ end
 
 -- ===========================================================================
 
+--- 'Unit - Decrease Level Of Ability For Unit'.
+--- If the unit does not have the ability, this does nothing.
+--- <br> "Decrease level of `Ability` for `Unit`"
+---@see DecUnitAbilityLevel
 ---@param abilcode integer
----@param whichUnit unit
+---@param whichUnit unit default: `GetTriggerUnit`
 ---@return integer
 function DecUnitAbilityLevelSwapped(abilcode, whichUnit)
 	return DecUnitAbilityLevel(whichUnit, abilcode)
@@ -3676,8 +4362,12 @@ end
 
 -- ===========================================================================
 
+--- 'Unit - Increase Level Of Ability For Unit'.
+--- If the unit does not have the ability, this does nothing.
+--- <br> "Increase level of `Ability` for `Unit`"
+---@see IncUnitAbilityLevel
 ---@param abilcode integer
----@param whichUnit unit
+---@param whichUnit unit default: `GetTriggerUnit`
 ---@return integer
 function IncUnitAbilityLevelSwapped(abilcode, whichUnit)
 	return IncUnitAbilityLevel(whichUnit, abilcode)
@@ -3687,7 +4377,7 @@ end
 
 ---@param abilcode integer
 ---@param whichUnit unit
----@param level integer
+---@param level integer default: `0`, limits: `[0,-)`
 ---@return integer
 function SetUnitAbilityLevelSwapped(abilcode, whichUnit, level)
 	return SetUnitAbilityLevel(whichUnit, abilcode, level)
@@ -3695,9 +4385,11 @@ end
 
 -- ===========================================================================
 
+--- 'Unit - Level Of Ability For Unit'. <br> "Level of `Ability` for `Unit`"
+---@see GetUnitAbilityLevel
 ---@param abilcode integer
----@param whichUnit unit
----@return integer
+---@param whichUnit unit default: `GetTriggerUnit`
+---@return integer level default: `0`, if the unit does not have the ability.
 function GetUnitAbilityLevelSwapped(abilcode, whichUnit)
 	return GetUnitAbilityLevel(whichUnit, abilcode)
 end
@@ -3745,6 +4437,7 @@ end
 
 -- ===========================================================================
 
+---@see GetLastRemovedItem
 ---@param whichItem item
 ---@param whichHero unit
 function UnitRemoveItemSwapped(whichItem, whichHero)
@@ -3755,6 +4448,7 @@ end
 -- ===========================================================================
 
 --  Translates 0-based slot indices to 1-based slot indices.
+---@see GetLastRemovedItem
 ---@param itemSlot integer
 ---@param whichHero unit
 ---@return item
@@ -3765,8 +4459,11 @@ end
 
 -- ===========================================================================
 
----@param itemId integer
----@param loc location
+--- 'Item - Create'.  <br> "Create `Item` at `Point`"
+---@see CreateItem
+---@see GetLastCreatedItem
+---@param itemId integer default: `texp`
+---@param loc location default: `GetRectCenter`
 ---@return item
 function CreateItemLoc(itemId, loc)
 	bj_lastCreatedItem = CreateItem(itemId, GetLocationX(loc), GetLocationY(loc))
@@ -3775,6 +4472,9 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Item'. This is the last item created via an 'Item - Create' or 'Hero - Create Item For Hero' trigger action.
+--- <br> "Last created item"
+---@see CreateItemLoc
 ---@return item
 function GetLastCreatedItem()
 	return bj_lastCreatedItem
@@ -3782,6 +4482,10 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Dropped Item'. This is the last item dropped via a 'Hero - Drop Item' trigger action.
+--- <br> "Last dropped item"
+---@see UnitRemoveItemSwapped
+---@see UnitRemoveItemFromSlotSwapped
 ---@return item
 function GetLastRemovedItem()
 	return bj_lastRemovedItem
@@ -3797,6 +4501,10 @@ end
 
 -- ===========================================================================
 
+--- 'Event Response - Learned Hero Skill'. <br> "Learned Hero Skill"
+---@see GetLearnedSkill
+---@see EVENT_PLAYER_HERO_SKILL
+---@see EVENT_UNIT_HERO_SKILL
 ---@return integer
 function GetLearnedSkillBJ()
 	return GetLearnedSkill()
@@ -3820,8 +4528,12 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@return number
+--- 'Player - Damage Handicap'. Damage rates are specified as percentages, with 100% being normal.
+--- <br> "`Player` percentage of normal damage"
+---@see GetPlayerHandicapDamage
+---@see SetPlayerHandicapDamage
+---@param whichPlayer player default: `Player(0)`
+---@return number damagePercent
 function GetPlayerHandicapDamageBJ(whichPlayer)
 	return GetPlayerHandicapDamage(whichPlayer) * 100
 end
@@ -3836,8 +4548,11 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@return number
+--- 'Player - Revive Time Rate'. Revive Time rates are specified as percentages, with 100% being normal.
+--- <br> "`Player` revive time rate"
+---@see GetPlayerHandicapReviveTime
+---@param whichPlayer player default: `Player(0)`
+---@return number reviveTimePercent
 function GetPlayerHandicapReviveTimeBJ(whichPlayer)
 	return GetPlayerHandicapReviveTime(whichPlayer) * 100
 end
@@ -3852,8 +4567,11 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@return number
+--- 'Player - Experience Rate'. Experience rates are specified as percentages, with 100% being normal.
+--- <br> "`Player` experience rate"
+---@see GetPlayerHandicapXP
+---@param whichPlayer player default: `Player(0)`
+---@return number xpPercent
 function GetPlayerHandicapXPBJ(whichPlayer)
 	return GetPlayerHandicapXP(whichPlayer) * 100
 end
@@ -3868,17 +4586,26 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@return number
+--- 'Player - Handicap'. Handicap values are specified as percentages, with 100% being normal.
+--- This refers to the Max HP values of player's units.
+--- <br> "`Player` handicap"
+---@see GetPlayerHandicap
+---@see SetPlayerHandicap
+---@param whichPlayer player default: `Player(0)`
+---@return number handicapPercent
 function GetPlayerHandicapBJ(whichPlayer)
 	return GetPlayerHandicap(whichPlayer) * 100
 end
 
 -- ===========================================================================
 
----@param whichStat integer
+--- 'Hero - Hero Attribute'. <br> "`Attribute` of `Hero` (`Include/Exclude` bonuses)"
+---@see GetHeroStr
+---@see GetHeroAgi
+---@see GetHeroInt
+---@param whichStat heroStat default: `HeroStatStr`
 ---@param whichHero unit
----@param includeBonuses boolean
+---@param includeBonuses boolean default: `InclusionExclude`
 ---@return integer
 function GetHeroStatBJ(whichStat, whichHero, includeBonuses)
 	if (whichStat == bj_HEROSTAT_STR) then
@@ -3895,9 +4622,16 @@ end
 
 -- ===========================================================================
 
+--- 'Hero - Set Hero Attribute'.
+--- If the new strength property is less than current value, the hero will lose HP.
+--- Hero cannot lose HP below 1.0, which means that removing X strength and then adding X strength back can result in healing.
+--- <br> "Set `Attribute` of `Hero` to `Value`."
+---@see SetHeroStr
+---@see SetHeroAgi
+---@see SetHeroInt
 ---@param whichHero unit
----@param whichStat integer
----@param value integer
+---@param whichStat heroStat default: `HeroStatStr`
+---@param value integer limits: `[1,)` ignores incorrect values
 function SetHeroStat(whichHero, whichStat, value)
 	--  Ignore requests for negative hero stats.
 	if (value <= 0) then
@@ -3917,10 +4651,15 @@ end
 
 -- ===========================================================================
 
----@param whichStat integer
+--- 'Hero - Modify Hero Attribute'.
+--- If the new strength property is less than current value, the hero will lose HP.
+--- Hero cannot lose HP below 1.0, which means that removing X strength and then adding X strength back can result in healing.
+--- <br> "Modify `Attribute` of `Hero`: `Modify` `Value`."
+---@see SetHeroStat
+---@param whichStat heroStat default: `HeroStatStr`
 ---@param whichHero unit
----@param modifyMethod integer
----@param value integer
+---@param modifyMethod modifyMethod default: `ModifyMethodAdd`
+---@param value integer default: `10`
 function ModifyHeroStat(whichStat, whichHero, modifyMethod, value)
 	if (modifyMethod == bj_MODIFYMETHOD_ADD) then
 		SetHeroStat(whichHero, whichStat, GetHeroStatBJ(whichStat, whichHero, false) + value)
@@ -3935,10 +4674,13 @@ end
 
 -- ===========================================================================
 
+--- 'Hero - Modify Hero Skill Points'.
+--- <br> "Modify unspent skill points of `Hero`: `Modify` `Value` points"
+---@see UnitModifySkillPoints
 ---@param whichHero unit
----@param modifyMethod integer
----@param value integer
----@return boolean
+---@param modifyMethod modifyMethod default: `ModifyMethodAdd`
+---@param value integer default: `1`
+---@return boolean isSuccess
 function ModifyHeroSkillPoints(whichHero, modifyMethod, value)
 	if (modifyMethod == bj_MODIFYMETHOD_ADD) then
 		return UnitModifySkillPoints(whichHero, value)
@@ -4050,8 +4792,11 @@ end
 
 -- ===========================================================================
 
+--- 'Nothing - Item Carried By Hero Of Type'. <br> "Item carried by `Hero` of type `Item-Type`"
+---@see GetInventoryIndexOfItemTypeBJ
+---@see UnitItemInSlot
 ---@param whichUnit unit
----@param itemId integer
+---@param itemId integer default: `texp`
 ---@return item
 function GetItemOfTypeFromUnitBJ(whichUnit, itemId)
 	local index = GetInventoryIndexOfItemTypeBJ(whichUnit, itemId)
@@ -4143,7 +4888,10 @@ end
 
 -- ===========================================================================
 
----@param whichItem item
+--- 'Item - Item Is Hidden'. Items held by units are considered hidden.
+--- <br> "`Item` is hidden"
+---@see IsItemVisible
+---@param whichItem item default: `GetLastCreatedItem`
 ---@return boolean
 function IsItemHiddenBJ(whichItem)
 	return  not IsItemVisible(whichItem)
@@ -4151,7 +4899,11 @@ end
 
 -- ===========================================================================
 
----@param level integer
+--- 'Nothing - Random Item-Type'. This function corresponds to the original
+--- unclassified item system with levels 0-10. Use -1 for any level.
+--- <br> "Random level `Level` item-type"
+---@see ChooseRandomItem
+---@param level integer default: `1`, limits: `[-1,10]`
 ---@return integer
 function ChooseRandomItemBJ(level)
 	return ChooseRandomItem(level)
@@ -4159,8 +4911,12 @@ end
 
 -- ===========================================================================
 
----@param level integer
----@param whichType itemtype
+--- 'Nothing - Random Item-Type Of Class'. This function corresponds to the
+--- newer item classification system with levels 0-8. Use -1 for any level.
+--- <br> "Random level `Level`.`Class` item-type"
+---@see ChooseRandomItemEx
+---@param level integer default: `1`, limits: `[-1,8]`
+---@param whichType itemType default: `ITEM_TYPE_ANY`
 ---@return integer
 function ChooseRandomItemExBJ(level, whichType)
 	return ChooseRandomItemEx(whichType, level)
@@ -4168,6 +4924,8 @@ end
 
 -- ===========================================================================
 
+--- 'Nothing - Random Neutral Building Unit-Type'. <br> "Random neutral building unit-type"
+---@see ChooseRandomNPBuilding
 ---@return integer
 function ChooseRandomNPBuildingBJ()
 	return ChooseRandomNPBuilding()
@@ -4175,7 +4933,10 @@ end
 
 -- ===========================================================================
 
----@param level integer
+--- 'Nothing - Random Creep Unit-Type'. Use -1 for any level.
+--- <br> "Random level `Level` creep unit-type"
+---@see ChooseRandomCreep
+---@param level integer default: `1`, limits: `[-1,10]`
 ---@return integer
 function ChooseRandomCreepBJ(level)
 	return ChooseRandomCreep(level)
@@ -4183,8 +4944,12 @@ end
 
 -- ===========================================================================
 
----@param r rect
----@param actionFunc function
+--- 'Item - Pick Every Item In Region And Do Action'.
+--- <br> "Pick every item in `Region` and do `Action`"
+---@param r rect default: `GetPlayableMapRect`
+---@param actionFunc function default: `DoNothing` Wait actions should not be used within this function.
+---@see GetEnumItem Use 'Picked Item' to refer each item as it is picked.
+---@see EnumItemsInRect
 function EnumItemsInRectBJ(r, actionFunc)
 	EnumItemsInRect(r, nil, actionFunc)
 end
@@ -4204,7 +4969,7 @@ end
 
 --  Picks a random item from within a rect, matching a condition
 ---@param r rect
----@param filter? boolexpr
+---@param filter? boolexpr is destroyed after use.
 ---@return item
 function RandomItemInRectBJ(r, filter)
 	bj_itemRandomConsidered = 0
@@ -4225,8 +4990,14 @@ end
 
 -- ===========================================================================
 
+---@see IsItemVisible
+---@see IsItemOwned
+---@see IsItemInvulnerable
+---@see IsItemPowerup
+---@see IsItemSellable
+---@see IsItemPawnable
 ---@param whichItem item
----@param status integer
+---@param status itemStatus
 ---@return boolean
 function CheckItemStatus(whichItem, status)
 	if (status == bj_ITEM_STATUS_HIDDEN) then
@@ -4249,8 +5020,12 @@ end
 
 -- ===========================================================================
 
----@param itemId integer
----@param status integer
+--- 'Item - Item-Type Status Check'. <br> "`Item-Type` is `Status`."
+---@see IsItemIdPowerup
+---@see IsItemIdSellable
+---@see IsItemIdPawnable
+---@param itemId integer default: `GetItemTypeId`
+---@param status itemCodeStatus default: `bj_ITEMCODE_STATUS_POWERUP`
 ---@return boolean
 function CheckItemcodeStatus(itemId, status)
 	if (status == bj_ITEMCODE_STATUS_POWERUP) then
@@ -4326,7 +5101,11 @@ end
 
 -- ===========================================================================
 
----@param orderId integer
+--- 'Conversion - Convert Order To String'. Example order strings: 'harvest', 'move', 'smart', 'attack'.
+--- <br> "String(`Order`)"
+---@see OrderId2String for generic orders
+---@see UnitId2String for Train unit order
+---@param orderId integer default: `GetIssuedOrderIdBJ`
 ---@return string
 function OrderId2StringBJ(orderId)
 	local orderString
@@ -4349,6 +5128,14 @@ end
 
 -- ===========================================================================
 
+--- 'Event Response - Issued Order'. When responding to 'Is Issued An Order' unit events,
+--- this refers to the order being issued.
+--- <br> "Issued order"
+---@see GetIssuedOrderId
+---@see EVENT_PLAYER_UNIT_ISSUED_ORDER
+---@see EVENT_PLAYER_UNIT_ISSUED_POINT_ORDER
+---@see EVENT_PLAYER_UNIT_ISSUED_UNIT_ORDER
+---@see EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER
 ---@return integer
 function GetIssuedOrderIdBJ()
 	return GetIssuedOrderId()
@@ -4356,17 +5143,27 @@ end
 
 -- ===========================================================================
 
----@return unit
+--- 'Event Response - Killing Unit'. When responding to a 'Dies' unit event,
+--- this refers to the killer of the dying unit.
+--- <br> "Killing unit"
+---@see GetKillingUnit
+---@see EVENT_PLAYER_UNIT_DEATH
+---@return unit killer default: `nil` if a unit dies from a source other than a killing unit.
 function GetKillingUnitBJ()
 	return GetKillingUnit()
 end
 
 -- ===========================================================================
 
----@param id player
----@param unitid integer
----@param loc location
----@param face number
+--- 'Unit - Create Unit Facing Angle'. The facing angle is expected in degrees,
+--- with 0 being east and 90 being north. Has specific case for a blighted gold mine.
+--- Use 'Last Created Unit' to refer to exactly one of these units.
+--- <br> "Create `Unit` for `Player` at `Point` facing `Direction` degrees"
+---@see CreateUnit
+---@param id player default: `Player(0)`
+---@param unitId integer default: `hfoo`
+---@param loc location default: `GetRectCenter`
+---@param face number default: `RealUnitFacing`, limits: `[0,360]`
 ---@return unit
 function CreateUnitAtLocSaveLast(id, unitid, loc, face)
 	if (unitid == FourCC('ugol')) then
@@ -4380,6 +5177,10 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Unit'. This is the last unit created via a 'Unit - Create' trigger action.
+--- <br> "Last created unit"
+---@see CreateUnitAtLocSaveLast
+---@see CreateNUnitsAtLoc
 ---@return unit
 function GetLastCreatedUnit()
 	return bj_lastCreatedUnit
@@ -4387,11 +5188,17 @@ end
 
 -- ===========================================================================
 
----@param count integer
----@param unitId integer
----@param whichPlayer player
----@param loc location
----@param face number
+--- 'Unit - Create Units Facing Angle'. The facing angle is expected in degrees,
+--- with 0 being east and 90 being north.
+--- Use 'Last Created Unit Group' to refer to these created units.
+--- Use 'Last Created Unit' to refer to exactly one of these units.
+--- <br> "Create `Number` `Unit` for `Player` at `Point` facing `Direction` degrees"
+---@see CreateUnit
+---@param count integer default: `1`, limits: `[1,-)`
+---@param unitId integer default: `hfoo`
+---@param whichPlayer player default: `Player(0)`
+---@param loc location default: `GetRectCenter`
+---@param face number default: `RealUnitFacing`, limits: `[0,360]`
 ---@return group
 function CreateNUnitsAtLoc(count, unitId, whichPlayer, loc, face)
 	GroupClear(bj_lastCreatedGroup)
@@ -4406,11 +5213,16 @@ end
 
 -- ===========================================================================
 
----@param count integer
----@param unitId integer
----@param whichPlayer player
----@param loc location
----@param lookAt location
+--- 'Unit - Create Units Facing Point'. Use 'Last Created Unit Group' to refer to these created units.
+--- Use 'Last Created Unit Group' to refer to these created units.
+--- Use 'Last Created Unit' to refer to exactly one of these units.
+--- <br> "Create `Number` `Unit` for `Player` at `Point` facing `Point`"
+---@see CreateUnit
+---@param count integer default: `1`, limits: `[1,-)`
+---@param unitId integer default: `hfoo`
+---@param whichPlayer player default: `Player(0)`
+---@param loc location default: `GetRectCenter`
+---@param lookAt location default: `GetUnitLoc`
 ---@return group
 function CreateNUnitsAtLocFacingLocBJ(count, unitId, whichPlayer, loc, lookAt)
 	return CreateNUnitsAtLoc(count, unitId, whichPlayer, loc, AngleBetweenPoints(loc, lookAt))
@@ -4424,6 +5236,11 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Unit Group'. This is a copy of the last set of units created via a 'Unit - Create' trigger action.
+--- <br> "Last created unit group"
+---@see CreateNUnitsAtLoc
+---@see bj_groupLastCreatedDest
+---@see bj_wantDestroyGroup
 ---@return group
 function GetLastCreatedGroup()
 	bj_groupLastCreatedDest = CreateGroup()
@@ -4433,9 +5250,12 @@ end
 
 -- ===========================================================================
 
----@param unitid integer
----@param whichPlayer player
----@param loc location
+--- 'Unit - Create Corpse'. Not all units have corpse forms. Use 'Last Created Unit' to refer to this unit.
+--- <br> "Create a `Unit` corpse for `Player` at `Point`"
+---@see CreateCorpse
+---@param unitid integer default: `FourCC 'hfoo'`
+---@param whichPlayer player default: `Player(0)`
+---@param loc location default: `GetRectCenter()`
 ---@return unit
 function CreateCorpseLocBJ(unitid, whichPlayer, loc)
 	bj_lastCreatedUnit = CreateCorpse(whichPlayer, unitid, GetLocationX(loc), GetLocationY(loc), GetRandomReal(0, 360))
@@ -4528,11 +5348,15 @@ end
 
 -- ===========================================================================
 
----@param style integer
----@param unitid integer
----@param whichPlayer player
----@param loc location
----@param facing number
+--- 'Unit - Create Permanent Corpse'.
+--- Fleshy corpses will often appear skeletal for the first 8 seconds of their existence.
+--- <br> "Create a permanent `Style` `Unit` corpse for `Player` at `Point` facing `Direction` degrees"
+---@see CreateCorpse
+---@param style corpseCreation default: `1` (bone)
+---@param unitid integer default: `hfoo`
+---@param whichPlayer player default: `Player(0)`
+---@param loc location default: `GetRectCenter`
+---@param facing number default: `GetRandomDirectionDeg`, limits: `[0,360]`
 ---@return unit
 function CreatePermanentCorpseLocBJ(style, unitid, whichPlayer, loc, facing)
 	bj_lastCreatedUnit = CreateCorpse(whichPlayer, unitid, GetLocationX(loc), GetLocationY(loc), facing)
@@ -4556,9 +5380,11 @@ end
 
 -- ===========================================================================
 
----@param whichState unitstate
----@param whichUnit unit
----@return number
+--- 'Unit - Property'. <br> "`Property` of `Unit`"
+---@see GetUnitState
+---@param whichState unitState default: `UnitStateLife`
+---@param whichUnit unit default: `GetTriggerUnit`
+---@return number stateValue
 function GetUnitStateSwap(whichState, whichUnit)
 	return GetUnitState(whichUnit, whichState)
 end
@@ -4566,8 +5392,8 @@ end
 -- ===========================================================================
 
 ---@param whichUnit unit
----@param whichState unitstate
----@param whichMaxState unitstate
+---@param whichState unitState
+---@param whichMaxState unitState
 ---@return number
 function GetUnitStatePercent(whichUnit, whichState, whichMaxState)
 	local value = GetUnitState(whichUnit, whichState)
@@ -4583,16 +5409,24 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
----@return number
+--- 'Unit - Percentage Life'. <br> "Percentage life of `Unit`"
+---@see GetUnitState
+---@see UNIT_STATE_LIFE
+---@see UNIT_STATE_MAX_LIFE
+---@param whichUnit unit default: `GetTriggerUnit`
+---@return number lifePercent limits: [0, 100]
 function GetUnitLifePercent(whichUnit)
 	return GetUnitStatePercent(whichUnit, UNIT_STATE_LIFE, UNIT_STATE_MAX_LIFE)
 end
 
 -- ===========================================================================
 
----@param whichUnit unit
----@return number
+--- 'Unit - Percentage Mana'. <br> "Percentage mana of `Unit`"
+---@see GetUnitState
+---@see UNIT_STATE_MANA
+---@see UNIT_STATE_MAX_MANA
+---@param whichUnit unit default: `GetTriggerUnit`
+---@return number manaPercent limits: [0, 100]
 function GetUnitManaPercent(whichUnit)
 	return GetUnitStatePercent(whichUnit, UNIT_STATE_MANA, UNIT_STATE_MAX_MANA)
 end
@@ -4635,7 +5469,10 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
+--- 'Selection - Clear Selection For Player'. Forces a player to deselect all units.
+--- <br> "Clear selection for `Player`."
+---@see ClearSelection
+---@param whichPlayer player default: `Player(0)`
 function ClearSelectionForPlayer(whichPlayer)
 	if (GetLocalPlayer() == whichPlayer) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -4723,7 +5560,10 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Unit Is Dead'. Warning: this method is prone to errors.
+--- <br> "`Unit` is dead"
+---@see GetUnitState
+---@param whichUnit unit default: `GetTriggerUnit`
 ---@return boolean
 function IsUnitDeadBJ(whichUnit)
 	return GetUnitState(whichUnit, UNIT_STATE_LIFE) <= 0
@@ -4731,7 +5571,10 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Unit Is Alive'. Warning: this method is prone to errors.
+--- <br> "`Unit` is alive"
+---@see GetUnitState
+---@param whichUnit unit default: `GetTriggerUnit`
 ---@return boolean
 function IsUnitAliveBJ(whichUnit)
 	return  not IsUnitDeadBJ(whichUnit)
@@ -4747,7 +5590,11 @@ end
 
 -- ===========================================================================
 
---  Returns true if every unit of the group is dead.
+--- 'Unit Group - Units Of Unit Group Are Dead'.
+--- This is true if every unit in the unit group is dead.
+--- Warning: this method is prone to errors.
+--- <br> "All units of `Unit Group` are dead"
+---@see IsUnitDeadBJ
 ---@param g group
 ---@return boolean
 function IsUnitGroupDeadBJ(g)
@@ -4774,7 +5621,9 @@ end
 
 -- ===========================================================================
 
---  Returns true if the group contains no units.
+--- 'Unit Group - Unit Group Is Empty'. This is true if the unit group contains no units.
+--- <br> "`Unit Group` is empty"
+---@see IsUnitGroupEmptyBJEnum
 ---@param g group
 ---@return boolean
 function IsUnitGroupEmptyBJ(g)
@@ -4803,7 +5652,10 @@ end
 
 -- ===========================================================================
 
---  Returns true if every unit of the group is within the given rect.
+--- 'Unit Group - Units Of Unit Group Are In Region'.
+--- This is true if every unit in the unit group is in the given region.
+--- <br> "All units of `Unit Group` are in `Region`"
+---@see IsUnitGroupInRectBJ
 ---@param g group
 ---@param r rect
 ---@return boolean
@@ -4816,7 +5668,11 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Unit Is Hidden'. A unit can be hidden with the 'Unit - Hide' trigger action,
+--- or by placing the unit into a transport, Soul Gem, altar, etc.
+--- <br> "`Unit` is hidden"
+---@see IsUnitHidden
+---@param whichUnit unit default: `GetTriggerUnit`
 ---@return boolean
 function IsUnitHiddenBJ(whichUnit)
 	return IsUnitHidden(whichUnit)
@@ -4850,8 +5706,11 @@ end
 
 -- ===========================================================================
 
+--- 'Unit - Issue Haunt Order'. Seeks for a `'ngol'` to issue an `'ugol'` target order to.
+--- <br> "Order `Unit` to build a blighted gold mine at `Point`"
+---@see IssueTargetOrderById
 ---@param whichPeon unit
----@param loc location
+---@param loc location default: `GetRectCenter`
 ---@return boolean
 function IssueHauntOrderAtLocBJ(whichPeon, loc)
 	local g = nil
@@ -4874,9 +5733,12 @@ end
 
 -- ===========================================================================
 
+--- 'Unit - Issue Build Order'. <br> "Order `Unit` to build a `Unit-Type` at `Point`"
+---@see IssueHauntOrderAtLocBJ in case of `'ugol'`, searches for the gold mine
+---@see IssueBuildOrderById
 ---@param whichPeon unit
----@param unitId integer
----@param loc location
+---@param unitId integer default: `hbar`
+---@param loc location default: `GetRectCenter`
 ---@return boolean
 function IssueBuildOrderByIdLocBJ(whichPeon, unitId, loc)
 	if (unitId == FourCC('ugol')) then
@@ -4888,8 +5750,13 @@ end
 
 -- ===========================================================================
 
+--- 'Unit - Issue Train/Upgrade Order'.
+--- This action can be used to order a unit to upgrade itself.
+--- A Town Hall, for example, can be upgraded by ordering it to train a Keep.
+--- <br> "Order `Unit` to train/upgrade to a `Unit-Type`"
+---@see IssueImmediateOrderById
 ---@param whichUnit unit
----@param unitId integer
+---@param unitId integer default: `hfoo`
 ---@return boolean
 function IssueTrainOrderByIdBJ(whichUnit, unitId)
 	return IssueImmediateOrderById(whichUnit, unitId)
@@ -4897,8 +5764,14 @@ end
 
 -- ===========================================================================
 
----@param g group
----@param unitId integer
+--- 'Unit Group - Issue Train Order'.
+--- This action can also be used to order a unit to upgrade itself.
+--- A Town Hall, for example, can be upgraded by ordering it to train a Keep.
+--- This will issue an order to at most 12 units from the specified unit group.
+--- <br> "Order `Unit Group` to train a `Unit-Type`"
+---@see GroupImmediateOrderById
+---@param g group default: `GetUnitsInRectAll`
+---@param unitId integer default: `hfoo`
 ---@return boolean
 function GroupTrainOrderByIdBJ(g, unitId)
 	return GroupImmediateOrderById(g, unitId)
@@ -4906,8 +5779,12 @@ end
 
 -- ===========================================================================
 
+--- 'Unit - Issue Research Order'.
+--- Weapons and armor upgrades can be researched multiple times via this trigger action.
+--- <br> "Order `Unit` to research `Tech-Type`"
+---@see IssueImmediateOrderById
 ---@param whichUnit unit
----@param techId integer
+---@param techId integer default: `Rhde`
 ---@return boolean
 function IssueUpgradeOrderByIdBJ(whichUnit, techId)
 	return IssueImmediateOrderById(whichUnit, techId)
@@ -4915,13 +5792,21 @@ end
 
 -- ===========================================================================
 
+--- 'Event Response - Attacked Unit'. When responding to an 'Is Attacked' unit event, this refers to the unit that is being attacked.
+--- <br> "Attacked unit"
 ---@return unit
+---@see GetTriggerUnit
+---@see EVENT_PLAYER_UNIT_ATTACKED
 function GetAttackedUnitBJ()
 	return GetTriggerUnit()
 end
 
 -- ===========================================================================
 
+--- 'Change Unit Flying Height'. Only flying units use flying heights.
+--- The unit has to be either flying or a morph ability into a flying unit.
+--- <br>"Change `Unit` flying height to `Height` at `Rate`."
+---@see SetUnitFlyHeight
 ---@param whichUnit unit
 ---@param newHeight number
 ---@param rate number
@@ -4931,6 +5816,10 @@ end
 
 -- ===========================================================================
 
+--- 'Change Unit Turn Speed'. A unit's turn speed determines how quickly the unit changes direction.
+--- Turn speed values are expected to be between 0 and 1, with smaller numbers indicating slower turning rates.
+--- <br>"Change `Unit` turn speed to `Value`."
+---@see SetUnitTurnSpeed
 ---@param whichUnit unit
 ---@param turnSpeed number
 function SetUnitTurnSpeedBJ(whichUnit, turnSpeed)
@@ -4939,6 +5828,9 @@ end
 
 -- ===========================================================================
 
+--- 'Change Unit Prop Window Angle'. The angle is cropped between 1 and 359,
+--- <br> "Change `Unit` prop window angle to `Angle` degrees."
+---@see SetUnitPropWindow
 ---@param whichUnit unit
 ---@param propWindow number
 function SetUnitPropWindowBJ(whichUnit, propWindow)
@@ -4955,22 +5847,31 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
----@return number
+--- 'Unit - Prop Window Angle (Current)'. <br> "Current prop window angle of `Unit`"
+---@see GetUnitPropWindow
+---@see GetUnitDefaultPropWindow
+---@param whichUnit unit default: `GetTriggerUnit`
+---@return number propWindow
 function GetUnitPropWindowBJ(whichUnit)
 	return GetUnitPropWindow(whichUnit) * bj_RADTODEG
 end
 
 -- ===========================================================================
 
----@param whichUnit unit
----@return number
+--- 'Unit - Prop Window Angle (Default)'. <br> "Default prop window angle of `Unit`"
+---@see GetUnitPropWindow
+---@see GetUnitDefaultPropWindow
+---@param whichUnit unit default: `GetTriggerUnit`
+---@return number defaultPropWindow
 function GetUnitDefaultPropWindowBJ(whichUnit)
 	return GetUnitDefaultPropWindow(whichUnit)
 end
 
 -- ===========================================================================
 
+--- 'Change Unit Blend Time'. A unit's blend time determines how quickly the unit's body parts turn to face a direction.
+--- <br>"Change `Unit` blend time to `Value`."
+---@see SetUnitBlendTime
 ---@param whichUnit unit
 ---@param blendTime number
 function SetUnitBlendTimeBJ(whichUnit, blendTime)
@@ -5034,7 +5935,12 @@ end
 
 -- ===========================================================================
 
----@param enable boolean
+--- 'Player - Enable/Disable Sleeping For All Creeps'.
+--- This affects nocturnal sleep, not magical sleep.
+--- <br> "`Enable/Disable` sleeping for all creeps"
+---@param enable boolean default: `Disable`
+---@see PLAYER_STATE_NO_CREEP_SLEEP
+---@see UnitWakeUp
 function EnableCreepSleepBJ(enable)
 	SetPlayerState(Player(PLAYER_NEUTRAL_AGGRESSIVE), PLAYER_STATE_NO_CREEP_SLEEP, IntegerTertiaryOp(enable, 0, 1))
 
@@ -5055,23 +5961,32 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Unit Generates Alarms'. <br> "`Unit` generates alarms"
+---@param whichUnit unit default: `GetTriggerUnit`
 ---@return boolean
+---@see UnitIgnoreAlarmToggled
 function DoesUnitGenerateAlarms(whichUnit)
 	return  not UnitIgnoreAlarmToggled(whichUnit)
 end
 
 -- ===========================================================================
 
+---@see PauseAllUnitsBJ
 function PauseAllUnitsBJEnum()
 	PauseUnit(GetEnumUnit(), bj_pauseAllUnitsFlag)
 end
 
 -- ===========================================================================
 
---  Pause all units
-
----@param pause boolean
+--- 'Unit - Pause/Unpause All Units'. A paused unit stops and performs no orders,
+--- but remembers its orders and continues them upon being unpaused.
+--- This action only affects units that exist when this action is run.
+--- - Buffs/effects are suspended
+--- - Orders are stored when paused and fired on unpause
+--- - The paused unit does not accept powerups. `UnitAddItem` returns true but the item is not picked up
+--- <br> "`Pause/Unpause` all units"
+---@see PauseUnit
+---@param pause boolean default: `PauseUnpauseOptionPause`
 function PauseAllUnitsBJ(pause)
 	local index
 	local indexPlayer
@@ -5101,15 +6016,24 @@ end
 
 -- ===========================================================================
 
----@param pause boolean
----@param whichUnit unit
+--- 'Unit - Pause/Unpause'. A paused unit stops and performs no orders,
+--- but remembers its orders and continues them upon being unpaused.
+--- - Buffs/effects are suspended
+--- - Orders are stored when paused and fired on unpause
+--- - The paused unit does not accept powerups. `UnitAddItem` returns true but the item is not picked up
+--- <br> "`Pause/Unpause` `Unit`"
+---@see PauseUnit
+---@param pause boolean default: `PauseUnpauseOptionPause`
+---@param whichUnit unit default: `GetTriggerUnit`
 function PauseUnitBJ(pause, whichUnit)
 	PauseUnit(whichUnit, pause)
 end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Unit Is Paused'. <br> "`Unit` is paused"
+---@see IsUnitPaused
+---@param whichUnit unit default: `GetTriggerUnit`
 ---@return boolean
 function IsUnitPausedBJ(whichUnit)
 	return IsUnitPaused(whichUnit)
@@ -5143,7 +6067,7 @@ end
 
 -- ===========================================================================
 
----@param buffType integer
+---@param buffType buffType
 ---@param whichUnit unit
 function UnitRemoveBuffsBJ(buffType, whichUnit)
 	if (buffType == bj_REMOVEBUFFS_POSITIVE) then
@@ -5161,8 +6085,8 @@ end
 
 -- ===========================================================================
 
----@param polarity integer
----@param resist integer
+---@param polarity buffPolarity
+---@param resist buffResist
 ---@param whichUnit unit
 ---@param bTLife boolean
 ---@param bAura boolean
@@ -5177,8 +6101,8 @@ end
 
 -- ===========================================================================
 
----@param polarity integer
----@param resist integer
+---@param polarity buffPolarity
+---@param resist buffResist
 ---@param whichUnit unit
 ---@param bTLife boolean
 ---@param bAura boolean
@@ -5212,7 +6136,7 @@ end
 
 -- ===========================================================================
 
----@param whichType unittype
+---@param whichType unitType
 ---@param whichUnit unit
 ---@return boolean
 function UnitRemoveTypeBJ(whichType, whichUnit)
@@ -5221,7 +6145,7 @@ end
 
 -- ===========================================================================
 
----@param whichType unittype
+---@param whichType unitType
 ---@param whichUnit unit
 ---@return boolean
 function UnitAddTypeBJ(whichType, whichUnit)
@@ -5248,7 +6172,11 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Explode'. Kills the unit, triggering the Explode animation and leaving no corpse.
+--- <br> "Explode `Unit`."
+---@see SetUnitExploded
+---@see KillUnit
+---@param whichUnit unit default: `GetTriggerUnit`
 function ExplodeUnitBJ(whichUnit)
 	SetUnitExploded(whichUnit, true)
 	KillUnit(whichUnit)
@@ -5256,6 +6184,10 @@ end
 
 -- ===========================================================================
 
+--- 'Event Response - Transporting Unit'. When responding to an 'Is Loaded Into A Transport' unit event,
+--- this refers to the transport that loaded the unit.
+--- <br> "Transporting unit"
+---@see EVENT_PLAYER_UNIT_LOADED
 ---@return unit
 function GetTransportUnitBJ()
 	return GetTransportUnit()
@@ -5263,6 +6195,11 @@ end
 
 -- ===========================================================================
 
+--- 'Event Response - Loading Unit'. When responding to an 'Is Loaded Into A Transport' unit event,
+--- this refers to the unit that is being loaded.
+--- <br> "Loading unit"
+---@see GetLoadedUnit
+---@see EVENT_PLAYER_UNIT_LOADED
 ---@return unit
 function GetLoadedUnitBJ()
 	return GetLoadedUnit()
@@ -5270,7 +6207,9 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Unit Is In Transport'. <br> "`Unit` is loaded into `Transport`."
+---@see IsUnitInTransport
+---@param whichUnit unit default: `GetTriggerUnit`
 ---@param whichTransport unit
 ---@return boolean
 function IsUnitInTransportBJ(whichUnit, whichTransport)
@@ -5279,7 +6218,9 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Unit Is Being Transported'. <br> "`Unit` is being transported"
+---@see IsUnitLoaded
+---@param whichUnit unit default: `GetTriggerUnit`
 ---@return boolean
 function IsUnitLoadedBJ(whichUnit)
 	return IsUnitLoaded(whichUnit)
@@ -5287,7 +6228,9 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Unit Is An Illusion'. <br> "`Unit` is an illusion"
+---@see IsUnitIllusion
+---@param whichUnit unit default: `GetTriggerUnit`
 ---@return boolean
 function IsUnitIllusionBJ(whichUnit)
 	return IsUnitIllusion(whichUnit)
@@ -5297,9 +6240,10 @@ end
 
 --  This attempts to replace a unit with a new unit type by creating a new
 --  unit of the desired type using the old unit's location, facing, etc.
+---@see GetLastReplacedUnitBJ
 ---@param whichUnit unit
 ---@param newUnitId integer
----@param unitStateMethod integer
+---@param unitStateMethod unitStateAdjMethod
 ---@return unit
 function ReplaceUnitBJ(whichUnit, newUnitId, unitStateMethod)
 	local oldUnit = whichUnit
@@ -5392,6 +6336,9 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Replaced Unit'. This is the last unit created via a 'Unit - Replace' trigger action.
+--- <br> "Last replaced unit"
+---@see ReplaceUnitBJ
 ---@return unit
 function GetLastReplacedUnitBJ()
 	return bj_lastReplacedUnit
@@ -5419,20 +6366,28 @@ end
 
 -- ===========================================================================
 
----@param itemId integer
----@param whichUnit unit
----@param currentStock integer
----@param stockMax integer
+--- 'Neutral Building - Add Item-Type (To Marketplace)'.
+--- This only affects a building if it has the 'Sell Items' ability.
+--- <br> "Add `Item-Type` to `Marketplace` with `Count` in stock and a max stock of `Max`"
+---@see AddItemToStock
+---@param itemId integer default: `FourCC 'texp'`
+---@param whichUnit unit default: `GetTriggerUnit()`
+---@param currentStock integer default: 0
+---@param stockMax integer default: 1
 function AddItemToStockBJ(itemId, whichUnit, currentStock, stockMax)
 	AddItemToStock(whichUnit, itemId, currentStock, stockMax)
 end
 
 -- ===========================================================================
 
----@param unitId integer
----@param whichUnit unit
----@param currentStock integer
----@param stockMax integer
+--- 'Neutral Building - Add Unit-Type (To Marketplace)'.
+--- This only affects a building if it has the 'Sell Units' ability.
+--- <br> "Add `Unit-Type` to `Marketplace` with `Count` in stock and a max stock of `Max`"
+---@see AddUnitToStock
+---@param unitId integer default: `FourCC 'hfoo'`
+---@param whichUnit unit default: `GetTriggerUnit()`
+---@param currentStock integer default: `0`
+---@param stockMax integer default: `1`
 function AddUnitToStockBJ(unitId, whichUnit, currentStock, stockMax)
 	AddUnitToStock(whichUnit, unitId, currentStock, stockMax)
 end
@@ -5468,8 +6423,8 @@ end
 ---@param radius number
 ---@param loc location
 ---@param amount number
----@param whichAttack attacktype
----@param whichDamage damagetype
+---@param whichAttack attackType
+---@param whichDamage damageType
 ---@return boolean
 function UnitDamagePointLoc(whichUnit, delay, radius, loc, amount, whichAttack, whichDamage)
 	return UnitDamagePoint(whichUnit, delay, radius, GetLocationX(loc), GetLocationY(loc), amount, true, false, whichAttack, whichDamage, WEAPON_TYPE_WHOKNOWS)
@@ -5480,8 +6435,8 @@ end
 ---@param whichUnit unit
 ---@param target unit
 ---@param amount number
----@param whichAttack attacktype
----@param whichDamage damagetype
+---@param whichAttack attackType
+---@param whichDamage damageType
 ---@return boolean
 function UnitDamageTargetBJ(whichUnit, target, amount, whichAttack, whichDamage)
 	return UnitDamageTarget(whichUnit, target, amount, true, false, whichAttack, whichDamage, WEAPON_TYPE_WHOKNOWS)
@@ -5494,11 +6449,15 @@ end
 
 -- ===========================================================================
 
----@param objectid integer
----@param loc location
----@param facing number
----@param scale number
----@param variation integer
+--- 'Destructible - Create'. The facing angle is expected in degrees, with 0 being east
+--- and 90 being north. Use 'Last Created Destructible' to refer to this destructible.
+--- <br> "Create a `Destructible-Type` at `Point` facing `Direction` with scale `Scale` and variation `Variation`"
+---@see CreateDestructable
+---@param objectid integer default: `FourCC 'LTlt'`
+---@param loc location default: `GetRectCenter()`
+---@param facing number default: `GetRandomReal(0, 360)`
+---@param scale number default: `1`, limits: `[0,-)`
+---@param variation integer default: `0`, limits: `[0,-)`
 ---@return destructable
 function CreateDestructableLoc(objectid, loc, facing, scale, variation)
 	bj_lastCreatedDestructable = CreateDestructable(objectid, GetLocationX(loc), GetLocationY(loc), facing, scale, variation)
@@ -5507,12 +6466,16 @@ end
 
 -- ===========================================================================
 
----@param objectid integer
----@param loc location
----@param facing number
----@param scale number
----@param variation integer
+--- 'Destructible - Create (Dead)'.
+--- <br> "Create a dead `Destructible-Type` at `Point` facing `Direction` with scale `Scale` and variation `Variation`"
+---@param objectid integer default: `FourCC 'LTlt'`
+---@param loc location default: `GetRectCenter()`
+---@param facing number default: `GetRandomReal(0, 360)` expected in degrees, with 0 being east and 90 being north.
+---@param scale number default: `1`, limits: `[0,-)`
+---@param variation integer default: `0`, limits: `[0,-)`
 ---@return destructable
+---@see CreateDeadDestructable
+---@see GetLastCreatedDestructable Use 'Last Created Destructible' to refer to this destructible.
 function CreateDeadDestructableLocBJ(objectid, loc, facing, scale, variation)
 	bj_lastCreatedDestructable = CreateDeadDestructable(objectid, GetLocationX(loc), GetLocationY(loc), facing, scale, variation)
 	return bj_lastCreatedDestructable
@@ -5520,7 +6483,10 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Destructible'. This is the last destructible created via a 'Destructible - Create' trigger action.
+--- <br> "Last created destructible"
 ---@return destructable
+---@see CreateDestructableLoc
 function GetLastCreatedDestructable()
 	return bj_lastCreatedDestructable
 end
@@ -5543,7 +6509,9 @@ end
 
 -- ===========================================================================
 
----@param d destructable
+--- 'Destructible - Destructible Is Invulnerable'. <br> "`Destructible` is invulnerable"
+---@see IsDestructableInvulnerable
+---@param d destructable default: `GetLastCreatedDestructable`
 ---@return boolean
 function IsDestructableInvulnerableBJ(d)
 	return IsDestructableInvulnerable(d)
@@ -5551,23 +6519,33 @@ end
 
 -- ===========================================================================
 
----@param whichDestructable destructable
+--- 'Destructible - Position Of Destructible'. <br> "Position of `Destructible`"
+---@param whichDestructable destructable default: `GetLastCreatedDestructable`
 ---@return location
+---@see GetDestructableX
+---@see GetDestructableY
 function GetDestructableLoc(whichDestructable)
 	return Location(GetDestructableX(whichDestructable), GetDestructableY(whichDestructable))
 end
 
 -- ===========================================================================
 
----@param r rect
----@param actionFunc function
+--- 'Destructible - Pick Every Destructible In Region And Do Action'.
+--- This works for every destructible in the region, including dead destructibles.
+--- <br> "Pick every destructible in `Region` and do `Action`"
+---@param r rect default: `GetPlayableMapRect`
+---@param actionFunc function default: `DoNothing` Wait actions should not be used within this function.
+---@see GetEnumDestructable Use 'Picked Destructible' to refer each destructible as it is picked.
+---@see EnumDestructablesInRect
 function EnumDestructablesInRectAll(r, actionFunc)
 	EnumDestructablesInRect(r, nil, actionFunc)
 end
 
 -- ===========================================================================
 
+--- Checks if the Matching Desctuctible is inside the circle
 ---@return boolean
+---@see EnumDestructablesInCircleBJ
 function EnumDestructablesInCircleBJFilter()
 	local destLoc = GetDestructableLoc(GetFilterDestructable())
 	local result
@@ -5579,7 +6557,9 @@ end
 
 -- ===========================================================================
 
----@param d destructable
+--- 'Destructible - Destructible Is Dead'. <br> "`Destructible` is dead"
+---@see GetDestructableLife `<= 0`
+---@param d destructable default: `GetLastCreatedDestructable`
 ---@return boolean
 function IsDestructableDeadBJ(d)
 	return GetDestructableLife(d) <= 0
@@ -5587,7 +6567,9 @@ end
 
 -- ===========================================================================
 
----@param d destructable
+--- 'Destructible - Destructible Is Alive'. <br> "`Destructible` is alive"
+---@see GetDestructableLife `> 0`
+---@param d destructable default: `GetLastCreatedDestructable`
 ---@return boolean
 function IsDestructableAliveBJ(d)
 	return  not IsDestructableDeadBJ(d)
@@ -5608,7 +6590,7 @@ end
 
 --  Picks a random destructable from within a rect, matching a condition
 ---@param r rect
----@param filter? boolexpr
+---@param filter? boolexpr is destroyed after use.
 ---@return destructable
 function RandomDestructableInRectBJ(r, filter)
 	bj_destRandomConsidered = 0
@@ -5629,11 +6611,16 @@ end
 
 -- ===========================================================================
 
---  Enumerates within a rect, with a filter to narrow the enumeration down
---  objects within a circular area.
----@param radius number
----@param loc location
----@param actionFunc function
+--- 'Destructible - Pick Every Destructible In Circle And Do Action'.
+--- This works for every destructible in the circle, including dead destructibles.
+--- Uses a filter to narrow the enumeration down within a circular area.
+--- <br> "Pick every destructible within `Radius` of `Point` and do `Action`"
+---@param radius number default: `256`
+---@param loc location default: `GetRectCenter`
+---@param actionFunc function default: `DoNothing` Wait actions should not be used within this function.
+---@see GetEnumDestructable Use 'Picked Destructible' to refer each destructible as it is picked.
+---@see EnumDestructablesInRect
+---@see EnumDestructablesInCircleBJFilter
 function EnumDestructablesInCircleBJ(radius, loc, actionFunc)
 	local r
 
@@ -5664,8 +6651,12 @@ end
 
 -- ===========================================================================
 
----@param gateOperation integer
----@param d destructable
+--- 'Destructible - Open/Close/Destroy Gate'.
+--- Kills or restores the gate and sets the appropriate gate animation.
+--- <br> "`Open/Close/Destroy` `Gate`"
+---@see SetDestructableAnimation
+---@param gateOperation gateOp
+---@param d destructable default: `GateOperationOpen`
 function ModifyGateBJ(gateOperation, d)
 	if (gateOperation == bj_GATEOPERATION_CLOSE) then
 		if (GetDestructableLife(d) <= 0) then
@@ -5689,9 +6680,11 @@ end
 
 -- ===========================================================================
 
---  Determine the elevator's height from its occlusion height.
+--- 'Destructible - Elevator Height'. Determine the elevator's height from its occlusion height.
+--- <br> "Height of `Elevator`"
 ---@param d destructable
 ---@return integer
+---@see ChangeElevatorHeight An elevator's height can be changed using the 'Destructible - Set Elevator Height' action.
 function GetElevatorHeight(d)
 	local height
 
@@ -5704,12 +6697,15 @@ end
 
 -- ===========================================================================
 
+--- 'Destructible - Set Elevator Height'.
 --  To properly animate an elevator, we must know not only what height we
---  want to change to, but also what height we are currently at.  This code
+--  want to change to, but also what height we are currently at. This code
 --  determines the elevator's current height from its occlusion height.
 --  Arbitrarily changing an elevator's occlusion height is thus inadvisable.
+--- <br> "Set height of `Elevator` to `Height`"
 ---@param d destructable
----@param newHeight integer
+---@param newHeight integer default: `1`, limits: `[1,3]`
+---@see GetElevatorHeight
 function ChangeElevatorHeight(d, newHeight)
 	local oldHeight
 
@@ -5893,8 +6889,9 @@ end
 
 -- ===========================================================================
 
----@param open boolean
----@param walls integer
+--- 'Destructible - Open/Close Elevator Walls'. <br> "`Open/Close` `Walls` of `Elevator`"
+---@param open boolean default: `false`
+---@param walls elevatorWall default: `bj_ELEVATOR_WALL_TYPE_ALL`
 ---@param d destructable
 function ChangeElevatorWalls(open, walls, d)
 	local x = GetDestructableX(d)
@@ -5979,8 +6976,10 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param key string
+--- 'Game - Force UI Key'. <br> "Force `Player` to press the key `Key`."
+---@param whichPlayer player default: `Player(0)`
+---@param key string default: `"A"`
+---@see ForceUIKey
 function ForceUIKeyBJ(whichPlayer, key)
 	if (GetLocalPlayer() == whichPlayer) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -5990,7 +6989,9 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
+--- 'Game - Force UI Cancel'. <br> "Force `Player` to press Escape/Cancel"
+---@param whichPlayer player default: `Player(0)`
+---@see ForceUICancel
 function ForceUICancelBJ(whichPlayer)
 	if (GetLocalPlayer() == whichPlayer) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -6023,7 +7024,10 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit Group - Add Unit'. This adds a unit to a Unit Group variable. This does not affect the unit itself.
+--- <br> "Add `Unit` to `Unit Group`"
+---@see GroupAddUnit
+---@param whichUnit unit default: `GetTriggerUnit`
 ---@param whichGroup group
 function GroupAddUnitSimple(whichUnit, whichGroup)
 	GroupAddUnit(whichGroup, whichUnit)
@@ -6031,7 +7035,11 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit Group - Remove Unit'. This removes a unit from a Unit Group variable.
+--- This does not affect the unit itself.
+--- <br> "Remove `Unit` from `Unit Group`."
+---@see GroupRemoveUnit
+---@param whichUnit unit default: `GetTriggerUnit`
 ---@param whichGroup group
 function GroupRemoveUnitSimple(whichUnit, whichGroup)
 	GroupRemoveUnit(whichGroup, whichUnit)
@@ -6045,6 +7053,10 @@ end
 
 -- ===========================================================================
 
+--- 'Unit Group - Add Unit Group'. Adds all units of a unit group to a Unit Group variable.
+--- This does not affect the units themselves.
+--- <br> "Add all units of `Unit Group` to `Unit Group`"
+---@see GroupAddGroupEnum
 ---@param sourceGroup group
 ---@param destGroup group
 function GroupAddGroup(sourceGroup, destGroup)
@@ -6070,6 +7082,11 @@ end
 
 -- ===========================================================================
 
+--- 'Unit Group - Remove Unit Group'.
+--- This removes all units of a unit group from a Unit Group variable.
+--- This does not affect the units themselves.
+--- <br> "Remove all units of `Unit Group` from `Unit Group`."
+---@see GroupRemoveGroupEnum
 ---@param sourceGroup group
 ---@param destGroup group
 function GroupRemoveGroup(sourceGroup, destGroup)
@@ -6089,16 +7106,22 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
+--- 'Player Group - Add Player'. This adds a player to a Player Group variable. This does not affect the player.
+--- <br> "Add `Player` to `Player Group`"
+---@param whichPlayer player default: `Player(0)`
 ---@param whichForce force
+---@see ForceAddPlayer
 function ForceAddPlayerSimple(whichPlayer, whichForce)
 	ForceAddPlayer(whichForce, whichPlayer)
 end
 
 -- ===========================================================================
 
----@param whichPlayer player
+--- 'Player Group - Remove Player'. This removes a player from a Player Group variable. This does not affect the player.
+--- <br> "Remove `Player` from `Player Group`."
+---@param whichPlayer player default: `Player(0)`
 ---@param whichForce force
+---@see ForceRemovePlayer
 function ForceRemovePlayerSimple(whichPlayer, whichForce)
 	ForceRemovePlayer(whichForce, whichPlayer)
 end
@@ -6120,7 +7143,9 @@ end
 
 -- ===========================================================================
 
---  Picks a random unit from a group.
+--- 'Nothing - Random Unit From Unit Group'. Picks a random unit from a group.
+--- <br> "Random unit from `Unit Group`"
+---@see GroupPickRandomUnitEnum
 ---@param whichGroup group
 ---@return unit
 function GroupPickRandomUnit(whichGroup)
@@ -6142,8 +7167,7 @@ end
 
 -- ===========================================================================
 
---  See GroupPickRandomUnitEnum for the details of this algorithm.
---
+---@see GroupPickRandomUnitEnum for the details of this algorithm.
 function ForcePickRandomPlayerEnum()
 	bj_forceRandomConsidered = bj_forceRandomConsidered + 1
 	if (GetRandomInt(1, bj_forceRandomConsidered) == 1) then
@@ -6153,7 +7177,9 @@ end
 
 -- ===========================================================================
 
---  Picks a random player from a force.
+--- 'Nothing - Random Player From Player Group'. Picks a random player from a force.
+--- <br> "Random player from `Player Group`"
+---@see ForcePickRandomPlayerEnum
 ---@param whichForce force
 ---@return player
 function ForcePickRandomPlayer(whichForce)
@@ -6166,7 +7192,7 @@ end
 -- ===========================================================================
 
 ---@param whichPlayer player
----@param enumFilter? boolexpr
+---@param enumFilter? boolexpr is destroyed after use.
 ---@param enumAction function
 function EnumUnitsSelected(whichPlayer, enumFilter, enumAction)
 	local g = CreateGroup()
@@ -6179,8 +7205,12 @@ end
 
 -- ===========================================================================
 
----@param r rect
----@param filter? boolexpr
+--- 'Nothing - Units In Region Matching Condition'. <br> "Units in `Region` matching `Condition`"
+---@see GroupEnumUnitsInRect
+---@see GetFilterUnit refers to the unit on whom the comparison is being performed.
+---@see DestroyGroup
+---@param r rect default: `GetPlayableMapRect`
+---@param filter? boolexpr is destroyed after use
 ---@return group
 function GetUnitsInRectMatching(r, filter)
 	local g = CreateGroup()
@@ -6191,7 +7221,10 @@ end
 
 -- ===========================================================================
 
----@param r rect
+--- 'Nothing - Units In Region'. <br> "Units in `Region`"
+---@see GroupEnumUnitsInRect
+---@see DestroyGroup
+---@param r rect default: `GetPlayableMapRect`
 ---@return group
 function GetUnitsInRectAll(r)
 	return GetUnitsInRectMatching(r, nil)
@@ -6199,6 +7232,7 @@ end
 
 -- ===========================================================================
 
+---@see GetUnitsInRectOfPlayer
 ---@return boolean
 function GetUnitsInRectOfPlayerFilter()
 	return GetOwningPlayer(GetFilterUnit()) == bj_groupEnumOwningPlayer
@@ -6206,8 +7240,12 @@ end
 
 -- ===========================================================================
 
----@param r rect
----@param whichPlayer player
+--- 'Nothing - Units In Region Owned By Player'. <br> "Units in `Region` owned by `Player`"
+---@see GroupEnumUnitsInRect
+---@see DestroyGroup
+---@see GetUnitsInRectOfPlayerFilter
+---@param r rect default: `GetPlayableMapRect`
+---@param whichPlayer player default: `Player(0)`
 ---@return group
 function GetUnitsInRectOfPlayer(r, whichPlayer)
 	local g = CreateGroup()
@@ -6218,9 +7256,13 @@ end
 
 -- ===========================================================================
 
----@param radius number
----@param whichLocation location
----@param filter? boolexpr
+--- 'Nothing - Units In Range Matching Condition'. <br> "Units within `Radius` of `Point` matching `Condition`."
+---@see GetFilterUnit refers to the unit on whom the comparison is being performed.
+---@see DestroyGroup
+---@see GroupEnumUnitsInRangeOfLoc
+---@param radius number default: `512`, limits: `[0,-)`
+---@param whichLocation location default: `GetRectCenter`
+---@param filter? boolexpr is destroyed after use
 ---@return group
 function GetUnitsInRangeOfLocMatching(radius, whichLocation, filter)
 	local g = CreateGroup()
@@ -6231,8 +7273,11 @@ end
 
 -- ===========================================================================
 
----@param radius number
----@param whichLocation location
+--- 'Nothing - Units In Range'. <br> "Units within `Radius` of `Point`."
+---@see DestroyGroup
+---@see GroupEnumUnitsInRangeOfLoc
+---@param radius number default: `512`, limits: `[0,-)`
+---@param whichLocation location default: `GetRectCenter`
 ---@return group
 function GetUnitsInRangeOfLocAll(radius, whichLocation)
 	return GetUnitsInRangeOfLocMatching(radius, whichLocation, nil)
@@ -6247,7 +7292,9 @@ end
 
 -- ===========================================================================
 
----@param unitid integer
+--- 'Nothing - Units Of Type'. <br> "Units of type `Unit-Type`"
+---@see GetUnitsOfTypeIdAllFilter
+---@param unitid integer default: `hfoo`
 ---@return group
 function GetUnitsOfTypeIdAll(unitid)
 	local result = CreateGroup()
@@ -6271,8 +7318,12 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param filter? boolexpr
+--- 'Nothing - Units Owned By Player Matching Condition'. <br> "Units owned by `Player` matching `Condition`."
+---@see GetFilterUnit refers to the unit on whom the comparison is being performed.
+---@see DestroyGroup
+---@see GroupEnumUnitsOfPlayer
+---@param whichPlayer player default: `Player(0)`
+---@param filter? boolexpr is destroyed after use.
 ---@return group
 function GetUnitsOfPlayerMatching(whichPlayer, filter)
 	local g = CreateGroup()
@@ -6283,7 +7334,10 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
+--- 'Nothing - Units Owned By Player'. <br> "Units owned by `Player`."
+---@see DestroyGroup
+---@see GroupEnumUnitsOfPlayer
+---@param whichPlayer player default: `Player(0)`
 ---@return group
 function GetUnitsOfPlayerAll(whichPlayer)
 	return GetUnitsOfPlayerMatching(whichPlayer, nil)
@@ -6298,8 +7352,12 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param unitid integer
+--- 'Nothing - Units Owned By Player Of Type'. <br> "Units owned by `Player` of type `Unit-Type`"
+---@see DestroyGroup
+---@see GetUnitsOfPlayerAndTypeIdFilter
+---@see GroupEnumUnitsOfPlayer
+---@param whichPlayer player default: `Player(0)`
+---@param unitid integer default: `hfoo`
 ---@return group
 function GetUnitsOfPlayerAndTypeId(whichPlayer, unitid)
 	local g = CreateGroup()
@@ -6310,7 +7368,13 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
+--- 'Nothing - Units Selected'.
+--- This should not be used in trigger conditions (is considered a Wait action).
+--- <br> "Units currently selected by `Player`"
+---@see DestroyGroup
+---@see SyncSelections
+---@see GroupEnumUnitsSelected
+---@param whichPlayer player default: `Player(0)`
 ---@return group
 function GetUnitsSelectedAll(whichPlayer)
 	local g = CreateGroup()
@@ -6321,7 +7385,9 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
+--- 'Nothing - Convert Player To Player Group'. <br> "Player group(`Player`)"
+---@see DestroyForce
+---@param whichPlayer player default: `Player(0)`
 ---@return force
 function GetForceOfPlayer(whichPlayer)
 	local f = CreateForce()
@@ -6331,14 +7397,24 @@ end
 
 -- ===========================================================================
 
----@return force
+--- 'Nothing - All Players'. Includes unused and neutral players.
+--- Better loop over [ 0; bj_MAX_PLAYER_SLOTS ) to enumerate this force.
+--- <br> "All players"
+---@see ForceEnumPlayers with filter `nil`
+---@see bj_FORCE_ALL_PLAYERS
+---@return force bj_FORCE_ALL_PLAYERS
 function GetPlayersAll()
 	return bj_FORCE_ALL_PLAYERS
 end
 
 -- ===========================================================================
 
----@param whichControl mapcontrol
+--- 'Nothing - All Players Of Control'.
+--- Loops over [ 0; bj_MAX_PLAYER_SLOTS ) to check all the players' controllers.
+--- <br> "All players controlled by a `Control Type` player"
+---@see DestroyForce
+---@see GetPlayerController
+---@param whichControl mapControl default: `MapControlComputer`
 ---@return force
 function GetPlayersByMapControl(whichControl)
 	local f = CreateForce()
@@ -6361,8 +7437,12 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@return force
+--- 'Nothing - Allies Of Player'. All allies of the specified player, including him/herself.
+--- <br> "All allies of `Player`."
+---@see DestroyForce
+---@see ForceEnumAllies
+---@param whichPlayer player default: `Player(0)`
+---@return force playerAllies includes whichPlayer
 function GetPlayersAllies(whichPlayer)
 	local f = CreateForce()
 	ForceEnumAllies(f, whichPlayer, nil)
@@ -6371,8 +7451,12 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@return force
+--- 'Nothing - Enemies Of Player'. All enemies of the specified player.
+--- <br> "All enemies of `Player`."
+---@see DestroyForce
+---@see ForceEnumEnemies
+---@param whichPlayer player default: `Player(0)`
+---@return force playerEnemies
 function GetPlayersEnemies(whichPlayer)
 	local f = CreateForce()
 	ForceEnumEnemies(f, whichPlayer, nil)
@@ -6381,8 +7465,14 @@ end
 
 -- ===========================================================================
 
----@param filter? boolexpr
----@return force
+--- 'Nothing - All Players Matching Condition'. This includes unused and neutral players.
+--- Destroys the Filter that is passed here.
+--- <br> "All players matching `Condition`."
+---@see GetFilterPlayer refers to the player on whom the comparison is being performed.
+---@see DestroyForce
+---@see ForceEnumPlayers
+---@param filter? boolexpr is destroyed after use.
+---@return force matchingPlayers
 function GetPlayersMatching(filter)
 	local f = CreateForce()
 	ForceEnumPlayers(f, filter)
@@ -6398,7 +7488,9 @@ end
 
 -- ===========================================================================
 
----@param g group
+--- 'Unit - Count Units In Unit Group'. <br> "Number of units in `Unit Group`"
+---@see CountUnitsInGroupEnum
+---@param g group default: `GetUnitsInRectAll()`
 ---@return integer
 function CountUnitsInGroup(g)
 	--  If the user wants the group destroyed, remember that fact and clear
@@ -6424,7 +7516,9 @@ end
 
 -- ===========================================================================
 
----@param f force
+--- 'Player - Count Players In Player Group'. <br> "Number of players in `Player Group`"
+---@see CountPlayersInForceEnum
+---@param f force default: `GetPlayersByMapControl(...)`
 ---@return integer
 function CountPlayersInForceBJ(f)
 	bj_forceCountPlayers = 0
@@ -6447,8 +7541,11 @@ end
 
 -- ===========================================================================
 
----@param count integer
----@param sourceGroup group
+--- 'Nothing - Random N Units From Unit Group'. <br> "Random `Count` units from `Unit Group`"
+---@see DestroyGroup
+---@see GetRandomSubGroupEnum
+---@param count integer default: `4`
+---@param sourceGroup group default: `GetUnitsInRectAll`
 ---@return group
 function GetRandomSubGroup(count, sourceGroup)
 	local g = CreateGroup()
@@ -6476,8 +7573,11 @@ end
 
 -- ===========================================================================
 
----@param unitId integer
----@param whichPlayer player
+--- 'Unit - Count Living Units Owned By Player'.
+--- <br> "Number of living `Unit-Type` units owned by `Player`"
+---@see LivingPlayerUnitsOfTypeIdFilter
+---@param unitId integer default: `FourCC 'hfoo'`
+---@param whichPlayer player default: `Player(0)`
 ---@return integer
 function CountLivingPlayerUnitsOfTypeId(unitId, whichPlayer)
 	local g
@@ -6499,6 +7599,10 @@ end
 
 -- ===========================================================================
 
+--- 'Reset Unit Animation'. Sets the unit's animation back to whatever the unit is doing.
+--- (Actually just plays "stand" animation)
+--- <br>"Reset `Unit`'s animation."
+---@see SetUnitAnimation
 ---@param whichUnit unit
 function ResetUnitAnimation(whichUnit)
 	SetUnitAnimation(whichUnit, "stand")
@@ -6506,6 +7610,9 @@ end
 
 -- ===========================================================================
 
+--- 'Change Unit Animation Speed'. To revert a unit's animation speed to default, set its animation speed to 100%.
+--- <br>"Change `Unit`'s animation speed to `Percent`% of its original speed."
+---@see SetUnitTimeScale
 ---@param whichUnit unit
 ---@param percentScale number
 function SetUnitTimeScalePercent(whichUnit, percentScale)
@@ -6514,6 +7621,9 @@ end
 
 -- ===========================================================================
 
+--- 'Change Unit Size'. The scaling values apply to (Length, Width, Height) when viewing a unit head-on.
+--- <br>"Change `Unit`'s size to (`X`%, `Y`%, `Z`%) of its original size."
+---@see SetUnitScale
 ---@param whichUnit unit
 ---@param percentScaleX number
 ---@param percentScaleY number
@@ -6524,9 +7634,11 @@ end
 
 -- ===========================================================================
 
---  This version differs from the common.j interface in that the alpha value
---  is reversed so as to be displayed as transparency, and all four parameters
---  are treated as percentages rather than bytes.
+--- 'Change Unit Vertex Coloring'. The color values are (Red, Green, Blue).
+--- Most units default to 100% red, green, and blue, with 0% transparency.
+--- A 100% transparent unit is completely invisible.
+--- <br>"Change `Unit`'s vertex coloring to (`red`%, `green`%, `blue`%) with `transparency`% transparency."
+---@see SetUnitVertexColor
 ---@param whichUnit unit
 ---@param red number
 ---@param green number
@@ -6549,22 +7661,32 @@ end
 
 -- ===========================================================================
 
+--- 'Cinematic - Flash Speech Indicator For Destructible'.
+--- The color values are (Red, Green, Blue).
+--- A 100% transparent color is completely invisible.
+--- <br> "Flash a speech indicator for `Destructible` of color (`Red`%, `Green`%, `Blue`%) with `Transparency`% transparency"
+---@see AddIndicator
 ---@param whichDestructable destructable
----@param red number
----@param green number
----@param blue number
----@param transparency number
+---@param red number default: `100`, limits: `[0,100]`
+---@param green number default: `100`, limits: `[0,100]`
+---@param blue number default: `100`, limits: `[0,100]`
+---@param transparency number default: `0`, limits: `[0,100]`
 function DestructableAddIndicatorBJ(whichDestructable, red, green, blue, transparency)
 	AddIndicator(whichDestructable, PercentTo255(red), PercentTo255(green), PercentTo255(blue), PercentTo255(100.0 - transparency))
 end
 
 -- ===========================================================================
 
+--- 'Cinematic - Flash Speech Indicator For Item'.
+--- The color values are (Red, Green, Blue).
+--- A 100% transparent color is completely invisible.
+--- <br> "Flash a speech indicator for `Item` of color (`Red`%, `Green`%, `Blue`%) with `Transparency`% transparency"
+---@see AddIndicator
 ---@param whichItem item
----@param red number
----@param green number
----@param blue number
----@param transparency number
+---@param red number default: `100`, limits: `[0,100]`
+---@param green number default: `100`, limits: `[0,100]`
+---@param blue number default: `100`, limits: `[0,100]`
+---@param transparency number default: `0`, limits: `[0,100]`
 function ItemAddIndicatorBJ(whichItem, red, green, blue, transparency)
 	AddIndicator(whichItem, PercentTo255(red), PercentTo255(green), PercentTo255(blue), PercentTo255(100.0 - transparency))
 end
@@ -6597,6 +7719,8 @@ end
 
 -- ===========================================================================
 
+--- 'Queue Unit Animation'. <br> "Queue `Unit`'s `Animation Name` animation."
+---@see QueueUnitAnimation
 ---@param whichUnit unit
 ---@param whichAnimation string
 function QueueUnitAnimationBJ(whichUnit, whichAnimation)
@@ -6605,6 +7729,8 @@ end
 
 -- ===========================================================================
 
+--- 'Play Destructible Animation'. <br> "Play `Destructible`'s `Animation Name` animation."
+---@see SetDestructableAnimation
 ---@param d destructable
 ---@param whichAnimation string
 function SetDestructableAnimationBJ(d, whichAnimation)
@@ -6613,6 +7739,8 @@ end
 
 -- ===========================================================================
 
+--- 'Queue Destructible Animation'. <br> "Queue `Destructible`'s `Animation Name` animation."
+---@see QueueDestructableAnimation
 ---@param d destructable
 ---@param whichAnimation string
 function QueueDestructableAnimationBJ(d, whichAnimation)
@@ -6621,6 +7749,9 @@ end
 
 -- ===========================================================================
 
+--- 'Change Destructible Animation Speed'. To revert a destructible's animation speed to default, set its animation speed to 100%.
+--- <br>"Change `Destructible`'s animation speed to `Percent`% of its original speed."
+---@see SetDestructableAnimationSpeed
 ---@param d destructable
 ---@param percentScale number
 function SetDestAnimationSpeedPercent(d, percentScale)
@@ -6634,26 +7765,33 @@ end
 
 -- ===========================================================================
 
----@param flag boolean
+--- 'Dialog - Show/Hide'. Dialogs cannot be displayed at map initialization.
+--- <br> "`Show/Hide` `Dialog` for `Player`"
+---@param flag boolean default: `ShowHideShow`
 ---@param whichDialog dialog
----@param whichPlayer player
+---@param whichPlayer player default: `Player(0)`
+---@see DialogDisplay
 function DialogDisplayBJ(flag, whichDialog, whichPlayer)
 	DialogDisplay(whichPlayer, whichDialog, flag)
 end
 
 -- ===========================================================================
 
+--- 'Dialog - Change Title'. <br> "Change the title of `Dialog` to `Title`"
 ---@param whichDialog dialog
 ---@param message string
+---@see DialogSetMessage
 function DialogSetMessageBJ(whichDialog, message)
 	DialogSetMessage(whichDialog, message)
 end
 
 -- ===========================================================================
 
+--- 'Dialog - Create Dialog Button'. <br> "Create a dialog button for `Dialog` labelled `Text`"
 ---@param whichDialog dialog
 ---@param buttonText string
 ---@return button
+---@see DialogAddButton
 function DialogAddButtonBJ(whichDialog, buttonText)
 	bj_lastCreatedButton = DialogAddButton(whichDialog, buttonText, 0)
 	return bj_lastCreatedButton
@@ -6672,28 +7810,43 @@ end
 
 -- ===========================================================================
 
+--- 'Dialog - Clear'. This clears the title and all buttons for the specified dialog.
 ---@param whichDialog dialog
+---@see DialogClear
 function DialogClearBJ(whichDialog)
 	DialogClear(whichDialog)
 end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Dialog Button'. This is the last dialog button created via a 'Dialog - Create Dialog Button' trigger action.
+--- <br> "Last created dialog Button"
 ---@return button
+---@see DialogAddButtonBJ
 function GetLastCreatedButtonBJ()
 	return bj_lastCreatedButton
 end
 
 -- ===========================================================================
 
+--- 'Event Response - Clicked Dialog Button'. When responding to a 'Dialog - Button Clicked' event,
+--- this refers to the dialog button that is being clicked.
+--- <br> "Clicked dialog button"
 ---@return button
+---@see EVENT_DIALOG_BUTTON_CLICK
+---@see GetClickedButton
 function GetClickedButtonBJ()
 	return GetClickedButton()
 end
 
 -- ===========================================================================
 
+--- 'Event Response - Clicked Dialog'. When responding to a 'Dialog - Dialog Button Click' event,
+--- this refers to the dialog containing the clicked button.
+--- <br> "Clicked dialog"
 ---@return dialog
+---@see EVENT_DIALOG_BUTTON_CLICK
+---@see GetClickedDialog
 function GetClickedDialogBJ()
 	return GetClickedDialog()
 end
@@ -6706,7 +7859,7 @@ end
 -- ===========================================================================
 
 ---@param sourcePlayer player
----@param whichAllianceSetting alliancetype
+---@param whichAllianceSetting allianceType
 ---@param value boolean
 ---@param otherPlayer player
 function SetPlayerAllianceBJ(sourcePlayer, whichAllianceSetting, value, otherPlayer)
@@ -6767,7 +7920,7 @@ end
 
 ---@param sourcePlayer player
 ---@param otherPlayer player
----@param allianceState integer
+---@param allianceState allianceState
 function SetPlayerAllianceStateBJ(sourcePlayer, otherPlayer, allianceState)
 	--  Prevent players from attempting to ally with themselves.
 	if (sourcePlayer == otherPlayer) then
@@ -6952,14 +8105,22 @@ end
 
 -- ===========================================================================
 
+---@see MakeUnitsPassiveForPlayer
 function MakeUnitsPassiveForPlayerEnum()
 	SetUnitOwner(GetEnumUnit(), Player(bj_PLAYER_NEUTRAL_VICTIM), false)
 end
 
 -- ===========================================================================
 
---  Change ownership for every unit of (whichPlayer)'s team to neutral passive.
----@param whichPlayer player
+--- 'Game - Give Units To Neutral Victim'.
+--- Change ownership for every unit of `whichPlayer`'s team to neutral passive.
+--- By default, the Neutral Victim player treats all other players as allies,
+--- but is treated as an enemy by all other players.
+--- <br> "Give all `Player` units to the Neutral Victim player"
+---@see bj_PLAYER_NEUTRAL_VICTIM
+---@see CachePlayerHeroData
+---@see MakeUnitsPassiveForPlayerEnum
+---@param whichPlayer player default: `Player(0)`
 function MakeUnitsPassiveForPlayer(whichPlayer)
 	local playerUnits = CreateGroup()
 	CachePlayerHeroData(whichPlayer)
@@ -6991,7 +8152,7 @@ end
 -- ===========================================================================
 
 --  Determine whether or not victory/defeat is disabled via cheat codes.
----@param gameResult playergameresult
+---@param gameResult playerGameResult
 ---@return boolean
 function AllowVictoryDefeat(gameResult)
 	if (gameResult == PLAYER_GAME_RESULT_VICTORY) then
@@ -7102,7 +8263,7 @@ end
 -- ===========================================================================
 
 ---@param whichPlayer player
----@param gameResult playergameresult
+---@param gameResult playerGameResult
 ---@param leftGame boolean
 function RemovePlayerPreserveUnitsBJ(whichPlayer, gameResult, leftGame)
 	if AllowVictoryDefeat(gameResult) then
@@ -7199,9 +8360,12 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param showDialog boolean
----@param showScores boolean
+--- 'Game - Victory'.  <br> "Victory `Player` (`Show/Skip` dialogs, `Show/Skip` scores)"
+---@see RemovePlayer
+---@see CustomVictoryDialogBJ
+---@param whichPlayer player default: `Player(0)`
+---@param showDialog boolean default: `true`
+---@param showScores boolean default: `true`
 function CustomVictoryBJ(whichPlayer, showDialog, showScores)
 	if AllowVictoryDefeat(PLAYER_GAME_RESULT_VICTORY) then
 		RemovePlayer(whichPlayer, PLAYER_GAME_RESULT_VICTORY)
@@ -7314,8 +8478,11 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param message string
+--- 'Game - Defeat'. <br> "Defeat `Player` with the message: `Message`"
+---@see RemovePlayer
+---@see CustomDefeatDialogBJ
+---@param whichPlayer player default: `Player(0)`
+---@param message string default: `WESTRING_PEVENT_DEFEAT_MSG`
 function CustomDefeatBJ(whichPlayer, message)
 	if AllowVictoryDefeat(PLAYER_GAME_RESULT_DEFEAT) then
 		RemovePlayer(whichPlayer, PLAYER_GAME_RESULT_DEFEAT)
@@ -7357,10 +8524,22 @@ end
 
 -- ===========================================================================
 
----@param questType integer
+--- 'Quest - Create Quest'.
+--- <br> "Create a `Quest Type` quest titled `Title`
+--- with the description `Description`, using icon path `Icon Path`"
+---@see CreateQuest
+---@see GetLastCreatedQuestBJ
+---@see QuestSetTitle
+---@see QuestSetDescription
+---@see QuestSetIconPath
+---@see QuestSetRequired
+---@see QuestSetDiscovered
+---@see QuestSetCompleted
+---@see QuestCreateItem
+---@param questType questState default: `0` (required & discovered)
 ---@param title string
 ---@param description string
----@param iconPath string
+---@param iconPath string default: `"ReplaceableTextures\CommandButtons\BTNAmbush.blp"`
 ---@return quest
 function CreateQuestBJ(questType, title, description, iconPath)
 	local required = (questType == bj_QUESTTYPE_REQ_DISCOVERED) or (questType == bj_QUESTTYPE_REQ_UNDISCOVERED)
@@ -7378,7 +8557,9 @@ end
 
 -- ===========================================================================
 
----@param whichQuest quest
+--- 'Quest - Destroy Quest'. Destroyed quests are removed from the quest log.
+---@param whichQuest quest default: `GetLastCreatedQuestBJ`
+---@see DestroyQuest
 function DestroyQuestBJ(whichQuest)
 	DestroyQuest(whichQuest)
 end
@@ -7433,6 +8614,8 @@ end
 
 -- ===========================================================================
 
+--- <br> "Last created quest"
+---@see CreateQuestBJ
 ---@return quest
 function GetLastCreatedQuestBJ()
 	return bj_lastCreatedQuest
@@ -7440,7 +8623,13 @@ end
 
 -- ===========================================================================
 
----@param whichQuest quest
+--- 'Quest - Create Quest Requirement'.
+--- <br> "Create a quest requirement for `Quest` with the description `Description`"
+---@see QuestCreateItem
+---@see GetLastCreatedQuestItemBJ
+---@see QuestItemSetDescription
+---@see QuestItemSetCompleted
+---@param whichQuest quest default: `GetLastCreatedQuestBJ()`
 ---@param description string
 ---@return questitem
 function CreateQuestItemBJ(whichQuest, description)
@@ -7468,6 +8657,9 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Quest Requirement'. This is the last quest requirement created via a 'Quest - Create Quest Requirement' trigger action.
+--- <br> "Last created quest requirement"
+---@see CreateQuestItemBJ
 ---@return questitem
 function GetLastCreatedQuestItemBJ()
 	return bj_lastCreatedQuestItem
@@ -7475,6 +8667,9 @@ end
 
 -- ===========================================================================
 
+--- 'Quest - Create Defeat Condition'. Defeat conditions are displayed for every quest.
+--- <br> "Create a defeat condition with the description `Description`"
+---@see CreateDefeatCondition
 ---@param description string
 ---@return defeatcondition
 function CreateDefeatConditionBJ(description)
@@ -7485,14 +8680,20 @@ end
 
 -- ===========================================================================
 
----@param whichCondition defeatcondition
+--- 'Quest - Destroy Defeat Condition'. Destroyed defeat conditions are removed from the quest log.
+--- <br> "Destroy `Defeat Condition`"
+---@see DestroyDefeatCondition
+---@param whichCondition defeatcondition default: `GetLastCreatedDefeatConditionBJ`
 function DestroyDefeatConditionBJ(whichCondition)
 	DestroyDefeatCondition(whichCondition)
 end
 
 -- ===========================================================================
 
----@param whichCondition defeatcondition
+--- 'Quest - Change Defeat Condition Description'.
+--- <br> "Change the description of `Defeat Condition` to `Description`"
+---@see DefeatConditionSetDescription
+---@param whichCondition defeatcondition default: `GetLastCreatedDefeatConditionBJ`
 ---@param description string
 function DefeatConditionSetDescriptionBJ(whichCondition, description)
 	DefeatConditionSetDescription(whichCondition, description)
@@ -7500,13 +8701,18 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Defeat Condition'. This is the last defeat condition created via a 'Quest - Create Defeat Condition' trigger action.
+--- <br> "Last created defeat condition"
 ---@return defeatcondition
+---@see CreateDefeatConditionBJ
 function GetLastCreatedDefeatConditionBJ()
 	return bj_lastCreatedDefeatCondition
 end
 
 -- ===========================================================================
 
+--- 'Quest - Flash Quest Dialog Button'. <br> "Flash the quest dialog button"
+---@see FlashQuestDialogButton
 function FlashQuestDialogButtonBJ()
 	FlashQuestDialogButton()
 end
@@ -7514,7 +8720,7 @@ end
 -- ===========================================================================
 
 ---@param f force
----@param messageType integer
+---@param messageType questMsgType
 ---@param message string
 function QuestMessageBJ(f, messageType, message)
 	if (IsPlayerInForce(GetLocalPlayer(), f)) then
@@ -7600,6 +8806,8 @@ end
 
 -- ===========================================================================
 
+---@see TimerStart
+---@see GetLastCreatedTimerBJ
 ---@param t timer
 ---@param periodic boolean
 ---@param timeout number
@@ -7612,6 +8820,8 @@ end
 
 -- ===========================================================================
 
+---@see CreateTimer
+---@see GetLastCreatedTimerBJ
 ---@param periodic boolean
 ---@param timeout number
 ---@return timer
@@ -7630,8 +8840,11 @@ end
 
 -- ===========================================================================
 
----@param pause boolean
----@param whichTimer timer
+--- 'Countdown Timer - Pause Timer'. <br> "`Pause/Resume` `Timer`"
+---@see PauseTimer
+---@see ResumeTimer
+---@param pause boolean default: `PauseResumePause`
+---@param whichTimer timer default: `GetLastCreatedTimerBJ`
 function PauseTimerBJ(pause, whichTimer)
 	if pause then
 		PauseTimer(whichTimer)
@@ -7642,6 +8855,10 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Started Timer'. This is the last timer started via a 'Countdown Timer - Start Timer' trigger action.
+--- <br> "Last started timer"
+---@see CreateTimerBJ
+---@see StartTimerBJ
 ---@return timer
 function GetLastCreatedTimerBJ()
 	return bj_lastStartedTimer
@@ -7649,7 +8866,12 @@ end
 
 -- ===========================================================================
 
----@param t timer
+--- 'Countdown Timer - Create Timer Window'. Timer Windows cannot be displayed at map initialization.
+--- <br> "Create a timer window for `Timer` with title `Title`"
+---@see CreateTimerDialog
+---@see TimerDialogSetTitle
+---@see TimerDialogDisplay
+---@param t timer default: `GetLastCreatedTimerBJ`
 ---@param title string
 ---@return timerdialog
 function CreateTimerDialogBJ(t, title)
@@ -7661,7 +8883,9 @@ end
 
 -- ===========================================================================
 
----@param td timerdialog
+--- 'Countdown Timer - Destroy Timer Window'. <br> "Destroy `Timer Window`"
+---@param td timerdialog default: `GetLastCreatedTimerDialogBJ`
+---@see DestroyTimerDialog
 function DestroyTimerDialogBJ(td)
 	DestroyTimerDialog(td)
 end
@@ -7726,6 +8950,9 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Timer Window'. This is the last timer window created via a 'Countdown Timer - Create Timer Window' trigger action.
+--- <br> "Last created timer window"
+---@see CreateTimerDialogBJ
 ---@return timerdialog
 function GetLastCreatedTimerDialogBJ()
 	return bj_lastCreatedTimerDialog
@@ -7750,17 +8977,23 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param lb leaderboard
----@param val integer
+--- 'Leaderboard - Change Player Value'.
+--- <br> "Change the value for `Player` in `Leaderboard` to `Value`"
+---@see LeaderboardSetItemValue
+---@param whichPlayer player default: `Player(0)`
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
+---@param val integer default: `0`
 function LeaderboardSetPlayerItemValueBJ(whichPlayer, lb, val)
 	LeaderboardSetItemValue(lb, LeaderboardGetPlayerIndex(lb, whichPlayer), val)
 end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param lb leaderboard
+--- 'Leaderboard - Change Player Label'.
+--- <br> "Change the label for `Player` in `Leaderboard` to `Label`"
+---@see LeaderboardSetItemLabel
+---@param whichPlayer player default: `Player(0)`
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
 ---@param val string
 function LeaderboardSetPlayerItemLabelBJ(whichPlayer, lb, val)
 	LeaderboardSetItemLabel(lb, LeaderboardGetPlayerIndex(lb, whichPlayer), val)
@@ -7768,64 +9001,85 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param lb leaderboard
----@param showLabel boolean
----@param showValue boolean
----@param showIcon boolean
+--- 'Leaderboard - Change Player Style'.
+--- <br> "Change the display style for `Player` in `Leaderboard` to `Show/Hide` the label, `Show/Hide` the value, and `Show/Hide` the icon"
+---@see LeaderboardSetItemStyle
+---@param whichPlayer player default: `Player(0)`
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
+---@param showLabel boolean default: `ShowHideShow`
+---@param showValue boolean default: `ShowHideShow`
+---@param showIcon boolean default: `ShowHideShow`
 function LeaderboardSetPlayerItemStyleBJ(whichPlayer, lb, showLabel, showValue, showIcon)
 	LeaderboardSetItemStyle(lb, LeaderboardGetPlayerIndex(lb, whichPlayer), showLabel, showValue, showIcon)
 end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param lb leaderboard
----@param red number
----@param green number
----@param blue number
----@param transparency number
+--- 'Leaderboard - Change Player Label Color'.
+--- The color values are (Red, Green, Blue). A 100% transparent color is completely invisible.
+--- <br> "Change the color of the label for `Player` in `Leaderboard` to (`Red`%, `Green`%, `Blue`%) with `Transparency`% transparency"
+---@see LeaderboardSetItemLabelColor
+---@param whichPlayer player default: `Player(0)`
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
+---@param red number default: `100`, limits: `[0,100]`
+---@param green number default: `80`, limits: `[0,100]`
+---@param blue number default: `20`, limits: `[0,100]`
+---@param transparency number default: `0`, limits: `[0,100]`
 function LeaderboardSetPlayerItemLabelColorBJ(whichPlayer, lb, red, green, blue, transparency)
 	LeaderboardSetItemLabelColor(lb, LeaderboardGetPlayerIndex(lb, whichPlayer), PercentTo255(red), PercentTo255(green), PercentTo255(blue), PercentTo255(100.0 - transparency))
 end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param lb leaderboard
----@param red number
----@param green number
----@param blue number
----@param transparency number
+--- 'Leaderboard - Change Player Value Color'.
+--- The color values are (Red, Green, Blue). A 100% transparent color is completely invisible.
+--- <br> "Change the color of the value for `Player` in `Leaderboard` to (`Red`%, `Green`%, `Blue`%) with `Transparency`% transparency"
+---@see LeaderboardSetItemValueColor
+---@param whichPlayer player default: `Player(0)`
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
+---@param red number default: `100`, limits: `[0,100]`
+---@param green number default: `80`, limits: `[0,100]`
+---@param blue number default: `20`, limits: `[0,100]`
+---@param transparency number default: `0`, limits: `[0,100]`
 function LeaderboardSetPlayerItemValueColorBJ(whichPlayer, lb, red, green, blue, transparency)
 	LeaderboardSetItemValueColor(lb, LeaderboardGetPlayerIndex(lb, whichPlayer), PercentTo255(red), PercentTo255(green), PercentTo255(blue), PercentTo255(100.0 - transparency))
 end
 
 -- ===========================================================================
 
----@param lb leaderboard
----@param red number
----@param green number
----@param blue number
----@param transparency number
+--- 'Leaderboard - Change Label Colors'.
+--- The color values are (Red, Green, Blue). A 100% transparent color is completely invisible.
+--- <br> "Change the color of all labels for `Leaderboard` to (`Red`%, `Green`%, `Blue`%) with `Transparency`% transparency"
+---@see LeaderboardSetLabelColor
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
+---@param red number default: `100`, limits: `[0,100]`
+---@param green number default: `80`, limits: `[0,100]`
+---@param blue number default: `20`, limits: `[0,100]`
+---@param transparency number default: `0`, limits: `[0,100]`
 function LeaderboardSetLabelColorBJ(lb, red, green, blue, transparency)
 	LeaderboardSetLabelColor(lb, PercentTo255(red), PercentTo255(green), PercentTo255(blue), PercentTo255(100.0 - transparency))
 end
 
 -- ===========================================================================
 
----@param lb leaderboard
----@param red number
----@param green number
----@param blue number
----@param transparency number
+--- 'Leaderboard - Change Value Colors'. The color values are (Red, Green, Blue). A 100% transparent color is completely invisible.
+--- <br> "Change the color of all values for `Leaderboard` to (`Red`%, `Green`%, `Blue`%) with `Transparency`% transparency"
+---@see LeaderboardSetValueColor
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
+---@param red number default: `100`, limits: `[0,100]`
+---@param green number default: `80`, limits: `[0,100]`
+---@param blue number default: `20`, limits: `[0,100]`
+---@param transparency number default: `0`, limits: `[0,100]`
 function LeaderboardSetValueColorBJ(lb, red, green, blue, transparency)
 	LeaderboardSetValueColor(lb, PercentTo255(red), PercentTo255(green), PercentTo255(blue), PercentTo255(100.0 - transparency))
 end
 
 -- ===========================================================================
 
----@param lb leaderboard
+--- 'Leaderboard - Change Title'. <br> "Change the title of `Leaderboard` to `Title`"
+---@see LeaderboardSetLabel
+---@see LeaderboardResizeBJ if label was empty previously
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
 ---@param label string
 function LeaderboardSetLabelBJ(lb, label)
 	LeaderboardSetLabel(lb, label)
@@ -7834,11 +9088,14 @@ end
 
 -- ===========================================================================
 
----@param lb leaderboard
----@param showLabel boolean
----@param showNames boolean
----@param showValues boolean
----@param showIcons boolean
+--- 'Leaderboard - Change Style'.
+--- <br> "Change the display style for `Leaderboard` to `Show/Hide` the title, `Show/Hide` labels, `Show/Hide` values, and `Show/Hide` icons"
+---@see LeaderboardSetStyle
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
+---@param showLabel boolean default: `ShowHideShow`
+---@param showNames boolean default: `ShowHideShow`
+---@param showValues boolean default: `ShowHideShow`
+---@param showIcons boolean default: `ShowHideShow`
 function LeaderboardSetStyleBJ(lb, showLabel, showNames, showValues, showIcons)
 	LeaderboardSetStyle(lb, showLabel, showNames, showValues, showIcons)
 end
@@ -7853,8 +9110,10 @@ end
 
 -- ===========================================================================
 
----@param lb leaderboard
----@param whichPlayer player
+--- 'Leaderboard - Leaderboard Contains Player'. <br> "`Leaderboard` contains `Player`"
+---@see LeaderboardHasPlayerItem
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
+---@param whichPlayer player default: `Player(0)`
 ---@return boolean
 function LeaderboardHasPlayerItemBJ(lb, whichPlayer)
 	return LeaderboardHasPlayerItem(lb, whichPlayer)
@@ -7881,7 +9140,15 @@ end
 
 -- ===========================================================================
 
----@param toForce force
+--- 'Leaderboard - Create'. Leaderboards cannot be displayed at map initialization.
+--- If no title is specified, the title line will not be displayed.
+--- <br> "Create a leaderboard for `Player Group` titled `Title`"
+---@see CreateLeaderboard
+---@see GetLastCreatedLeaderboard
+---@see LeaderboardSetLabel
+---@see LeaderboardDisplay
+---@see PlayerSetLeaderboard
+---@param toForce force default: `GetPlayersAll`
 ---@param label string
 ---@return leaderboard
 function CreateLeaderboardBJ(toForce, label)
@@ -7894,25 +9161,34 @@ end
 
 -- ===========================================================================
 
----@param lb leaderboard
+--- 'Leaderboard - Destroy'.  <br> "Destroy `Leaderboard`"
+---@see DestroyLeaderboard
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
 function DestroyLeaderboardBJ(lb)
 	DestroyLeaderboard(lb)
 end
 
 -- ===========================================================================
 
----@param show boolean
----@param lb leaderboard
+--- 'Leaderboard - Show/Hide'. Leaderboards cannot be displayed at map initialization.
+--- <br> "`Show/Hide` `Leaderboard`"
+---@see LeaderboardDisplay
+---@param show boolean default: `ShowHideHide`
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
 function LeaderboardDisplayBJ(show, lb)
 	LeaderboardDisplay(lb, show)
 end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param lb leaderboard
+--- 'Leaderboard - Add Player'. If the player had an item already, it is replaced.
+--- <br> "Add `Player` to `Leaderboard` with label `Label` and value `Value`"
+---@see LeaderboardAddItem
+---@see LeaderboardResizeBJ
+---@param whichPlayer player default: `GetLastCreatedLeaderboard`
+---@param lb leaderboard default: `Player(0)`
 ---@param label string
----@param value integer
+---@param value integer default: `0`
 function LeaderboardAddItemBJ(whichPlayer, lb, label, value)
 	if (LeaderboardHasPlayerItem(lb, whichPlayer)) then
 		LeaderboardRemovePlayerItem(lb, whichPlayer)
@@ -7924,8 +9200,11 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param lb leaderboard
+--- 'Leaderboard - Remove Player'. <br> "Remove `Player` from `Leaderboard`."
+---@see LeaderboardRemovePlayerItem
+---@see LeaderboardResizeBJ
+---@param whichPlayer player default: `Player(0)`
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
 function LeaderboardRemovePlayerItemBJ(whichPlayer, lb)
 	LeaderboardRemovePlayerItem(lb, whichPlayer)
 	LeaderboardResizeBJ(lb)
@@ -7933,9 +9212,13 @@ end
 
 -- ===========================================================================
 
----@param lb leaderboard
----@param sortType integer
----@param ascending boolean
+--- 'Leaderboard - Sort'. <br> "Sort `Leaderboard` by `Field` in `Ascending/Descending` order"
+---@see LeaderboardSortItemsByValue
+---@see LeaderboardSortItemsByPlayer
+---@see LeaderboardSortItemsByLabel
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
+---@param sortType sortType default: `LeaderboardSortByValue`
+---@param ascending boolean default: `AscendingOptionDescending`
 function LeaderboardSortItemsBJ(lb, sortType, ascending)
 	if (sortType == bj_SORTTYPE_SORTBYVALUE) then
 		LeaderboardSortItemsByValue(lb, ascending)
@@ -7950,24 +9233,30 @@ end
 
 -- ===========================================================================
 
----@param lb leaderboard
----@param ascending boolean
+--- 'Leaderboard - Sort By Player Index'. <br> "Sort `Leaderboard` by player index in `Ascending/Descending` order"
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
+---@param ascending boolean default: `AscendingOptionDescending`
+---@see LeaderboardSortItemsByPlayer
 function LeaderboardSortItemsByPlayerBJ(lb, ascending)
 	LeaderboardSortItemsByPlayer(lb, ascending)
 end
 
 -- ===========================================================================
 
----@param lb leaderboard
----@param ascending boolean
+--- 'Leaderboard - Sort By Labels'. <br> "Sort `Leaderboard` by labels in `Ascending/Descending` order"
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
+---@param ascending boolean default: `AscendingOptionDescending`
+---@see LeaderboardSortItemsByLabel
 function LeaderboardSortItemsByLabelBJ(lb, ascending)
 	LeaderboardSortItemsByLabel(lb, ascending)
 end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param lb leaderboard
+--- 'Leaderboard - Leaderboard Position'. <br> "Position of `Player` in `Leaderboard`"
+---@see LeaderboardGetPlayerIndex
+---@param whichPlayer player default: `Player(0)`
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
 ---@return integer
 function LeaderboardGetPlayerIndexBJ(whichPlayer, lb)
 	return LeaderboardGetPlayerIndex(lb, whichPlayer) + 1
@@ -7975,10 +9264,13 @@ end
 
 -- ===========================================================================
 
---  Returns the player who is occupying a specified position in a leaderboard.
---  The position parameter is expected in the range of 1..16.
----@param position integer
----@param lb leaderboard
+--- 'Leaderboard - Player In Position'.
+--- Returns the player who is occupying a specified position in a leaderboard.
+--- The position parameter is expected in the range of 1..16.
+--- Note: loops over all players.
+--- <br> "Player in position `Position` of `Leaderboard`."
+---@param position integer default: `1`, limits: `[1,28]`
+---@param lb leaderboard default: `GetLastCreatedLeaderboard`
 ---@return player
 function LeaderboardGetIndexedPlayerBJ(position, lb)
 	local index
@@ -8000,7 +9292,10 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
+--- 'Nothing - Leaderboard Of Player'. Each player can have at most one leaderboard.
+--- <br> "Leaderboard of `Player`"
+---@see PlayerGetLeaderboard
+---@param whichPlayer player default: `Player(0)`
 ---@return leaderboard
 function PlayerGetLeaderboardBJ(whichPlayer)
 	return PlayerGetLeaderboard(whichPlayer)
@@ -8008,6 +9303,9 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Leaderboard'. This is the last leaderboard created via a 'Leaderboard - Create Leaderboard' trigger action.
+--- <br> "Last created leaderboard"
+---@see CreateLeaderboardBJ
 ---@return leaderboard
 function GetLastCreatedLeaderboard()
 	return bj_lastCreatedLeaderboard
@@ -8020,8 +9318,16 @@ end
 
 -- ===========================================================================
 
----@param cols integer
----@param rows integer
+--- 'Multiboard - Create'. Multiboards cannot be displayed at map initialization.
+--- <br> "Create a multiboard with `Columns` columns and `Rows` rows, titled `Title`."
+---@see CreateMultiboard
+---@see GetLastCreatedMultiboard
+---@see MultiboardSetRowCount
+---@see MultiboardSetColumnCount
+---@see MultiboardSetTitleText
+---@see MultiboardDisplay
+---@param cols integer default: `1`, limits: `[1,28]`
+---@param rows integer default: `1`, limits: `[1,32]`
 ---@param title string
 ---@return multiboard
 function CreateMultiboardBJ(cols, rows, title)
@@ -8035,13 +9341,18 @@ end
 
 -- ===========================================================================
 
----@param mb multiboard
+--- 'Multiboard - Destroy'. <br> "Destroy `Multiboard`"
+---@see DestroyMultiboard
+---@param mb multiboard default: `GetLastCreatedMultiboard`
 function DestroyMultiboardBJ(mb)
 	DestroyMultiboard(mb)
 end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Multiboard'. This is the last multiboard created via a 'Multiboard - Create Multiboard' trigger action.
+--- <br> "Last created multiboard"
+---@see CreateMultiboardBJ
 ---@return multiboard
 function GetLastCreatedMultiboard()
 	return bj_lastCreatedMultiboard
@@ -8049,45 +9360,61 @@ end
 
 -- ===========================================================================
 
----@param show boolean
----@param mb multiboard
+--- 'Multiboard - Show/Hide'. Multiboards cannot be displayed at map initialization.
+--- <br> "`Show/Hide` `Multiboard`"
+---@see MultiboardDisplay
+---@param show boolean default: `ShowHideHide`
+---@param mb multiboard default: `GetLastCreatedMultiboard`
 function MultiboardDisplayBJ(show, mb)
 	MultiboardDisplay(mb, show)
 end
 
 -- ===========================================================================
 
----@param minimize boolean
----@param mb multiboard
+--- 'Multiboard - Minimize/Maximize'. A minimized multiboard will only display the title.
+--- <br> "`Minimize/Maximize` `Multiboard`"
+---@see MultiboardMinimize
+---@param minimize boolean default: `Minimize`
+---@param mb multiboard default: `GetLastCreatedMultiboard`
 function MultiboardMinimizeBJ(minimize, mb)
 	MultiboardMinimize(mb, minimize)
 end
 
 -- ===========================================================================
 
----@param mb multiboard
----@param red number
----@param green number
----@param blue number
----@param transparency number
+--- 'Multiboard - Change Title Color'. The color values are (Red, Green, Blue). A 100% transparent color is completely invisible.
+--- <br> "Change the color of the title for `Multiboard` to (`Red`%, `Green`%, `Blue`%) with `Transparency`% transparency"
+---@see MultiboardSetTitleTextColor
+---@param mb multiboard default: `GetLastCreatedMultiboard`
+---@param red number default: `100`, limits: `[0,100]`
+---@param green number default: `80`, limits: `[0,100]`
+---@param blue number default: `20`, limits: `[0,100]`
+---@param transparency number default: `0`, limits: `[0,100]`
 function MultiboardSetTitleTextColorBJ(mb, red, green, blue, transparency)
 	MultiboardSetTitleTextColor(mb, PercentTo255(red), PercentTo255(green), PercentTo255(blue), PercentTo255(100.0 - transparency))
 end
 
 -- ===========================================================================
 
----@param flag boolean
+--- 'Multiboard - Show/Hide All Multiboards'.
+--- Meant to unequivocally suspend display of existing and subsequently displayed multiboards.
+--- <br> "`Show/Hide` all multiboards"
+---@see MultiboardSuppressDisplay
+---@param flag boolean default: `ShowHideHide`
 function MultiboardAllowDisplayBJ(flag)
 	MultiboardSuppressDisplay( not flag)
 end
 
 -- ===========================================================================
 
----@param mb multiboard
----@param col integer
----@param row integer
----@param showValue boolean
----@param showIcon boolean
+--- 'Multiboard - Set Item Display Style'. Use a column value of zero to affect all columns. Use a row value of zero to affect all rows.
+--- <br> "Set the display style for `Multiboard` item in column `Column`, row `Row` to `Show/Hide` text and `Show/Hide` icons"
+---@see MultiboardSetItemStyle
+---@param mb multiboard default: `GetLastCreatedMultiboard`
+---@param col integer default: `1`, limits: `[0,-)`
+---@param row integer default: `1`, limits: `[0,-)`
+---@param showValue boolean default: `ShowHideShow`
+---@param showIcon boolean default: `ShowHideShow`
 function MultiboardSetItemStyleBJ(mb, col, row, showValue, showIcon)
 	local curRow = 0
 	local curCol = 0
@@ -8121,9 +9448,12 @@ end
 
 -- ===========================================================================
 
----@param mb multiboard
----@param col integer
----@param row integer
+--- 'Multiboard - Set Item Text'. Use a column value of zero to affect all columns. Use a row value of zero to affect all rows.
+--- <br> "Set the text for `Multiboard` item in column `Column`, row `Row` to `Text`"
+---@see MultiboardSetItemValue
+---@param mb multiboard default: `GetLastCreatedMultiboard`
+---@param col integer default: `1`, limits: `[0,-)`
+---@param row integer default: `1`, limits: `[0,-)`
 ---@param val string
 function MultiboardSetItemValueBJ(mb, col, row, val)
 	local curRow = 0
@@ -8158,13 +9488,17 @@ end
 
 -- ===========================================================================
 
----@param mb multiboard
----@param col integer
----@param row integer
----@param red number
----@param green number
----@param blue number
----@param transparency number
+--- 'Multiboard - Set Item Color'. The color values are (Red, Green, Blue).
+--- A 100% transparent color is completely invisible.
+--- <br> "Set the color for `Multiboard` item in column `Column`, row `Row` to (`Red`%, `Green`%, `Blue`%) with `Transparency`% transparency"
+---@see MultiboardSetItemValueColor
+---@param mb multiboard default: `GetLastCreatedMultiboard`
+---@param col integer default: `1`, limits: `[0,-)` Use a column value of zero to affect all columns.
+---@param row integer default: `1`, limits: `[0,-)` Use a row value of zero to affect all rows.
+---@param red number default: `100`, limits: `[0,100]`
+---@param green number default: `80`, limits: `[0,100]`
+---@param blue number default: `20`, limits: `[0,100]`
+---@param transparency number default: `0`, limits: `[0,100]`
 function MultiboardSetItemColorBJ(mb, col, row, red, green, blue, transparency)
 	local curRow = 0
 	local curCol = 0
@@ -8198,10 +9532,13 @@ end
 
 -- ===========================================================================
 
----@param mb multiboard
----@param col integer
----@param row integer
----@param width number
+--- 'Multiboard - Set Item Width'.
+--- <br> "Set the width for `Multiboard` item in column `Column`, row `Row` to `Width`% of the total screen width"
+---@see MultiboardSetItemWidth
+---@param mb multiboard default: `GetLastCreatedMultiboard`
+---@param col integer default: `1`, limits: `[0,-)` Use a column value of zero to affect all columns.
+---@param row integer default: `1`, limits: `[0,-)` Use a row value of zero to affect all rows.
+---@param width number default: `3`, limits: `[0,100]`
 function MultiboardSetItemWidthBJ(mb, col, row, width)
 	local curRow = 0
 	local curCol = 0
@@ -8235,10 +9572,13 @@ end
 
 -- ===========================================================================
 
----@param mb multiboard
----@param col integer
----@param row integer
----@param iconFileName string
+--- 'Multiboard - Set Item Icon'.
+--- <br> "Set the icon for `Multiboard` item in column `Column`, row `Row` to `Icon File`"
+---@see MultiboardSetItemIcon
+---@param mb multiboard default: `GetLastCreatedMultiboard`
+---@param col integer default: `1`, limits: `[0,-)` Use a column value of zero to affect all columns.
+---@param row integer default: `1`, limits: `[0,-)` Use a row value of zero to affect all rows.
+---@param iconFileName string default: `"UI\Feedback\Resources\ResourceGold.blp"`
 function MultiboardSetItemIconBJ(mb, col, row, iconFileName)
 	local curRow = 0
 	local curCol = 0
@@ -8390,14 +9730,24 @@ end
 
 -- ===========================================================================
 
+--- 'Floating Text - Create Floating Text At Point'. The color values are (Red, Green, Blue).
+--- A 100% transparent color is completely invisible.
+--- Use 'Floating Text - Permanent/Expires' to make this floating text temporary.
+--- <br> "Create floating text that reads `Message` at `Point` with Z offset `Z`,
+--- using font size `Size`, color (`Red`%, `Green`%, `Blue`%), and `Transparency`% transparency"
+---@see CreateTextTag
+---@see SetTextTagText
+---@see SetTextTagPos
+---@see SetTextTagColor
+---@see GetLastCreatedTextTag
 ---@param s string
----@param loc location
----@param zOffset number
----@param size number
----@param red number
----@param green number
----@param blue number
----@param transparency number
+---@param loc location default: `GetRectCenter`
+---@param zOffset number default: `0`
+---@param size number default: `10`, limits: `[1,-)`
+---@param red number default: `100`, limits: `[0,100]`
+---@param green number default: `100`, limits: `[0,100]`
+---@param blue number default: `100`, limits: `[0,100]`
+---@param transparency number default: `0`, limits: `[0,100]`
 ---@return texttag
 function CreateTextTagLocBJ(s, loc, zOffset, size, red, green, blue, transparency)
 	bj_lastCreatedTextTag = CreateTextTag()
@@ -8410,14 +9760,22 @@ end
 
 -- ===========================================================================
 
+--- 'Floating Text - Create Floating Text Above Unit'.
+--- Floating text created in this manner does not follow the unit's movement.
+--- The color values are (Red, Green, Blue). A 100% transparent color is completely invisible.
+--- Use 'Floating Text - Permanent/Expires' to make this floating text temporary.
+--- <br> "Create floating text that reads `Message` above `Unit` with Z offset `Z`,
+--- using font size `Size`, color (`Red`%, `Green`%, `Blue`%), and `Transparency`% transparency"
+---@see CreateTextTag
+---@see GetLastCreatedTextTag
 ---@param s string
 ---@param whichUnit unit
----@param zOffset number
----@param size number
----@param red number
----@param green number
----@param blue number
----@param transparency number
+---@param zOffset number default: `0`
+---@param size number default: `10`, limits: `[1,-)`
+---@param red number default: `100`, limits: `[0,100]`
+---@param green number default: `100`, limits: `[0,100]`
+---@param blue number default: `100`, limits: `[0,100]`
+---@param transparency number default: `0`, limits: `[0,100]`
 ---@return texttag
 function CreateTextTagUnitBJ(s, whichUnit, zOffset, size, red, green, blue, transparency)
 	bj_lastCreatedTextTag = CreateTextTag()
@@ -8430,7 +9788,9 @@ end
 
 -- ===========================================================================
 
----@param tt texttag
+--- 'Floating Text - Destroy'. <br> "Destroy `Floating Text`"
+---@param tt texttag default: `GetLastCreatedTextTag`
+---@see DestroyTextTag
 function DestroyTextTagBJ(tt)
 	DestroyTextTag(tt)
 end
@@ -8449,6 +9809,10 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Floating Text'. This is the last floating text created via a 'Floating Text - Create Floating Text' trigger action.
+--- <br> "Last created floating text"
+---@see CreateTextTagLocBJ
+---@see CreateTextTagUnitBJ
 ---@return texttag
 function GetLastCreatedTextTag()
 	return bj_lastCreatedTextTag
@@ -8461,12 +9825,16 @@ end
 
 -- ===========================================================================
 
+--- 'Game - Pause Game'. <br> "Pause the game"
+---@see PauseGame
 function PauseGameOn()
 	PauseGame(true)
 end
 
 -- ===========================================================================
 
+--- 'Game - Unpause Game'. <br> "Unpause the game"
+---@see PauseGame
 function PauseGameOff()
 	PauseGame(false)
 end
@@ -8515,10 +9883,12 @@ end
 
 -- ===========================================================================
 
----@param whichForce force
----@param x number
----@param y number
----@param duration number
+--- 'Cinematic - Ping Minimap'. <br> "Ping minimap for `Player Group` at `Point` for `Duration` seconds"
+---@see PingMinimap
+---@param whichForce force default: `GetPlayersAll`
+---@param x number default: `GetRectCenterX`
+---@param y number default: `GetRectCenterY`
+---@param duration number default: `1`, limits: `[0,-)`
 function PingMinimapForForce(whichForce, x, y, duration)
 	if (IsPlayerInForce(GetLocalPlayer(), whichForce)) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -8529,9 +9899,11 @@ end
 
 -- ===========================================================================
 
----@param whichForce force
----@param loc location
----@param duration number
+--- 'Cinematic - Ping Minimap'. <br> "Ping minimap for `Player Group` at `Point` for `Duration` seconds"
+---@see PingMinimap
+---@param whichForce force default: `GetPlayersAll`
+---@param loc location default: `GetRectCenter`
+---@param duration number default: `1`, limits: `[0,-)`
 function PingMinimapLocForForce(whichForce, loc, duration)
 	PingMinimapForForce(whichForce, GetLocationX(loc), GetLocationY(loc), duration)
 end
@@ -8561,14 +9933,29 @@ end
 
 -- ===========================================================================
 
----@param whichForce force
----@param x number
----@param y number
----@param duration number
----@param style integer
----@param red number
----@param green number
----@param blue number
+--- 'Cinematic - Ping Minimap With Color'.
+--- - The color values are (Red, Green, Blue). Warning pings are always red.
+--- - There can only be 16 pings at a time.
+---     - When a new one is created but there are already 16, the oldest will be deleted in favor of the new one.
+---     - This includes user pings: user pings can be deleted by this function and user pings can overwrite scripted pings.
+--- - "Flashy" pings have the same shape as user-generated pings.
+---     - On default, they first feature an exclamation mark and a large circle growing and fading out
+---     - Before going into a stable state where smaller circles are periodically emitted
+--- growing and fading out like a pulse and there is a static exclamation mark in the center.
+--- - Pings with (RGB) == (255,0,0) (mod 256) have a special shape, appearing as "attack" or "warning" pings.
+---     - On default, if extraEffects is false, it is similar to "simple" pings but the rotating arrows are flying in from outside before getting attached to the circle.
+---     - On default, if extraEffects is true, it additionally briefly shows an exclamation mark when the ping vanishes (bug?).
+---
+--- <br> "Ping minimap for `Player Group` at `Point` for `Duration` seconds, using a `Style` ping of color ("~Red,"%, `Green`%, `Blue`%)"
+---@see PingMinimapEx
+---@param whichForce force default: `GetPlayersAll`
+---@param x number default: `GetRectCenterX` horizontal world coordinate of the ping.
+---@param y number default: `GetRectCenterY` vertical world coordinate of the ping.
+---@param duration number default: `1`, limits: `[0,-)` duration of the ping in seconds.
+---@param style pingStyle default: `MinimapPingStyleSimple`
+---@param red number default: `100`, limits: `[0,255]` red color (mod 256)
+---@param green number default: `100`, limits: `[0,255]` green color (mod 256)
+---@param blue number default: `100`, limits: `[0,255]` blue color (mod 256)
 function PingMinimapForForceEx(whichForce, x, y, duration, style, red, green, blue)
 	local red255 = PercentTo255(red)
 	local green255 = PercentTo255(green)
@@ -8598,21 +9985,39 @@ end
 
 -- ===========================================================================
 
----@param whichForce force
----@param loc location
----@param duration number
----@param style integer
----@param red number
----@param green number
----@param blue number
+--- 'Cinematic - Ping Minimap With Color'.
+--- - The color values are (Red, Green, Blue). Warning pings are always red.
+--- - There can only be 16 pings at a time.
+---     - When a new one is created but there are already 16, the oldest will be deleted in favor of the new one.
+---     - This includes user pings: user pings can be deleted by this function and user pings can overwrite scripted pings.
+--- - "Flashy" pings have the same shape as user-generated pings.
+---     - On default, they first feature an exclamation mark and a large circle growing and fading out
+---     - Before going into a stable state where smaller circles are periodically emitted
+--- growing and fading out like a pulse and there is a static exclamation mark in the center.
+--- - Pings with (RGB) == (255,0,0) (mod 256) have a special shape, appearing as "attack" or "warning" pings.
+---     - On default, if extraEffects is false, it is similar to "simple" pings but the rotating arrows are flying in from outside before getting attached to the circle.
+---     - On default, if extraEffects is true, it additionally briefly shows an exclamation mark when the ping vanishes (bug?).
+---
+--- <br> "Ping minimap for `Player Group` at `Point` for `Duration` seconds, using a `Style` ping of color ("~Red,"%, `Green`%, `Blue`%)"
+---@see PingMinimapEx
+---@param whichForce force default: `GetPlayersAll`
+---@param loc location default: `GetRectCenter`
+---@param duration number default: `1`, limits: `[0,-)` duration of the ping in seconds.
+---@param style pingStyle default: `MinimapPingStyleSimple`
+---@param red number default: `100`, limits: `[0,100]`
+---@param green number default: `100`, limits: `[0,100]`
+---@param blue number default: `100`, limits: `[0,100]`
 function PingMinimapLocForForceEx(whichForce, loc, duration, style, red, green, blue)
 	PingMinimapForForceEx(whichForce, GetLocationX(loc), GetLocationY(loc), duration, style, red, green, blue)
 end
 
 -- ===========================================================================
 
----@param enable boolean
----@param f force
+--- 'Cinematic - Enable/Disable Boundary Tinting'.
+--- <br> "`Enable/Disable` boundary tinting for `Player Group`"
+---@see EnableWorldFogBoundary
+---@param enable boolean default: `EnableDisableDisable`
+---@param f force default: `GetPlayersAll`
 function EnableWorldFogBoundaryBJ(enable, f)
 	if (IsPlayerInForce(GetLocalPlayer(), f)) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -8622,8 +10027,11 @@ end
 
 -- ===========================================================================
 
----@param enable boolean
----@param f force
+--- 'Cinematic - Enable/Disable Occlusion'. When occlusion is enabled, trees that block vision of units become transparent.
+--- <br> "`Enable/Disable` occlusion for `Player Group`"
+---@see EnableOcclusion
+---@param enable boolean default: `EnableDisableDisable`
+---@param f force default: `GetPlayersAll`
 function EnableOcclusionBJ(enable, f)
 	if (IsPlayerInForce(GetLocalPlayer(), f)) then
 		--  Use only local code (no net traffic) within this block to avoid desyncs.
@@ -8669,13 +10077,20 @@ end
 
 -- ===========================================================================
 
+--- 'Transmission From Unit-Type'. Replaces portrait with face of `portraitUnitId`
+--- with `color` for `sceneDuration`, and displays `text` message from a `speakerTitle`.
+--- Also plays the `soundHandle`.
+--- <br>"Send transmission from a `portraitUnitId` unit-type with `color` named
+--- `speakerTitle` and display `text` for `sceneDuration`. And play `soundHandle`."
+---@see StartSound Play `soundHandle`
+---@see SetCinematicScene Display portrait of `portraitUnitId` and `text` message for `sceneDuration`
 ---@param soundHandle sound
 ---@param portraitUnitId integer
----@param color playercolor
+---@param color playerColor
 ---@param speakerTitle string
 ---@param text string
 ---@param sceneDuration number
----@param voiceoverDuration number
+---@param voiceoverDuration number how long the portrait plays the speaking animation
 function SetCinematicSceneBJ(soundHandle, portraitUnitId, color, speakerTitle, text, sceneDuration, voiceoverDuration)
 	bj_cineSceneLastSound = soundHandle
 	SetCinematicScene(portraitUnitId, color, speakerTitle, text, sceneDuration, voiceoverDuration)
@@ -8685,7 +10100,7 @@ end
 -- ===========================================================================
 
 ---@param soundHandle sound
----@param timeType integer
+---@param timeType timeType
 ---@param timeVal number
 ---@return number
 function GetTransmissionDuration(soundHandle, timeType, timeVal)
@@ -8711,8 +10126,10 @@ end
 
 -- ===========================================================================
 
+--- The duration of 'No sound' is 5 seconds.
+---@see bj_NOTHING_SOUND_DURATION
 ---@param soundHandle sound
----@param timeType integer
+---@param timeType timeType
 ---@param timeVal number
 function WaitTransmissionDuration(soundHandle, timeType, timeVal)
 	if (timeType == bj_TIMETYPE_SET) then
@@ -8724,8 +10141,7 @@ function WaitTransmissionDuration(soundHandle, timeType, timeVal)
 		TriggerSleepAction(bj_NOTHING_SOUND_DURATION)
 
 	elseif (timeType == bj_TIMETYPE_SUB) then
-		--  If the transmission is cutting off the sound, wait for the sound
-		--  to be mostly finished.
+		--  If the transmission is cutting off the sound, wait for the sound to be mostly finished.
 		WaitForSoundBJ(soundHandle, timeVal)
 
 	elseif (timeType == bj_TIMETYPE_ADD) then
@@ -8741,8 +10157,17 @@ end
 
 -- ===========================================================================
 
+--- 'Transmission From Unit-Type'. Replaces portrait with face of `unitId`
+--- with `color` for `duration`, and displays `message` from a `unitName`.
+--- Also plays the `soundHandle`.
+--- <br>"Send transmission from a `unitId` unit-type with `color` named `unitName`
+--- at (x,y): play `soundHandle` and display `message`."
+---@see SetCinematicScene Display portrait of `unitId` and `message` for `duration` + a hangtime:
+---@see bj_TRANSMISSION_PORT_HANGTIME how long will the portrait hang on without talking animation
+---@see StartSound Play `soundHandle`
+---@see PingMinimap Ping the minimap at the point `(x,y)`
 ---@param unitId integer
----@param color playercolor
+---@param color playerColor
 ---@param x number
 ---@param y number
 ---@param soundHandle sound
@@ -8760,20 +10185,25 @@ end
 
 -- ===========================================================================
 
---  Display a text message to a Player Group with an accompanying sound,
---  portrait, speech indicator, and all that good stuff.
---    - Query duration of sound
---    - Play sound
---    - Display text message for duration
---    - Display animating portrait for duration
---    - Display a speech indicator for the unit
---    - Ping the minimap
+--- 'Transmission From Unit'. The duration of 'No sound' is 5 seconds.
+--- <br>"Send transmission to `Player Group` from `Unit` named `Name`:
+---      Play `Sound` and display `Message`.
+---      Modify duration: `Method` `Time` seconds and `Wait/Don't Wait`."
+---@see WaitTransmissionDuration Query duration of sound
+---@see StartSound Play sound
+---@see AttachSoundToUnit From the unit's position if possible
+---@see SetCinematicScene Display text message for duration
+---@see SetCinematicScene Display animating portrait for duration
+---@see UnitAddIndicator Display a speech indicator for the unit
+---@see PingMinimap Ping the minimap
+---@see GetLastPlayedSound
+---@see GetLastTransmissionDurationBJ
 ---@param toForce force
 ---@param whichUnit unit
 ---@param unitName string
 ---@param soundHandle sound
 ---@param message string
----@param timeType integer
+---@param timeType timeType
 ---@param timeVal number
 ---@param wait boolean
 function TransmissionFromUnitWithNameBJ(toForce, whichUnit, unitName, soundHandle, message, timeType, timeVal, wait)
@@ -8810,13 +10240,17 @@ end
 
 -- ===========================================================================
 
+--- 'Cinematic - Play Dialogue from Speaker'.
+--- <br> "Play Dialogue to `Player Group` from `Unit` with type `Unit-Type`. Play `Sound`. Modify duration: `Method` `Time` seconds and `Wait/Dont Wait`"
+---@see GetLastPlayedSound
+---@see GetLastTransmissionDurationBJ
 ---@param toForce force
 ---@param speaker unit
 ---@param speakerType integer
 ---@param soundHandle sound
----@param timeType integer
----@param timeVal number
----@param wait boolean
+---@param timeType timeType default: `AddSetToAdd`
+---@param timeVal number default: `0`
+---@param wait boolean default: `WaitDontWait`
 ---@return boolean
 function PlayDialogueFromSpeakerEx(toForce, speaker, speakerType, soundHandle, timeType, timeVal, wait)
 	-- Make sure that the runtime unit type and the parameter are the same,
@@ -8850,14 +10284,18 @@ end
 
 -- ===========================================================================
 
+--- 'Cinematic - Play Dialogue from Unit-Type'.
+--- <br> "Play Dialogue to `Player Group` from `Player` `Unit-Type` to the user interface at location `Point`. Play `Sound`. Modify duration: `Method` `Time` seconds and `Wait/Dont Wait`"
+---@see GetLastPlayedSound
+---@see GetLastTransmissionDurationBJ
 ---@param toForce force
 ---@param fromPlayer player
 ---@param speakerType integer
 ---@param loc location
 ---@param soundHandle sound
----@param timeType integer
----@param timeVal number
----@param wait boolean
+---@param timeType timeType default: `AddSetToAdd`
+---@param timeVal number default: `0`
+---@param wait boolean default: `WaitDontWait`
 ---@return boolean
 function PlayDialogueFromSpeakerTypeEx(toForce, fromPlayer, speakerType, loc, soundHandle, timeType, timeVal, wait)
 	TryInitCinematicBehaviorBJ()
@@ -8885,8 +10323,17 @@ end
 
 -- ===========================================================================
 
---  This operates like TransmissionFromUnitWithNameBJ, but for a unit type
---  rather than a unit instance.  As such, no speech indicator is employed.
+--- 'Transmission From Unit-Type'. The duration of 'No sound' is 5 seconds.
+--- <br>"Send transmission to `Player Group` from a `Player` `Unit-Type`
+---      named `Name` at `Point`: Play `Sound` and display `Message`.
+---      Modify duration: `Method` `Time` seconds and `Wait/Don't Wait`."
+---@see WaitTransmissionDuration Query duration of sound
+---@see StartSound Play sound
+---@see SetCinematicScene Display text message for duration
+---@see SetCinematicScene Display animating portrait for duration
+---@see PingMinimap Ping the minimap
+---@see GetLastPlayedSound
+---@see GetLastTransmissionDurationBJ
 ---@param toForce force
 ---@param fromPlayer player
 ---@param unitId integer
@@ -8894,7 +10341,7 @@ end
 ---@param loc location
 ---@param soundHandle sound
 ---@param message string
----@param timeType integer
+---@param timeType timeType
 ---@param timeVal number
 ---@param wait boolean
 function TransmissionFromUnitTypeWithNameBJ(toForce, fromPlayer, unitId, unitName, loc, soundHandle, message, timeType, timeVal, wait)
@@ -8921,6 +10368,12 @@ end
 
 -- ===========================================================================
 
+--- 'Cinematic - Last Transmission Length'. This is the length, in seconds, of the last used 'Cinematic - Transmission' action.
+--- <br> "Length of last transmission"
+---@see PlayDialogueFromSpeakerEx
+---@see PlayDialogueFromSpeakerTypeEx
+---@see TransmissionFromUnitWithNameBJ
+---@see TransmissionFromUnitTypeWithNameBJ
 ---@return number
 function GetLastTransmissionDurationBJ()
 	return bj_lastTransmissionDuration
@@ -8928,7 +10381,11 @@ end
 
 -- ===========================================================================
 
----@param flag boolean
+--- 'Cinematic - Subtitle Display Override'. Turning this on will cause transmission text to be
+--- displayed on the screen even if the user normally has subtitles turned off.
+--- <br>"Turn subtitle display override `On/Off`."
+---@see ForceCinematicSubtitles
+---@param flag boolean default: `OnOffOn`
 function ForceCinematicSubtitlesBJ(flag)
 	ForceCinematicSubtitles(flag)
 end
@@ -8940,26 +10397,30 @@ end
 
 -- ===========================================================================
 
---  Makes many common UI settings changes at once, for use when beginning and
---  ending cinematic sequences.  Note that some affects apply to all players,
---  such as game speed.  This is unavoidable.
---    - Clear the screen of text messages
---    - Hide interface UI (letterbox mode)
---    - Hide game messages (ally under attack, etc.)
---    - Disable user control
---    - Disable occlusion
---    - Set game speed (for all players)
---    - Lock game speed (for all players)
---    - Disable black mask (for all players)
---    - Disable fog of war (for all players)
---    - Disable world boundary fog (for all players)
---    - Dim non-speech sound channels
---    - End any outstanding music themes
---    - Fix the random seed to a set value
---    - Reset the camera smoothing factor
----@param cineMode boolean
----@param forForce force
----@param interfaceFadeTime number
+--- 'Cinematic - Cinematic Mode (Timed)'.
+--- Makes many common UI settings changes at once, for use when beginning and
+--- ending cinematic sequences.  Note that some affects apply to all players,
+--- such as game speed. This is unavoidable.
+--- <br> "Turn cinematic mode `On/Off` for `Player Group` over `Time` seconds"
+---@see ClearTextMessages Clear the screen of text messages
+---@see ShowInterface Hide interface UI (letterbox mode)
+---@see SetCinematicAudio (presumably) Hide game messages (ally under attack, etc.)
+---@see EnableUserControl Disable user control
+---@see EnableOcclusion Disable occlusion
+---@see SetGameSpeed Set game speed to Normal (for all players)
+---@see MAP_LOCK_SPEED Lock game speed (for all players)
+---@see FogMaskEnable Disable black mask (for all players)
+---@see FogEnable Disable fog of war (for all players)
+---@see EnableWorldFogBoundary Disable world boundary fog (for all players)
+---@see SetCineModeVolumeGroupsBJ Dim non-speech sound channels
+---@see VolumeGroupReset Restore speech sound channels (when exiting cineMode)
+---@see EndThematicMusic End any outstanding music themes (when exiting cineMode)
+---@see SetRandomSeed Fix the random seed to a set value
+---@see CameraResetSmoothingFactorBJ Reset the camera smoothing factor (when exiting cineMode)
+---@see EnableDawnDusk Disable sounds of Dawn/Dusk transition (wolf/rooster)
+---@param cineMode boolean default: `true`
+---@param forForce force default: `GetPlayersAll()`
+---@param interfaceFadeTime number default: `0.2` for `ShowInterface`
 function CinematicModeExBJ(cineMode, forForce, interfaceFadeTime)
 	--  If the game hasn't started yet, perform interface fades immediately
 	if ( not bj_gameStarted) then
@@ -9026,8 +10487,31 @@ end
 
 -- ===========================================================================
 
----@param cineMode boolean
----@param forForce force
+--- 'Cinematic - Cinematic Mode'. <br> "Turn cinematic mode `On/Off` for `Player Group`"
+--- Makes many common UI settings changes at once, for use when beginning and
+--- ending cinematic sequences. Note that some affects apply to all players,
+--- such as game speed. This is unavoidable.
+--- <br>"Turn cinematic mode `On/Off` for `Player Group`."
+---@see CinematicModeExBJ
+---@see ClearTextMessages Clear the screen of text messages
+---@see ShowInterface Hide interface UI (letterbox mode)
+---@see bj_CINEMODE_INTERFACEFADE UI fade time
+---@see SetCinematicAudio (presumably) Hide game messages (ally under attack, etc.)
+---@see EnableUserControl Disable user control
+---@see EnableOcclusion Disable occlusion
+---@see SetGameSpeed Set game speed to Normal (for all players)
+---@see MAP_LOCK_SPEED Lock game speed (for all players)
+---@see FogMaskEnable Disable black mask (for all players)
+---@see FogEnable Disable fog of war (for all players)
+---@see EnableWorldFogBoundary Disable world boundary fog (for all players)
+---@see SetCineModeVolumeGroupsBJ Dim non-speech sound channels
+---@see VolumeGroupReset Restore speech sound channels (when exiting cineMode)
+---@see EndThematicMusic End any outstanding music themes (when exiting cineMode)
+---@see SetRandomSeed Fix the random seed to a set value
+---@see CameraResetSmoothingFactorBJ Reset the camera smoothing factor (when exiting cineMode)
+---@see EnableDawnDusk Disable sounds of Dawn/Dusk transition (wolf/rooster)
+---@param cineMode boolean default: `true`
+---@param forForce force default: `GetPlayersAll()`
 function CinematicModeBJ(cineMode, forForce)
 	CinematicModeExBJ(cineMode, forForce, bj_CINEMODE_INTERFACEFADE)
 end
@@ -9039,20 +10523,38 @@ end
 
 -- ===========================================================================
 
----@param flag boolean
+--- 'Cinematic - Show/Hide Filter'. <br> "`Show/Hide` filter"
+---@see CinematicFadeBJ
+---@see DisplayCineFilter
+---@param flag boolean default: `false`
 function DisplayCineFilterBJ(flag)
 	DisplayCineFilter(flag)
 end
 
 -- ===========================================================================
 
----@param red number
----@param green number
----@param blue number
----@param duration number
----@param tex string
----@param startTrans number
----@param endTrans number
+--- 'Cinematic - Fade Filter'. The color values are (Red, Green, Blue).
+--- A 100% transparent color is completely invisible.
+--- <br> "Fade from `Start` to `End` over `Duration` seconds using texture `Texture`
+--- and color (`Red`%, `Green`%, `Blue`%) with `Transparency`% transparency"
+---@see CinematicFadeBJ
+---@see EnableUserUI
+---@see SetCineFilterTexture
+---@see SetCineFilterBlendMode
+---@see SetCineFilterTexMapFlags
+---@see SetCineFilterStartUV
+---@see SetCineFilterEndUV
+---@see SetCineFilterStartColor
+---@see SetCineFilterEndColor
+---@see SetCineFilterDuration
+---@see DisplayCineFilter
+---@param red number default: `0`, limits: `[0,100]`
+---@param green number default: `0`, limits: `[0,100]`
+---@param blue number default: `0`, limits: `[0,100]`
+---@param duration number default: `2`, limits: `[0,-)`
+---@param tex cineFilterTexture default: `CineFilterTextureWhite`
+---@param startTrans number default: `0`, limits: `[0,100]`
+---@param endTrans number default: `0`, limits: `[0,100]`
 function CinematicFadeCommonBJ(red, green, blue, duration, tex, startTrans, endTrans)
 	if (duration == 0) then
 		--  If the fade is instant, use the same starting and ending values,
@@ -9073,6 +10575,7 @@ end
 
 -- ===========================================================================
 
+---@see FinishCinematicFadeAfterBJ
 function FinishCinematicFadeBJ()
 	DestroyTimer(bj_cineFadeFinishTimer)
 	bj_cineFadeFinishTimer = nil
@@ -9082,6 +10585,8 @@ end
 
 -- ===========================================================================
 
+---@see CinematicFadeBJ
+---@see FinishCinematicFadeBJ
 ---@param duration number
 function FinishCinematicFadeAfterBJ(duration)
 	--  Create a timer to end the cinematic fade.
@@ -9099,12 +10604,14 @@ end
 
 -- ===========================================================================
 
----@param duration number
----@param red number
----@param green number
----@param blue number
----@param trans number
----@param tex string
+---@see CinematicFadeBJ
+---@see ContinueCinematicFadeBJ
+---@param duration number default: `2`, limits: `[0,-)`
+---@param red number default: `0`, limits: `[0,100]`
+---@param green number default: `0`, limits: `[0,100]`
+---@param blue number default: `0`, limits: `[0,100]`
+---@param trans number default: `0`, limits: `[0,100]`
+---@param tex cineFilterTexture default: `White_Mask.blp`
 function ContinueCinematicFadeAfterBJ(duration, red, green, blue, trans, tex)
 	bj_cineFadeContinueRed = red
 	bj_cineFadeContinueGreen = green
@@ -9120,6 +10627,8 @@ end
 
 -- ===========================================================================
 
+---@see FinishCinematicFadeAfterBJ
+---@see ContinueCinematicFadeAfterBJ
 function AbortCinematicFadeBJ()
 	if (bj_cineFadeContinueTimer ~= nil) then
 		DestroyTimer(bj_cineFadeContinueTimer)
@@ -9132,13 +10641,21 @@ end
 
 -- ===========================================================================
 
----@param fadetype integer
----@param duration number
----@param tex string
----@param red number
----@param green number
----@param blue number
----@param trans number
+--- 'Cinematic - Fade Filter'. The color values are (Red, Green, Blue).
+--- A 100% transparent color is completely invisible.
+--- <br> "`Fade Type` over `Duration` seconds using texture `Texture`
+--- and color (`Red`%, `Green`%, `Blue`%) with `Transparency`% transparency"
+---@see CinematicFilterGenericBJ an advanced alternative
+---@see CinematicFadeCommonBJ
+---@see FinishCinematicFadeAfterBJ
+---@see ContinueCinematicFadeAfterBJ
+---@param fadetype fadeType default: `bj_CINEFADETYPE_FADEOUTIN`
+---@param duration number default: `2`, limits: `[0,-)`
+---@param tex cineFilterTexture default: `White_Mask.blp`
+---@param red number default: `0`, limits: `[0,100]`
+---@param green number default: `0`, limits: `[0,100]`
+---@param blue number default: `0`, limits: `[0,100]`
+---@param trans number default: `0`, limits: `[0,100]`
 function CinematicFadeBJ(fadetype, duration, tex, red, green, blue, trans)
 	if (fadetype == bj_CINEFADETYPE_FADEOUT) then
 		--  Fade out to the requested color.
@@ -9164,17 +10681,23 @@ end
 
 -- ===========================================================================
 
----@param duration number
----@param bmode blendmode
----@param tex string
----@param red0 number
----@param green0 number
----@param blue0 number
----@param trans0 number
----@param red1 number
----@param green1 number
----@param blue1 number
----@param trans1 number
+--- 'Cinematic - Advanced Filter'. The color values are (Red, Green, Blue).
+--- A 100% transparent color is completely invisible.
+--- <br> "Apply a filter over `Duration` seconds using `Blending Method` on texture `Texture`,
+--- starting with color (`Red`%, `Green`%, `Blue`%) and `Transparency`% transparency
+--- and ending with color (`Red`%, `Green`%, `Blue`%) and `Transparency`% transparency."
+---@see CinematicFadeBJ
+---@param duration number default: `2`
+---@param bmode blendMode default: `BLEND_MODE_BLEND`
+---@param tex cineFilterTexture default: `White_Mask.blp`
+---@param red0 number default: `100`, limits: `[0,100]`
+---@param green0 number default: `100`, limits: `[0,100]`
+---@param blue0 number default: `100`, limits: `[0,100]`
+---@param trans0 number default: `100`, limits: `[0,100]`
+---@param red1 number default: `0`, limits: `[0,100]`
+---@param green1 number default: `0`, limits: `[0,100]`
+---@param blue1 number default: `0`, limits: `[0,100]`
+---@param trans1 number default: `0`, limits: `[0,100]`
 function CinematicFilterGenericBJ(duration, bmode, tex, red0, green0, blue0, trans0, red1, green1, blue1, trans1)
 	AbortCinematicFadeBJ()
 	SetCineFilterTexture(tex)
@@ -9272,9 +10795,11 @@ end
 
 -- ===========================================================================
 
+--- 'Unit - Make Rescuable'. <br> "Make `Unit` `Rescuable/Unrescuable` by `Player Group`"
+---@see SetUnitRescuable
 ---@param whichUnit unit
----@param isRescuable boolean
----@param whichForce force
+---@param isRescuable boolean default: `RescuableOptionRescuable`
+---@param whichForce force default: `Force(0)`
 function MakeUnitRescuableToForceBJ(whichUnit, isRescuable, whichForce)
 	--  Flag the unit as rescuable/unrescuable for the appropriate players.
 	bj_makeUnitRescuableUnit = whichUnit
@@ -9333,18 +10858,24 @@ end
 
 -- ===========================================================================
 
----@param techid integer
----@param whichPlayer player
----@return integer
+--- 'Player - Current Research Level'. Returns 0 or 1 for simple tech, or 0..3 for three-stage upgrades.
+--- <br> "Current research level of `Tech` for `Player`"
+---@see GetPlayerTechCount
+---@param techid integer FourCC of the tech
+---@param whichPlayer player default: `Player(0)`
+---@return integer techCount
 function GetPlayerTechCountSimple(techid, whichPlayer)
 	return GetPlayerTechCount(whichPlayer, techid, true)
 end
 
 -- ===========================================================================
 
----@param techid integer
----@param whichPlayer player
----@return integer
+--- 'Player - Max Research Level'. Returns 0 or 1 for simple tech, or 0..3 for three-stage upgrades.
+--- <br> "Max research level of `Tech` for `Player`"
+---@see GetPlayerTechMaxAllowed
+---@param techid integer FourCC of the tech
+---@param whichPlayer player default: `Player(0)`
+---@return integer maxTechLevel
 function GetPlayerTechMaxAllowedSwap(techid, whichPlayer)
 	return GetPlayerTechMaxAllowed(whichPlayer, techid)
 end
@@ -9362,7 +10893,7 @@ end
 -- *  Campaign Utility Functions
 --
 -- ***************************************************************************
----@param campaignNumber integer
+---@param campaignNumber campIndex
 function SetCampaignMenuRaceBJ(campaignNumber)
 	if (campaignNumber == bj_CAMPAIGN_INDEX_T) then
 		SetCampaignMenuRace(RACE_OTHER)
@@ -9434,7 +10965,7 @@ end
 -- ===========================================================================
 
 ---@param available boolean
----@param cinematicIndex integer
+---@param cinematicIndex cineIndex
 function SetCinematicAvailableBJ(available, cinematicIndex)
 	if (cinematicIndex == bj_CINEMATICINDEX_TOP) then
 		SetOpCinematicAvailable(bj_CAMPAIGN_INDEX_T, available)
@@ -9476,7 +11007,13 @@ end
 
 -- ===========================================================================
 
----@param campaignFile string
+--- 'Game Cache - Create Game Cache'.
+--- A game cache allows you to store data between maps, or between games on a given map.
+--- If the specified file does not exist, it will be created.
+--- <br> "Create a game cache from `Filename`"
+---@see InitGameCache
+---@see GetLastCreatedGameCacheBJ
+---@param campaignFile string default: `"MapName.w3v"`
 ---@return gamecache
 function InitGameCacheBJ(campaignFile)
 	bj_lastCreatedGameCache = InitGameCache(campaignFile)
@@ -9493,6 +11030,9 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Game Cache'. This is the last game cache created via a 'Game Cache - Create Game Cache' trigger action.
+--- <br> "Last created game cache"
+---@see InitGameCacheBJ
 ---@return gamecache
 function GetLastCreatedGameCacheBJ()
 	return bj_lastCreatedGameCache
@@ -9500,6 +11040,10 @@ end
 
 -- ===========================================================================
 
+--- 'Hashtable - Create Hashtable'. A hashtable allows you to store data.
+--- <br> "Create a hashtable"
+---@see InitHashtable
+---@see GetLastCreatedHashtableBJ
 ---@return hashtable
 function InitHashtableBJ()
 	bj_lastCreatedHashtable = InitHashtable()
@@ -9508,6 +11052,9 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Created Hashtable'. This is the last hashtable created via a 'Hashtable - Create Hashtable' trigger action.
+--- <br> "Last created hashtable"
+---@see InitHashtableBJ
 ---@return hashtable
 function GetLastCreatedHashtableBJ()
 	return bj_lastCreatedHashtable
@@ -9993,7 +11540,7 @@ end
 
 -- ===========================================================================
 
----@param whichFogState fogstate
+---@param whichFogState fogState
 ---@param key integer
 ---@param missionKey integer
 ---@param table hashtable
@@ -10037,10 +11584,12 @@ end
 
 -- ===========================================================================
 
+--- 'Game Cache - Load Real Value'. <br> "Load `Label` of `Category` from `Game Cache`"
+---@see GetStoredReal
 ---@param key string
----@param missionKey string
----@param cache gamecache
----@return number
+---@param missionKey string default: `"Category"`
+---@param cache gamecache default: `GetLastCreatedGameCacheBJ`
+---@return number value default: `0` if the label is not found.
 function GetStoredRealBJ(key, missionKey, cache)
 	-- call SyncStoredReal(cache, missionKey, key)
 	return GetStoredReal(cache, missionKey, key)
@@ -10048,10 +11597,12 @@ end
 
 -- ===========================================================================
 
+--- 'Game Cache - Load Integer Value'. <br> "Load `Label` of `Category` from `Game Cache`"
+---@see GetStoredInteger
 ---@param key string
----@param missionKey string
----@param cache gamecache
----@return integer
+---@param missionKey string default: `"Category"`
+---@param cache gamecache default: `GetLastCreatedGameCacheBJ`
+---@return integer value default: `0` if the label is not found.
 function GetStoredIntegerBJ(key, missionKey, cache)
 	-- call SyncStoredInteger(cache, missionKey, key)
 	return GetStoredInteger(cache, missionKey, key)
@@ -10059,10 +11610,12 @@ end
 
 -- ===========================================================================
 
+--- 'Game Cache - Load Boolean Value'. <br> "Load `Label` of `Category` from `Game Cache`"
+---@see GetStoredBoolean
 ---@param key string
----@param missionKey string
----@param cache gamecache
----@return boolean
+---@param missionKey string default: `"Category"`
+---@param cache gamecache default: `GetLastCreatedGameCacheBJ`
+---@return boolean value default: `false` if the label is not found.
 function GetStoredBooleanBJ(key, missionKey, cache)
 	-- call SyncStoredBoolean(cache, missionKey, key)
 	return GetStoredBoolean(cache, missionKey, key)
@@ -10070,10 +11623,12 @@ end
 
 -- ===========================================================================
 
+--- 'Game Cache - Load String Value'. <br> "Load `Label` of `Category` from `Game Cache`"
+---@see GetStoredString
 ---@param key string
----@param missionKey string
----@param cache gamecache
----@return string
+---@param missionKey string default: `"Category"`
+---@param cache gamecache default: `GetLastCreatedGameCacheBJ`
+---@return string value default: `an empty string` if the label is not found.
 function GetStoredStringBJ(key, missionKey, cache)
 	local s
 
@@ -10088,10 +11643,12 @@ end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Real Value (hashtable)'. <br> "Load `Value` of `Value` from `Hashtable`."
+---@see LoadReal
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return number
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return number value default: `0` if the label is not found.
 function LoadRealBJ(key, missionKey, table)
 	-- call SyncStoredReal(table, missionKey, key)
 	return LoadReal(table, missionKey, key)
@@ -10099,10 +11656,12 @@ end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Integer Value (hashtable)'. <br> "Load `Value` of `Value` from `Hashtable`."
+---@see LoadInteger
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return integer
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return integer value default: `0` if the label is not found.
 function LoadIntegerBJ(key, missionKey, table)
 	-- call SyncStoredInteger(table, missionKey, key)
 	return LoadInteger(table, missionKey, key)
@@ -10110,10 +11669,12 @@ end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Boolean Value (hashtable)'. <br> "Load `Value` of `Value` from `Hashtable`."
+---@see LoadBoolean
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return boolean
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return boolean value default: `False` if the label is not found.
 function LoadBooleanBJ(key, missionKey, table)
 	-- call SyncStoredBoolean(table, missionKey, key)
 	return LoadBoolean(table, missionKey, key)
@@ -10121,10 +11682,12 @@ end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load String Value (hashtable)'. <br> "Load `Value` of `Value` from `Hashtable`."
+---@see LoadStr
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return string
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return string value default: `an empty string` if the label is not found.
 function LoadStringBJ(key, missionKey, table)
 	local s
 
@@ -10139,370 +11702,444 @@ end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Player Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadPlayerHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return player
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return player value default: `NULL` if the label is not found.
 function LoadPlayerHandleBJ(key, missionKey, table)
 	return LoadPlayerHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Widget Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadWidgetHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return widget
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return widget value default: `NULL` if the label is not found.
 function LoadWidgetHandleBJ(key, missionKey, table)
 	return LoadWidgetHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Destructable Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadDestructableHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return destructable
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return destructable value default: `NULL` if the label is not found.
 function LoadDestructableHandleBJ(key, missionKey, table)
 	return LoadDestructableHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Item Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadItemHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return item
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return item value default: `NULL` if the label is not found.
 function LoadItemHandleBJ(key, missionKey, table)
 	return LoadItemHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Unit Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadUnitHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return unit
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return unit value default: `NULL` if the label is not found.
 function LoadUnitHandleBJ(key, missionKey, table)
 	return LoadUnitHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Ability Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadAbilityHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return ability
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return ability value default: `NULL` if the label is not found.
 function LoadAbilityHandleBJ(key, missionKey, table)
 	return LoadAbilityHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Timer Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadTimerHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return timer
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return timer value default: `NULL` if the label is not found.
 function LoadTimerHandleBJ(key, missionKey, table)
 	return LoadTimerHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Trigger Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadTriggerHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return trigger
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return trigger value default: `NULL` if the label is not found.
 function LoadTriggerHandleBJ(key, missionKey, table)
 	return LoadTriggerHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Triggercondition Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadTriggerConditionHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return triggercondition
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return triggercondition value default: `NULL` if the label is not found.
 function LoadTriggerConditionHandleBJ(key, missionKey, table)
 	return LoadTriggerConditionHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Triggeraction Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadTriggerActionHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return triggeraction
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return triggeraction value default: `NULL` if the label is not found.
 function LoadTriggerActionHandleBJ(key, missionKey, table)
 	return LoadTriggerActionHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Eventid Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadTriggerEventHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return event
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return event value default: `NULL` if the label is not found.
 function LoadTriggerEventHandleBJ(key, missionKey, table)
 	return LoadTriggerEventHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Force Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadForceHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return force
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return force value default: `NULL` if the label is not found.
 function LoadForceHandleBJ(key, missionKey, table)
 	return LoadForceHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Group Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadGroupHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return group
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return group value default: `NULL` if the label is not found.
 function LoadGroupHandleBJ(key, missionKey, table)
 	return LoadGroupHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Location Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadLocationHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return location
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return location value default: `NULL` if the label is not found.
 function LoadLocationHandleBJ(key, missionKey, table)
 	return LoadLocationHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Rect Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadRectHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return rect
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return rect value default: `NULL` if the label is not found.
 function LoadRectHandleBJ(key, missionKey, table)
 	return LoadRectHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Boolexpr Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadBooleanExprHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return boolexpr
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return boolexpr value default: `NULL` if the label is not found.
 function LoadBooleanExprHandleBJ(key, missionKey, table)
 	return LoadBooleanExprHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Sound Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadSoundHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return sound
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return sound value default: `NULL` if the label is not found.
 function LoadSoundHandleBJ(key, missionKey, table)
 	return LoadSoundHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Effect Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadEffectHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return effect
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return effect value default: `NULL` if the label is not found.
 function LoadEffectHandleBJ(key, missionKey, table)
 	return LoadEffectHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Unitpool Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadUnitPoolHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return unitpool
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return unitpool value default: `NULL` if the label is not found.
 function LoadUnitPoolHandleBJ(key, missionKey, table)
 	return LoadUnitPoolHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Itempool Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadItemPoolHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return itempool
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return itempool value default: `NULL` if the label is not found.
 function LoadItemPoolHandleBJ(key, missionKey, table)
 	return LoadItemPoolHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Quest Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadQuestHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return quest
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return quest value default: `NULL` if the label is not found.
 function LoadQuestHandleBJ(key, missionKey, table)
 	return LoadQuestHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Questitem Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadQuestItemHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return questitem
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return questitem value default: `NULL` if the label is not found.
 function LoadQuestItemHandleBJ(key, missionKey, table)
 	return LoadQuestItemHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Defeatcondition Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadDefeatConditionHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return defeatcondition
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return defeatcondition value default: `NULL` if the label is not found.
 function LoadDefeatConditionHandleBJ(key, missionKey, table)
 	return LoadDefeatConditionHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Timerdialog Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadTimerDialogHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return timerdialog
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return timerdialog value default: `NULL` if the label is not found.
 function LoadTimerDialogHandleBJ(key, missionKey, table)
 	return LoadTimerDialogHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Leaderboard Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadLeaderboardHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return leaderboard
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return leaderboard value default: `NULL` if the label is not found.
 function LoadLeaderboardHandleBJ(key, missionKey, table)
 	return LoadLeaderboardHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Multiboard Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadMultiboardHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return multiboard
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return multiboard value default: `NULL` if the label is not found.
 function LoadMultiboardHandleBJ(key, missionKey, table)
 	return LoadMultiboardHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Multiboarditem Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadMultiboardItemHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return multiboarditem
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return multiboarditem value default: `NULL` if the label is not found.
 function LoadMultiboardItemHandleBJ(key, missionKey, table)
 	return LoadMultiboardItemHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Trackable Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadTrackableHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return trackable
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return trackable value default: `NULL` if the label is not found.
 function LoadTrackableHandleBJ(key, missionKey, table)
 	return LoadTrackableHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Dialog Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadDialogHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return dialog
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return dialog value default: `NULL` if the label is not found.
 function LoadDialogHandleBJ(key, missionKey, table)
 	return LoadDialogHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Button Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadButtonHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return button
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return button value default: `NULL` if the label is not found.
 function LoadButtonHandleBJ(key, missionKey, table)
 	return LoadButtonHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Texttag Handle'. <br> "Load `Value` of `Value` in `Hashtable`"
+---@see LoadTextTagHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return texttag
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return texttag value default: `N
 function LoadTextTagHandleBJ(key, missionKey, table)
 	return LoadTextTagHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Lightning Handle'` if the label is not found. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadLightningHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return lightning
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return lightning value default: `NULL` if the label is not found.
 function LoadLightningHandleBJ(key, missionKey, table)
 	return LoadLightningHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Image Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadImageHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return image
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return image value default: `NULL` if the label is not found.
 function LoadImageHandleBJ(key, missionKey, table)
 	return LoadImageHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Ubersplat Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadUbersplatHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return ubersplat
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return ubersplat value default: `NULL` if the label is not found.
 function LoadUbersplatHandleBJ(key, missionKey, table)
 	return LoadUbersplatHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Region Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadRegionHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return region
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return region value default: `NULL` if the label is not found.
 function LoadRegionHandleBJ(key, missionKey, table)
 	return LoadRegionHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Fogstate Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadFogStateHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return fogstate
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return fogState value default: `NULL` if the label is not found.
 function LoadFogStateHandleBJ(key, missionKey, table)
 	return LoadFogStateHandle(table, missionKey, key)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Load Fogmodifier Handle'. <br> "Load `Value` of `Value` in `Hashtable`."
+---@see LoadFogModifierHandle
 ---@param key integer
 ---@param missionKey integer
----@param table hashtable
----@return fogmodifier
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return fogmodifier value default: `NULL` if the label is not found.
 function LoadFogModifierHandleBJ(key, missionKey, table)
 	return LoadFogModifierHandle(table, missionKey, key)
 end
@@ -10548,6 +12185,9 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Restored Unit'. This is the last unit restored via a 'Game Cache - Restore Unit' trigger action.
+--- <br> "Last restored unit"
+---@see RestoreUnit
 ---@return unit
 function GetLastRestoredUnitBJ()
 	return bj_lastLoadedUnit
@@ -10555,41 +12195,60 @@ end
 
 -- ===========================================================================
 
----@param cache gamecache
+--- 'Game Cache - Clear Game Cache'. Clears all labels of all categories in a game cache.
+--- <br> "Clear `Game Cache`"
+---@see FlushGameCache
+---@param cache gamecache default: `GetLastCreatedGameCacheBJ`
 function FlushGameCacheBJ(cache)
 	FlushGameCache(cache)
 end
 
 -- ===========================================================================
 
----@param missionKey string
----@param cache gamecache
+--- 'Game Cache - Clear Category'. Clears all labels of a specific category in a game cache.
+--- <br> "Clear all labels of `Category` in `Game Cache`."
+---@see FlushStoredMission
+---@param missionKey string default: `"Category"`
+---@param cache gamecache default: `GetLastCreatedGameCacheBJ`
 function FlushStoredMissionBJ(missionKey, cache)
 	FlushStoredMission(cache, missionKey)
 end
 
 -- ===========================================================================
 
----@param table hashtable
+--- 'Hashtable - Clear Parent Hashtable'. Clears all parent and child hashtables.
+--- <br> "Clear `Hashtable`"
+---@see FlushParentHashtable
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
 function FlushParentHashtableBJ(table)
 	FlushParentHashtable(table)
 end
 
 -- ===========================================================================
 
+--- 'Hashtable - Clear Child Hashtable'. Clears all childen of a specific parent in a hashtable.
+--- <br> "Clear all child hashtables of child `Value` in `Hashtable`."
+---@see FlushChildHashtable
 ---@param missionKey integer
----@param table hashtable
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
 function FlushChildHashtableBJ(missionKey, table)
 	FlushChildHashtable(table, missionKey)
 end
 
 -- ===========================================================================
 
+--- 'Game Cache - Cache Value Exists'.
+--- <br> "`Label` is stored as a `Type` of `Category` in `Game Cache`."
+---@see HaveStoredBoolean
+---@see HaveStoredInteger
+---@see HaveStoredReal
+---@see HaveStoredUnit
+---@see HaveStoredString
 ---@param key string
----@param valueType integer
----@param missionKey string
----@param cache gamecache
----@return boolean
+---@param valueType cacheType default: `CacheValueTypeUnit`
+---@param missionKey string default: `"Category"`
+---@param cache gamecache default: `GetLastCreatedGameCacheBJ`
+---@return boolean isSaved default: `false` for incorrect `valueType`
 function HaveStoredValue(key, valueType, missionKey, cache)
 	if (valueType == bj_GAMECACHE_BOOLEAN) then
 		return HaveStoredBoolean(cache, missionKey, key)
@@ -10609,11 +12268,18 @@ end
 
 -- ===========================================================================
 
+--- 'Hashtable - Hashtable Value Exists'.
+--- <br> "`Value` is stored as a `Type` of `Value` in `Hashtable`."
+---@see HaveSavedBoolean
+---@see HaveSavedInteger
+---@see HaveSavedReal
+---@see HaveSavedString
+---@see HaveSavedHandle
 ---@param key integer
----@param valueType integer
+---@param valueType htType default: `HashtableValueTypeHandle`
 ---@param missionKey integer
----@param table hashtable
----@return boolean
+---@param table hashtable default: `GetLastCreatedHashtableBJ`
+---@return boolean isSaved default: `false` for incorrect `valueType`
 function HaveSavedValue(key, valueType, missionKey, table)
 	if (valueType == bj_HASHTABLE_BOOLEAN) then
 		return HaveSavedBoolean(table, missionKey, key)
@@ -10641,7 +12307,9 @@ end
 
 -- ===========================================================================
 
----@param whichButton integer
+--- 'Game - Custom Campaign Button Is Visible'. <br> "Custom campaign button `Number` is visible"
+---@see GetCustomCampaignButtonVisible
+---@param whichButton integer default: `1`, limits: `[1,-)`
 ---@return boolean
 function IsCustomCampaignButtonVisibile(whichButton)
 	return GetCustomCampaignButtonVisible(whichButton - 1)
@@ -10661,8 +12329,10 @@ end
 
 -- ===========================================================================
 
----@param loadFileName string
----@param doScoreScreen boolean
+--- 'Game - Load Game'. <br> "Load `Filename` (`Show/Skip` scores)"
+---@see LoadGame
+---@param loadFileName string default: `"LoadFile.w3z"`
+---@param doScoreScreen boolean default: `UseSkipOptionSkip`
 function LoadGameBJ(loadFileName, doScoreScreen)
 	LoadGame(loadFileName, doScoreScreen)
 end
@@ -10706,6 +12376,10 @@ end
 
 -- ===========================================================================
 
+--- 'Game - Copy Saved-Game'. This action only works in response to Game Load
+--- and Game Save events, and can only be used up to 16 times per event.
+--- <br> "Create a copy of the `Filename` saved-game and name it `Filename`"
+---@see CopySaveGame
 ---@param sourceSaveName string
 ---@param destSaveName string
 ---@return boolean
@@ -10736,16 +12410,23 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@return location
+--- 'Player - Player Start Location'. Can be randomized.
+--- <br> "`Player` start location"
+---@see GetPlayerStartLocation Gets the player's start index
+---@see GetStartLocationLoc Gets the location for the index
+---@param whichPlayer player default: `Player(0)`
+---@return location startLoc
 function GetPlayerStartLocationLoc(whichPlayer)
 	return GetStartLocationLoc(GetPlayerStartLocation(whichPlayer))
 end
 
 -- ===========================================================================
 
----@param whichRect rect
----@return location
+--- 'Nothing - Center Of Region'. <br> "Center of `Region`"
+---@see GetRectCenterX
+---@see GetRectCenterY
+---@param whichRect rect default: `GetPlayableMapRect`
+---@return location rectCenter
 function GetRectCenter(whichRect)
 	return Location(GetRectCenterX(whichRect), GetRectCenterY(whichRect))
 end
@@ -10753,7 +12434,7 @@ end
 -- ===========================================================================
 
 ---@param whichPlayer player
----@param whichState playerslotstate
+---@param whichState playerSlotState
 ---@return boolean
 function IsPlayerSlotState(whichPlayer, whichState)
 	return GetPlayerSlotState(whichPlayer) == whichState
@@ -10783,18 +12464,24 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
----@param whichPlayerState playerstate
----@param delta integer
+--- 'Add Property'. Use a negative number to subtract.
+--- <br> "Add `Value` to `Player`.`Property`"
+---@param whichPlayer player default: `Player(0)`
+---@param whichPlayerState playerState default: `PLAYER_STATE_RESOURCE_GOLD`
+---@param delta integer default: `1000`
 function AdjustPlayerStateSimpleBJ(whichPlayer, whichPlayerState, delta)
 	SetPlayerState(whichPlayer, whichPlayerState, GetPlayerState(whichPlayer, whichPlayerState) + delta)
 end
 
 -- ===========================================================================
 
----@param delta integer
----@param whichPlayer player
----@param whichPlayerState playerstate
+
+--- 'Player - Add Property'. Use a negative number to subtract.
+--- If Gold/Lumber, also adjusts Gathered state.
+--- <br> "Add `Value` to `Player`.`Property`"
+---@param delta integer default: `1000`
+---@param whichPlayer player default: `Player(0)`
+---@param whichPlayerState playerState default: `PLAYER_STATE_RESOURCE_GOLD`
 function AdjustPlayerStateBJ(delta, whichPlayer, whichPlayerState)
 	--  If the change was positive, apply the difference to the player's
 	--  gathered resources property as well.
@@ -10812,7 +12499,7 @@ end
 -- ===========================================================================
 
 ---@param whichPlayer player
----@param whichPlayerState playerstate
+---@param whichPlayerState playerState
 ---@param value integer
 function SetPlayerStateBJ(whichPlayer, whichPlayerState, value)
 	local oldValue = GetPlayerState(whichPlayer, whichPlayerState)
@@ -10821,7 +12508,7 @@ end
 
 -- ===========================================================================
 
----@param whichPlayerFlag playerstate
+---@param whichPlayerFlag playerState
 ---@param flag boolean
 ---@param whichPlayer player
 function SetPlayerFlagBJ(whichPlayerFlag, flag, whichPlayer)
@@ -10831,7 +12518,7 @@ end
 -- ===========================================================================
 
 ---@param rate integer
----@param whichResource playerstate
+---@param whichResource playerState
 ---@param sourcePlayer player
 ---@param otherPlayer player
 function SetPlayerTaxRateBJ(rate, whichResource, sourcePlayer, otherPlayer)
@@ -10840,18 +12527,23 @@ end
 
 -- ===========================================================================
 
----@param whichResource playerstate
----@param sourcePlayer player
----@param otherPlayer player
----@return integer
+--- 'Player - Player Tax Rate'. The tax rate value is a percentage of total income (0-100).
+--- <br> "Tax rate of `Resource` from `Player` to `Player`"
+---@see GetPlayerTaxRate
+---@param whichResource playerState default: `PlayerResourceGold`
+---@param sourcePlayer player default: `Player(0)`
+---@param otherPlayer player default: `Player(1)`
+---@return integer taxRate
 function GetPlayerTaxRateBJ(whichResource, sourcePlayer, otherPlayer)
 	return GetPlayerTaxRate(sourcePlayer, otherPlayer, whichResource)
 end
 
 -- ===========================================================================
 
----@param whichPlayerFlag playerstate
----@param whichPlayer player
+--- 'Player - Player Flag Is On'. <br> "`Player Flag` is on for `Player`"
+---@see GetPlayerState `== 1`
+---@param whichPlayerFlag playerState default: `PlayerFlagGivesBounty`
+---@param whichPlayer player default: `PlayerNA`
 ---@return boolean
 function IsPlayerFlagSetBJ(whichPlayerFlag, whichPlayer)
 	return GetPlayerState(whichPlayer, whichPlayerFlag) == 1
@@ -10859,7 +12551,10 @@ end
 
 -- ===========================================================================
 
----@param delta integer
+--- 'Neutral Building - Add Gold To Gold Mine'. Use a negative number to subtract.
+--- <br> "Add `Quantity` gold to `Gold Mine`"
+---@see AddResourceAmount
+---@param delta integer default: `5000`
 ---@param whichUnit unit
 function AddResourceAmountBJ(delta, whichUnit)
 	AddResourceAmount(whichUnit, delta)
@@ -10867,7 +12562,11 @@ end
 
 -- ===========================================================================
 
----@param whichPlayer player
+--- 'Player - Player Number'. Player numbers range from 1 to 28.
+--- <br> "Player number of `Player`"
+---@see GetPlayerId + 1
+---@see ConvertedPlayer
+---@param whichPlayer player default: `GetTriggerPlayer`
 ---@return integer
 function GetConvertedPlayerId(whichPlayer)
 	return GetPlayerId(whichPlayer) + 1
@@ -10875,7 +12574,11 @@ end
 
 -- ===========================================================================
 
----@param convertedPlayerId integer
+--- 'Conversion - Convert Player Index To Player'. Player indexes range from 1 to 28.
+--- <br> "Player(`Player Index`)"
+---@see Player (index - 1)
+---@see GetConvertedPlayerId
+---@param convertedPlayerId integer default: `1`, limits: `[1,28]`
 ---@return player
 function ConvertedPlayer(convertedPlayerId)
 	return Player(convertedPlayerId - 1)
@@ -10883,25 +12586,34 @@ end
 
 -- ===========================================================================
 
----@param r rect
----@return number
+--- 'Region - Width Of Region'. <br> "Width of `Region`"
+---@see GetRectMinX
+---@see GetRectMaxX
+---@param r rect default: `GetPlayableMapRect`
+---@return number rectWidth
 function GetRectWidthBJ(r)
 	return GetRectMaxX(r) - GetRectMinX(r)
 end
 
 -- ===========================================================================
 
----@param r rect
----@return number
+--- 'Region - Height Of Region'. <br> "Height of `Region`"
+---@see GetRectMinY
+---@see GetRectMaxY
+---@param r rect default: `GetPlayableMapRect`
+---@return number rectHeight
 function GetRectHeightBJ(r)
 	return GetRectMaxY(r) - GetRectMinY(r)
 end
 
 -- ===========================================================================
 
---  Replaces a gold mine with a blighted gold mine for the given player.
+--- 'Neutral Building - Haunt Gold Mine (Instantly)'.
+--- This replaces the Gold Mine with a Haunted Gold Mine of equal resources.
+--- <br> "Haunt `Gold Mine` for `Player`."
+---@see CreateBlightedGoldmine
 ---@param goldMine unit
----@param whichPlayer player
+---@param whichPlayer player default: `Player(0)`
 ---@return unit
 function BlightGoldMineForPlayerBJ(goldMine, whichPlayer)
 	local mineX
@@ -10928,8 +12640,14 @@ end
 
 -- ===========================================================================
 
+--- 'Neutral Building - Haunt Gold Mine (Instantly)'.
+--- This replaces the Gold Mine with a Haunted Gold Mine of equal resources.
+--- <br> "Haunt `Gold Mine` for `Player`."
+---@see BlightGoldMineForPlayerBJ
+---@see CreateBlightedGoldmine
+---@see GetLastHauntedGoldMine
 ---@param goldMine unit
----@param whichPlayer player
+---@param whichPlayer player default: `Player(0)`
 ---@return unit
 function BlightGoldMineForPlayer(goldMine, whichPlayer)
 	bj_lastHauntedGoldMine = BlightGoldMineForPlayerBJ(goldMine, whichPlayer)
@@ -10938,6 +12656,9 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Last Haunted Gold Mine'. This is the last Haunted Gold Mine created via a 'Neutral Building - Haunt Gold Mine (Instantly)' trigger action.
+--- <br> "Last Haunted Gold Mine"
+---@see BlightGoldMineForPlayer
 ---@return unit
 function GetLastHauntedGoldMine()
 	return bj_lastHauntedGoldMine
@@ -10945,7 +12666,9 @@ end
 
 -- ===========================================================================
 
----@param where location
+--- 'Environment - Point Is Blighted'. <br> "`Point` is blighted"
+---@see IsPointBlighted
+---@param where location default: `GetRectCenter`
 ---@return boolean
 function IsPointBlightedBJ(where)
 	return IsPointBlighted(GetLocationX(where), GetLocationY(where))
@@ -10960,7 +12683,7 @@ end
 -- ===========================================================================
 
 ---@param whichPlayer player
----@param color playercolor
+---@param color playerColor
 ---@param changeExisting boolean
 function SetPlayerColorBJ(whichPlayer, color, changeExisting)
 	local g
@@ -10990,6 +12713,10 @@ end
 
 -- ===========================================================================
 
+--- 'Game - Lock Game Speed'. This prevents the game speed from being modified.
+--- Not even triggers can modify the game speed when it is locked.
+--- <br> "Lock the game speed"
+---@see MAP_LOCK_SPEED
 function LockGameSpeedBJ()
 	SetMapFlag(MAP_LOCK_SPEED, true)
 end
@@ -11021,19 +12748,23 @@ function IssuePointOrderLocBJ(whichUnit, order, whichLocation)
 end
 
 -- ===========================================================================
+-- Two distinct trigger actions can't share the same function name, so this
+-- dummy function simply mimics the behavior of an existing call.
 
---  Two distinct trigger actions can't share the same function name, so this
---  dummy function simply mimics the behavior of an existing call.
+--- 'Unit - Issue Order Targeting A Destructible'. <br> "Order `Unit` to `Order` `Destructible`"
+---@see IssueTargetOrder
 ---@param whichUnit unit
----@param order string
+---@param order string default: `UnitOrderHarvestDestructible`
 ---@param targetWidget widget
 ---@return boolean
 function IssueTargetDestructableOrder(whichUnit, order, targetWidget)
 	return IssueTargetOrder(whichUnit, order, targetWidget)
 end
 
+--- 'Unit - Issue Order Targeting An Item'. <br> "Order `Unit` to `Order` `Item`"
+---@see IssueTargetOrder
 ---@param whichUnit unit
----@param order string
+---@param order string default: `UnitOrderSmartItem`
 ---@param targetWidget widget
 ---@return boolean
 function IssueTargetItemOrder(whichUnit, order, targetWidget)
@@ -11079,19 +12810,29 @@ function GroupImmediateOrderBJ(whichGroup, order)
 end
 
 -- ===========================================================================
+-- Two distinct trigger actions can't share the same function name, so this
+-- dummy function simply mimics the behavior of an existing call.
 
---  Two distinct trigger actions can't share the same function name, so this
---  dummy function simply mimics the behavior of an existing call.
----@param whichGroup group
----@param order string
+--- 'Unit Group - Issue Order Targeting A Destructible'.
+--- This will issue an order to at most 12 units from the specified unit group.
+--- <br> "Order `Unit Group` to `Order` `Destructible`"
+---@see GroupTargetOrder
+---@see GroupTargetOrderById
+---@param whichGroup group default: `GetUnitsInRectAll`
+---@param order string default: `UnitOrderHarvestDestructible`
 ---@param targetWidget widget
 ---@return boolean
 function GroupTargetDestructableOrder(whichGroup, order, targetWidget)
 	return GroupTargetOrder(whichGroup, order, targetWidget)
 end
 
----@param whichGroup group
----@param order string
+--- 'Unit Group - Issue Order Targeting An Item'.
+--- This will issue an order to at most 12 units from the specified unit group.
+--- <br> "Order `Unit Group` to `Order` `Item`"
+---@see GroupTargetOrder
+---@see GroupTargetOrderById
+---@param whichGroup group default: `GetUnitsInRectAll`
+---@param order string default: `UnitOrderAttackItem`
 ---@param targetWidget widget
 ---@return boolean
 function GroupTargetItemOrder(whichGroup, order, targetWidget)
@@ -11100,6 +12841,11 @@ end
 
 -- ===========================================================================
 
+--- 'Event Response - Dying Destructible'. When responding to a 'Destructible Dies' event,
+--- this refers to the destructible that is dying.
+--- <br> "Dying destructible"
+---@see TriggerRegisterDeathEvent
+---@see GetTriggerDestructable
 ---@return destructable
 function GetDyingDestructable()
 	return GetTriggerDestructable()
@@ -11161,7 +12907,11 @@ end
 
 -- ===========================================================================
 
----@param abilcode integer
+--- 'Game - Ability Name'.
+--- Looks up the "name" field for ability.
+--- <br> "Name of `Ability`"
+---@see GetObjectName
+---@param abilcode integer FourCC convert
 ---@return string
 function GetAbilityName(abilcode)
 	return GetObjectName(abilcode)
@@ -11174,6 +12924,9 @@ end
 
 -- ===========================================================================
 
+--- 'Melee Game - Use Melee Time Of Day'. <br> "Use melee time of day (for all players)"
+---@see GAME_STATE_TIME_OF_DAY
+---@see bj_MELEE_STARTING_TOD
 function MeleeStartingVisibility()
 	--  Start by setting the ToD.
 	SetFloatGameState(GAME_STATE_TIME_OF_DAY, bj_MELEE_STARTING_TOD)
@@ -11189,6 +12942,10 @@ end
 
 -- ===========================================================================
 
+--- 'Melee Game - Set Starting Resources'. <br> "Set starting resources (for all players)"
+---@see SetPlayerState for all playing players
+---@see bj_MELEE_STARTING_GOLD_V1
+---@see bj_MELEE_STARTING_LUMBER_V1
 function MeleeStartingResources()
 	local index
 	local indexPlayer
@@ -11240,6 +12997,9 @@ end
 
 -- ===========================================================================
 
+--- 'Melee Game - Hero Limits'. <br> "Limit Heroes to 1 per Hero-type (for all players)"
+---@see ReducePlayerTechMaxAllowed for all players and melee hero types
+---@see bj_MELEE_HERO_TYPE_LIMIT = 1
 function MeleeStartingHeroLimit()
 	local index
 
@@ -11325,6 +13085,12 @@ end
 
 -- ===========================================================================
 
+--- 'Melee Game - Hero Starting Items'. Registers an event to give the first hero
+--- to give the first trained or hired N heroes for each player a standard set of items.
+--- This is currently:
+---   - 1x Scroll of Town Portal
+--- <br> "Give trained Heroes a Scroll of Town Portal (for all players)"
+---@see MeleeGrantItemsToHero
 function MeleeGrantHeroItems()
 	local index
 	local trig
@@ -11385,9 +13151,13 @@ end
 
 -- ===========================================================================
 
----@param x number
----@param y number
----@param range number
+--- 'Melee Game - Remove Excess Units in Range'. Removes all Neutral Hostile units
+--- and non-building Neutral Passive units within a given range.
+--- <br> "Remove creeps and critters in `Range` of `Point`"
+---@see MeleeClearNearbyUnit
+---@param x number default: `GetStartLocationX`
+---@param y number default: `GetStartLocationY`
+---@param range number default: `bj_MELEE_CLEAR_UNITS_RADIUS`
 function MeleeClearNearbyUnits(x, y, range)
 	local nearbyUnits
 
@@ -11399,6 +13169,12 @@ end
 
 -- ===========================================================================
 
+--- 'Melee Game - Remove Excess Units'. Removes all Neutral Hostile units
+--- and non-building Neutral Passive units within a radius of 1024 around each used start location.
+--- <br> "Remove creeps and critters from used start locations (for all players)"
+---@see MeleeClearNearbyUnits
+---@see MeleeClearExcessUnit
+---@see bj_MELEE_CLEAR_UNITS_RADIUS
 function MeleeClearExcessUnits()
 	local index
 	local locX
@@ -11556,14 +13332,14 @@ end
 
 -- ===========================================================================
 
---  Starting Units for Human Players
---    - 1 Town Hall, placed at start location
---    - 5 Peasants, placed between start location and nearest gold mine
----@param whichPlayer player
----@param startLoc location
----@param doHeroes boolean
----@param doCamera boolean
----@param doPreload boolean
+--- Starting Units for Human Players
+--- - 1 Town Hall, placed at start location
+--- - 5 Peasants, placed between start location and nearest gold mine
+---@param whichPlayer player default: `Player(0)`
+---@param startLoc location default: `GetPlayerStartLocationLoc`
+---@param doHeroes boolean default: `InclusionInclude`
+---@param doCamera boolean default: `InclusionInclude`
+---@param doPreload boolean default: `InclusionInclude`
 function MeleeStartingUnitsHuman(whichPlayer, startLoc, doHeroes, doCamera, doPreload)
 	local useRandomHero = IsMapFlagSet(MAP_RANDOM_HERO)
 	local unitSpacing = 64.00
@@ -11636,14 +13412,14 @@ end
 
 -- ===========================================================================
 
---  Starting Units for Orc Players
---    - 1 Great Hall, placed at start location
---    - 5 Peons, placed between start location and nearest gold mine
----@param whichPlayer player
----@param startLoc location
----@param doHeroes boolean
----@param doCamera boolean
----@param doPreload boolean
+--- Starting Units for Orc Players
+--- - 1 Great Hall, placed at start location
+--- - 5 Peons, placed between start location and nearest gold mine
+---@param whichPlayer player default: `Player(0)`
+---@param startLoc location default: `GetPlayerStartLocationLoc`
+---@param doHeroes boolean default: `InclusionInclude`
+---@param doCamera boolean default: `InclusionInclude`
+---@param doPreload boolean default: `InclusionInclude`
 function MeleeStartingUnitsOrc(whichPlayer, startLoc, doHeroes, doCamera, doPreload)
 	local useRandomHero = IsMapFlagSet(MAP_RANDOM_HERO)
 	local unitSpacing = 64.00
@@ -11710,17 +13486,17 @@ end
 
 -- ===========================================================================
 
---  Starting Units for Undead Players
---    - 1 Necropolis, placed at start location
---    - 1 Haunted Gold Mine, placed on nearest gold mine
---    - 3 Acolytes, placed between start location and nearest gold mine
---    - 1 Ghoul, placed between start location and nearest gold mine
---    - Blight, centered on nearest gold mine, spread across a "large area"
----@param whichPlayer player
----@param startLoc location
----@param doHeroes boolean
----@param doCamera boolean
----@param doPreload boolean
+--- Starting Units for Undead Players
+--- - 1 Necropolis, placed at start location
+--- - 1 Haunted Gold Mine, placed on nearest gold mine
+--- - 3 Acolytes, placed between start location and nearest gold mine
+--- - 1 Ghoul, placed between start location and nearest gold mine
+--- - Blight, centered on nearest gold mine, spread across a "large area"
+---@param whichPlayer player default: `Player(0)`
+---@param startLoc location default: `GetPlayerStartLocationLoc`
+---@param doHeroes boolean default: `InclusionInclude`
+---@param doCamera boolean default: `InclusionInclude`
+---@param doPreload boolean default: `InclusionInclude`
 function MeleeStartingUnitsUndead(whichPlayer, startLoc, doHeroes, doCamera, doPreload)
 	local useRandomHero = IsMapFlagSet(MAP_RANDOM_HERO)
 	local unitSpacing = 64.00
@@ -11802,14 +13578,14 @@ end
 
 -- ===========================================================================
 
---  Starting Units for Night Elf Players
---    - 1 Tree of Life, placed by nearest gold mine, already entangled
---    - 5 Wisps, placed between Tree of Life and nearest gold mine
----@param whichPlayer player
----@param startLoc location
----@param doHeroes boolean
----@param doCamera boolean
----@param doPreload boolean
+--- Starting Units for Night Elf Players
+--- - 1 Tree of Life, placed by nearest gold mine, already entangled
+--- - 5 Wisps, placed between Tree of Life and nearest gold mine
+---@param whichPlayer player default: `Player(0)`
+---@param startLoc location default: `GetPlayerStartLocationLoc`
+---@param doHeroes boolean default: `InclusionInclude`
+---@param doCamera boolean default: `InclusionInclude`
+---@param doPreload boolean default: `InclusionInclude`
 function MeleeStartingUnitsNightElf(whichPlayer, startLoc, doHeroes, doCamera, doPreload)
 	local useRandomHero = IsMapFlagSet(MAP_RANDOM_HERO)
 	local unitSpacing = 64.00
@@ -11886,13 +13662,13 @@ end
 
 -- ===========================================================================
 
---  Starting Units for Players Whose Race is Unknown
---    - 12 Sheep, placed randomly around the start location
----@param whichPlayer player
----@param startLoc location
----@param doHeroes boolean
----@param doCamera boolean
----@param doPreload boolean
+--- Starting Units for Players Whose Race is Unknown
+--- - 12 Sheep, placed randomly around the start location
+---@param whichPlayer player default: `Player(0)`
+---@param startLoc location default: `GetPlayerStartLocationLoc`
+---@param doHeroes boolean default: `InclusionInclude`
+---@param doCamera boolean default: `InclusionInclude`
+---@param doPreload boolean default: `InclusionInclude`
 function MeleeStartingUnitsUnknownRace(whichPlayer, startLoc, doHeroes, doCamera, doPreload)
 	local index
 
@@ -11920,6 +13696,16 @@ end
 
 -- ===========================================================================
 
+--- 'Melee Game - Create Starting Units'.
+--- This action creates the same starting units that are created for melee games.
+--- Also sets camera to their location, preloads melee script and adds a hero token or a random hero.
+--- <br> "Create starting units (for all players)"
+---@see MeleeStartingUnitsForPlayer - contrary, that does not use Unknonwn race.
+---@see MeleeStartingUnitsHuman
+---@see MeleeStartingUnitsOrc
+---@see MeleeStartingUnitsUndead
+---@see MeleeStartingUnitsNightElf
+---@see MeleeStartingUnitsUnknownRace
 function MeleeStartingUnits()
 	local index
 	local indexPlayer
@@ -11957,10 +13743,21 @@ end
 
 -- ===========================================================================
 
----@param whichRace race
----@param whichPlayer player
----@param loc location
----@param doHeroes boolean
+
+--- 'Melee Game - Create Starting Units For Player'.
+--- This action creates the same starting units that are created for melee games.
+--- Does not change camera or preloads scripts.
+--- <br> "Create `Race` starting units for `Player` at `Point` (`Include/Exclude` Heroes)"
+---@see MeleeStartingUnits
+---@see MeleeStartingUnitsHuman
+---@see MeleeStartingUnitsOrc
+---@see MeleeStartingUnitsUndead
+---@see MeleeStartingUnitsNightElf
+---@see MeleeStartingUnitsUnknownRace - is not used here
+---@param whichRace racePick default: `RaceHuman`
+---@param whichPlayer player default: `Player(0)`
+---@param loc location default: `GetPlayerStartLocationLoc`
+---@param doHeroes boolean default: `InclusionInclude`
 function MeleeStartingUnitsForPlayer(whichRace, whichPlayer, loc, doHeroes)
 	--  Create initial race-specific starting units
 	if (whichRace == RACE_HUMAN) then
@@ -11983,8 +13780,12 @@ end
 
 -- ===========================================================================
 
+--- 'Start Melee AI Script'. This should only only be used for computer-controlled player slots.
+--- When using this action, it is advised that you enable the 'Fixed Player Settings' force property.
+--- Selects from a random script from 1 to 3. If AI is set to Newbie, it's always the first script.
+--- <br>"Start melee AI script for `Player`: `Script`."
 ---@param num player
----@param s1? string
+---@param s1 string
 ---@param s2? string
 ---@param s3? string
 function PickMeleeAI(num, s1, s2, s3)
@@ -12016,6 +13817,10 @@ end
 
 -- ===========================================================================
 
+--- 'Melee Game - Run AI'. Players should have starting units and resources before this action is run.
+--- <br> "Run melee AI scripts (for computer players)"
+---@see StartMeleeAI
+---@see ShareEverythingWithTeamAI
 function MeleeStartingAI()
 	local index
 	local indexPlayer
@@ -12049,6 +13854,9 @@ function MeleeStartingAI()
 	end
 end
 
+--- 'AI - Lock Guard Position'. This action prevents the AI from changing the guard position of a unit.
+--- <br> "Lock guard position of `Unit`."
+---@see SetUnitCreepGuard
 ---@param targ unit
 function LockGuardPosition(targ)
 	SetUnitCreepGuard(targ, true)
@@ -12932,6 +14740,12 @@ end
 
 -- ===========================================================================
 
+--- 'Melee Game - Victory/Defeat Conditions'. Players should have starting units before this action is run.
+--- Registers events for Death, Construction Start/Cancel, Defeat and Defeat
+--- to check if the player have structures left standing.
+--- <br> "Enforce victory/defeat conditions (for all players)"
+---@see MeleeCheckForLosersAndVictors
+---@see MeleeCheckForCrippledPlayers
 function MeleeInitVictoryDefeat()
 	local trig
 	local index
@@ -13045,7 +14859,7 @@ end
 -- ===========================================================================
 
 ---@param whichPlayer player
----@param control mapcontrol
+---@param control mapControl
 function SetPlayerSlotAvailable(whichPlayer, control)
 	local playerIndex = GetPlayerId(whichPlayer)
 
@@ -13376,7 +15190,7 @@ end
 
 -- ===========================================================================
 
----@param iType itemtype
+---@param iType itemType
 ---@param iLevel integer
 function UpdateEachStockBuilding(iType, iLevel)
 	local g
@@ -13671,6 +15485,7 @@ end
 
 -- ===========================================================================
 
+--- 'Last - Is Last Instance Based Function Successful'.
 ---@return boolean
 function BlzIsLastInstanceObjectFunctionSuccessful()
 	return bj_lastInstObjFuncSuccessful
@@ -13679,33 +15494,45 @@ end
 
 -- ===========================================================================
 
+--- 'Ability - Set Ability Boolean Field'.
+--- <br> "Set Ability: `Ability`'s Boolean Field: `BooleanField` to `Value`"
+---@see BlzSetAbilityBooleanField
 ---@param whichAbility ability
 ---@param whichField abilitybooleanfield
----@param value boolean
+---@param value boolean default: `true`
 function BlzSetAbilityBooleanFieldBJ(whichAbility, whichField, value)
 	bj_lastInstObjFuncSuccessful = BlzSetAbilityBooleanField(whichAbility, whichField, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Set Ability Integer Field'.
+--- <br> "Set Ability: `Ability`'s Integer Field: `IntegerField` to `Value`"
+---@see BlzSetAbilityIntegerField
 ---@param whichAbility ability
 ---@param whichField abilityintegerfield
----@param value integer
+---@param value integer default: `0`
 function BlzSetAbilityIntegerFieldBJ(whichAbility, whichField, value)
 	bj_lastInstObjFuncSuccessful = BlzSetAbilityIntegerField(whichAbility, whichField, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Set Ability Real Field'.
+--- <br> "Set Ability: `Ability`'s Real Field: `RealField` to `Value`"
+---@see BlzSetAbilityRealField
 ---@param whichAbility ability
 ---@param whichField abilityrealfield
----@param value number
+---@param value number default: `0`
 function BlzSetAbilityRealFieldBJ(whichAbility, whichField, value)
 	bj_lastInstObjFuncSuccessful = BlzSetAbilityRealField(whichAbility, whichField, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Set Ability String Field'.
+--- <br> "Set Ability: `Ability`'s String Field: `StringField` to `Value`"
+---@see BlzSetAbilityStringField
 ---@param whichAbility ability
 ---@param whichField abilitystringfield
 ---@param value string
@@ -13715,39 +15542,51 @@ end
 
 -- ===========================================================================
 
+--- 'Ability - Set Ability Boolean Level Field'.
+--- <br> "Set Ability: `Ability`'s Boolean Level Field: `BooleanLevelField` of Level: `Level` to `Value`"
+---@see BlzSetAbilityBooleanLevelField
 ---@param whichAbility ability
 ---@param whichField abilitybooleanlevelfield
----@param level integer
----@param value boolean
+---@param level integer default: `0`, limits: `[0,-)`
+---@param value boolean default: `true`
 function BlzSetAbilityBooleanLevelFieldBJ(whichAbility, whichField, level, value)
 	bj_lastInstObjFuncSuccessful = BlzSetAbilityBooleanLevelField(whichAbility, whichField, level, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Set Ability Integer Level Field'.
+--- <br> "Set Ability: `Ability`'s Integer Level Field: `IntegerLevelField` of Level: `Level` to `Value`"
+---@see BlzSetAbilityIntegerLevelField
 ---@param whichAbility ability
 ---@param whichField abilityintegerlevelfield
----@param level integer
----@param value integer
+---@param level integer default: `0`, limits: `[0,-)`
+---@param value integer default: `50`, limits: `[0,-)`
 function BlzSetAbilityIntegerLevelFieldBJ(whichAbility, whichField, level, value)
 	bj_lastInstObjFuncSuccessful = BlzSetAbilityIntegerLevelField(whichAbility, whichField, level, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Set Ability Real Level Field'.
+--- <br> "Set Ability: `Ability`'s Real Level Field: `RealLevelField` of Level: `Level` to `Value`"
+---@see BlzSetAbilityRealLevelField
 ---@param whichAbility ability
 ---@param whichField abilityreallevelfield
----@param level integer
----@param value number
+---@param level integer default: `0`, limits: `[0,-)`
+---@param value number default: `10`, limits: `[0,-)`
 function BlzSetAbilityRealLevelFieldBJ(whichAbility, whichField, level, value)
 	bj_lastInstObjFuncSuccessful = BlzSetAbilityRealLevelField(whichAbility, whichField, level, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Set Ability String Level Field'.
+--- <br> "Set Ability: `Ability`'s String Level Field: `StringLevelField` of Level: `Level` to `Value`"
+---@see BlzSetAbilityStringLevelField
 ---@param whichAbility ability
 ---@param whichField abilitystringlevelfield
----@param level integer
+---@param level integer default: `0`, limits: `[0,-)`
 ---@param value string
 function BlzSetAbilityStringLevelFieldBJ(whichAbility, whichField, level, value)
 	bj_lastInstObjFuncSuccessful = BlzSetAbilityStringLevelField(whichAbility, whichField, level, value)
@@ -13755,43 +15594,55 @@ end
 
 -- ===========================================================================
 
+--- 'Ability - Set Ability Boolean Level Array Field'.
+--- <br> "Set Ability: `Ability`'s Boolean Level Array Field: `BooleanLevelArrayField` of Level: `Level` and Index: `Index` to `Value`"
+---@see BlzSetAbilityBooleanLevelArrayField
 ---@param whichAbility ability
 ---@param whichField abilitybooleanlevelarrayfield
----@param level integer
----@param index integer
----@param value boolean
+---@param level integer default: `0`, limits: `[0,-)`
+---@param index integer default: `0`, limits: `[0,-)`
+---@param value boolean default: `true`
 function BlzSetAbilityBooleanLevelArrayFieldBJ(whichAbility, whichField, level, index, value)
 	bj_lastInstObjFuncSuccessful = BlzSetAbilityBooleanLevelArrayField(whichAbility, whichField, level, index, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Set Ability Integer Level Array Field'.
+--- <br> "Set Ability: `Ability`'s Integer Level Array Field: `IntegerLevelArrayField` of Level: `Level` and Index: `Index` to `Value`"
+---@see BlzSetAbilityIntegerLevelArrayField
 ---@param whichAbility ability
 ---@param whichField abilityintegerlevelarrayfield
----@param level integer
----@param index integer
----@param value integer
+---@param level integer default: `0`, limits: `[0,-)`
+---@param index integer default: `0`, limits: `[0,-)`
+---@param value integer default: `'Brej'`
 function BlzSetAbilityIntegerLevelArrayFieldBJ(whichAbility, whichField, level, index, value)
 	bj_lastInstObjFuncSuccessful = BlzSetAbilityIntegerLevelArrayField(whichAbility, whichField, level, index, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Set Ability Real Level Array Field'.
+--- <br> "Set Ability: `Ability`'s Real Level Array Field: `RealLevelArrayField` of Level: `Level` and Index: `Index` to `Value`"
+---@see BlzSetAbilityRealLevelArrayField
 ---@param whichAbility ability
 ---@param whichField abilityreallevelarrayfield
----@param level integer
----@param index integer
----@param value number
+---@param level integer default: `0`, limits: `[0,-)`
+---@param index integer default: `0`, limits: `[0,-)`
+---@param value number default: `0`
 function BlzSetAbilityRealLevelArrayFieldBJ(whichAbility, whichField, level, index, value)
 	bj_lastInstObjFuncSuccessful = BlzSetAbilityRealLevelArrayField(whichAbility, whichField, level, index, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Set Ability String Level Array Field'.
+--- <br> "Set Ability: `Ability`'s String Level Array Field: `StringLevelArrayField` of Level: `Level` and Index: `Index` to `Value`"
+---@see BlzSetAbilityStringLevelArrayField
 ---@param whichAbility ability
 ---@param whichField abilitystringlevelarrayfield
----@param level integer
----@param index integer
+---@param level integer default: `0`, limits: `[0,-)`
+---@param index integer default: `0`, limits: `[0,-)`
 ---@param value string
 function BlzSetAbilityStringLevelArrayFieldBJ(whichAbility, whichField, level, index, value)
 	bj_lastInstObjFuncSuccessful = BlzSetAbilityStringLevelArrayField(whichAbility, whichField, level, index, value)
@@ -13799,39 +15650,51 @@ end
 
 -- ===========================================================================
 
+--- 'Ability - Ability Boolean Level Array Field - Add Element'.
+--- <br> "For Ability: `Ability`'s Boolean Level Array Field: `BooleanLevelArrayField` of Level: `Level`, Add Value: `Value`"
+---@see BlzAddAbilityBooleanLevelArrayField
 ---@param whichAbility ability
 ---@param whichField abilitybooleanlevelarrayfield
----@param level integer
----@param value boolean
+---@param level integer default: `0`, limits: `[0,-)`
+---@param value boolean default: `true`
 function BlzAddAbilityBooleanLevelArrayFieldBJ(whichAbility, whichField, level, value)
 	bj_lastInstObjFuncSuccessful = BlzAddAbilityBooleanLevelArrayField(whichAbility, whichField, level, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Ability Integer Level Array Field - Add Element'.
+--- <br> "For Ability: `Ability`'s Integer Level Array Field: `IntegerLevelArrayField` of Level: `Level`, Add Value: `Value`"
+---@see BlzAddAbilityIntegerLevelArrayField
 ---@param whichAbility ability
 ---@param whichField abilityintegerlevelarrayfield
----@param level integer
----@param value integer
+---@param level integer default: `0`, limits: `[0,-)`
+---@param value integer default: `0`
 function BlzAddAbilityIntegerLevelArrayFieldBJ(whichAbility, whichField, level, value)
 	bj_lastInstObjFuncSuccessful = BlzAddAbilityIntegerLevelArrayField(whichAbility, whichField, level, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Ability Real Level Array Field - Add Element'.
+--- <br> "For Ability: `Ability`'s Real Level Array Field: `RealLevelArrayField` of Level: `Level`, Add Value: `Value`"
+---@see BlzAddAbilityRealLevelArrayField
 ---@param whichAbility ability
 ---@param whichField abilityreallevelarrayfield
----@param level integer
----@param value number
+---@param level integer default: `0`, limits: `[0,-)`
+---@param value number default: `0`
 function BlzAddAbilityRealLevelArrayFieldBJ(whichAbility, whichField, level, value)
 	bj_lastInstObjFuncSuccessful = BlzAddAbilityRealLevelArrayField(whichAbility, whichField, level, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Ability String Level Array Field - Add Element'.
+--- <br> "For Ability: `Ability`'s String Level Array Field: `StringLevelArrayField` of Level: `Level`, Add Value: `Value`"
+---@see BlzAddAbilityStringLevelArrayField
 ---@param whichAbility ability
 ---@param whichField abilitystringlevelarrayfield
----@param level integer
+---@param level integer default: `0`, limits: `[0,-)`
 ---@param value string
 function BlzAddAbilityStringLevelArrayFieldBJ(whichAbility, whichField, level, value)
 	bj_lastInstObjFuncSuccessful = BlzAddAbilityStringLevelArrayField(whichAbility, whichField, level, value)
@@ -13839,19 +15702,25 @@ end
 
 -- ===========================================================================
 
+--- 'Ability - Ability Boolean Level Array Field - Remove Element'.
+--- <br> "For Ability: `Ability`'s Boolean Level Array Field: `BooleanLevelArrayField` of Level: `Level`, Remove Value: `Value`"
+---@see BlzRemoveAbilityBooleanLevelArrayField
 ---@param whichAbility ability
 ---@param whichField abilitybooleanlevelarrayfield
----@param level integer
----@param value boolean
+---@param level integer default: `0`, limits: `[0,-)`
+---@param value boolean default: `true`
 function BlzRemoveAbilityBooleanLevelArrayFieldBJ(whichAbility, whichField, level, value)
 	bj_lastInstObjFuncSuccessful = BlzRemoveAbilityBooleanLevelArrayField(whichAbility, whichField, level, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Ability Integer Level Array Field - Remove Element'.
+--- <br> "For Ability: `Ability`'s Integer Level Array Field: `IntegerLevelArrayField` of Level: `Level`, Remove Value: `Value`"
+---@see BlzRemoveAbilityIntegerLevelArrayField
 ---@param whichAbility ability
 ---@param whichField abilityintegerlevelarrayfield
----@param level integer
+---@param level integer default: `0`, limits: `[0,-)`
 ---@param value integer
 function BlzRemoveAbilityIntegerLevelArrayFieldBJ(whichAbility, whichField, level, value)
 	bj_lastInstObjFuncSuccessful = BlzRemoveAbilityIntegerLevelArrayField(whichAbility, whichField, level, value)
@@ -13859,19 +15728,25 @@ end
 
 -- ===========================================================================
 
+--- 'Ability - Ability Real Level Array Field - Remove Element'.
+--- <br> "For Ability: `Ability`'s Real Level Array Field: `RealLevelArrayField` of Level: `Level`, Remove Value: `Value`"
+---@see BlzRemoveAbilityRealLevelArrayField
 ---@param whichAbility ability
 ---@param whichField abilityreallevelarrayfield
----@param level integer
----@param value number
+---@param level integer default: `0`, limits: `[0,-)`
+---@param value number default: `0`
 function BlzRemoveAbilityRealLevelArrayFieldBJ(whichAbility, whichField, level, value)
 	bj_lastInstObjFuncSuccessful = BlzRemoveAbilityRealLevelArrayField(whichAbility, whichField, level, value)
 end
 
 -- ===========================================================================
 
+--- 'Ability - Ability String Level Array Field - Remove Element'.
+--- <br> "For Ability: `Ability`'s String Level Array Field: `StringLevelArrayField` of Level: `Level`, Remove Value: `Value`"
+---@see BlzRemoveAbilityStringLevelArrayField
 ---@param whichAbility ability
 ---@param whichField abilitystringlevelarrayfield
----@param level integer
+---@param level integer default: `0`, limits: `[0,-)`
 ---@param value string
 function BlzRemoveAbilityStringLevelArrayFieldBJ(whichAbility, whichField, level, value)
 	bj_lastInstObjFuncSuccessful = BlzRemoveAbilityStringLevelArrayField(whichAbility, whichField, level, value)
@@ -13880,7 +15755,9 @@ end
 
 -- =============================================================
 
----@param whichItem item
+--- 'Item - Item Add Ability'. <br> "For Item: `Item`, Add Ability: `AbilityCode`"
+---@see BlzItemAddAbility
+---@param whichItem item default: `GetLastCreatedItem()`
 ---@param abilCode integer
 function BlzItemAddAbilityBJ(whichItem, abilCode)
 	bj_lastInstObjFuncSuccessful = BlzItemAddAbility(whichItem, abilCode)
@@ -13888,7 +15765,9 @@ end
 
 -- ===========================================================================
 
----@param whichItem item
+--- 'Item - Item Remove Ability'. <br> "For Item: `Item`, Remove Ability: `AbilityCode`"
+---@see BlzItemRemoveAbility
+---@param whichItem item default: `GetLastCreatedItem()`
 ---@param abilCode integer
 function BlzItemRemoveAbilityBJ(whichItem, abilCode)
 	bj_lastInstObjFuncSuccessful = BlzItemRemoveAbility(whichItem, abilCode)
@@ -13896,34 +15775,45 @@ end
 
 -- ===========================================================================
 
----@param whichItem item
+--- 'Item - Set Item Boolean Field'.
+--- <br> "Set Item: `Item`'s Boolean Field: `BooleanField` to Value: `Value`"
+---@see BlzSetItemBooleanField
+---@param whichItem item default: `GetLastCreatedItem()`
 ---@param whichField itembooleanfield
----@param value boolean
+---@param value boolean default: `true`
 function BlzSetItemBooleanFieldBJ(whichItem, whichField, value)
 	bj_lastInstObjFuncSuccessful = BlzSetItemBooleanField(whichItem, whichField, value)
 end
 
 -- ===========================================================================
 
----@param whichItem item
+--- 'Item - Set Item Integer Field'.
+--- <br> "Set Item: `Item`'s Integer Field: `IntegerField` to Value: `Value`"
+---@see BlzSetItemIntegerField
+---@param whichItem item default: `GetLastCreatedItem()`
 ---@param whichField itemintegerfield
----@param value integer
+---@param value integer default: `1`
 function BlzSetItemIntegerFieldBJ(whichItem, whichField, value)
 	bj_lastInstObjFuncSuccessful = BlzSetItemIntegerField(whichItem, whichField, value)
 end
 
 -- ===========================================================================
 
----@param whichItem item
----@param whichField itemrealfield
+--- 'Item - Set Item Real Field'. <br> "Set Item: `Item`'s Real Field: `RealField` to Value: `Value`"
+---@see BlzSetItemRealField
+---@param whichItem item default: `GetLastCreatedItem()`
 ---@param value number
+---@param whichField itemrealfield default: `100`
 function BlzSetItemRealFieldBJ(whichItem, whichField, value)
 	bj_lastInstObjFuncSuccessful = BlzSetItemRealField(whichItem, whichField, value)
 end
 
 -- ===========================================================================
 
----@param whichItem item
+--- 'Item - Set Item String Field'.
+--- <br> "Set Item: `Item`'s String Field: `StringField` to Value: `Value`"
+---@see BlzSetItemStringField
+---@param whichItem item default: `GetLastCreatedItem()`
 ---@param whichField itemstringfield
 ---@param value string
 function BlzSetItemStringFieldBJ(whichItem, whichField, value)
@@ -13933,34 +15823,45 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Set Unit Boolean Field'.
+--- <br> "Set Unit: `Unit`'s Boolean Field: `BooleanField` to Value: `Value`"
+---@see BlzSetUnitBooleanField
+---@param whichUnit unit default: `GetLastCreatedItem()`
 ---@param whichField unitbooleanfield
----@param value boolean
+---@param value boolean default: `true`
 function BlzSetUnitBooleanFieldBJ(whichUnit, whichField, value)
 	bj_lastInstObjFuncSuccessful = BlzSetUnitBooleanField(whichUnit, whichField, value)
 end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Set Unit Integer Field'.
+--- <br> "Set Unit: `Unit`'s Integer Field: `IntegerField` to Value: `Value`"
+---@see BlzSetUnitIntegerField
+---@param whichUnit unit default: `GetLastCreatedItem()`
 ---@param whichField unitintegerfield
----@param value integer
+---@param value integer default: `1`
 function BlzSetUnitIntegerFieldBJ(whichUnit, whichField, value)
 	bj_lastInstObjFuncSuccessful = BlzSetUnitIntegerField(whichUnit, whichField, value)
 end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Set Unit Real Field'. <br> "Set Unit: `Unit`'s Real Field: `RealField` to Value: `Value`"
+---@see BlzSetUnitRealField
+---@param whichUnit unit default: `GetLastCreatedItem()`
 ---@param whichField unitrealfield
----@param value number
+---@param value number default: `300`
 function BlzSetUnitRealFieldBJ(whichUnit, whichField, value)
 	bj_lastInstObjFuncSuccessful = BlzSetUnitRealField(whichUnit, whichField, value)
 end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Set Unit String Field'.
+--- <br> "Set Unit: `Unit`'s String Field: `StringField` to Value: `Value`"
+---@see BlzSetUnitStringField
+---@param whichUnit unit default: `GetLastCreatedItem()`
 ---@param whichField unitstringfield
 ---@param value string
 function BlzSetUnitStringFieldBJ(whichUnit, whichField, value)
@@ -13970,39 +15871,51 @@ end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Set Unit Weapon Boolean Field'.
+--- <br> "Set Unit: `Unit`'s Weapon Boolean Field: `BooleanField` at Index:`Index` to Value: `Value`"
+---@see BlzSetUnitWeaponBooleanField
+---@param whichUnit unit default: `GetLastCreatedItem()`
 ---@param whichField unitweaponbooleanfield
----@param index integer
----@param value boolean
+---@param index integer default: `0`
+---@param value boolean default: `true`
 function BlzSetUnitWeaponBooleanFieldBJ(whichUnit, whichField, index, value)
 	bj_lastInstObjFuncSuccessful = BlzSetUnitWeaponBooleanField(whichUnit, whichField, index, value)
 end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Set Unit Weapon Integer Field'.
+--- <br> "Set Unit: `Unit`'s Weapon Integer Field: `IntegerField`at Index:`Index` to Value: `Value`"
+---@see BlzSetUnitWeaponIntegerField
+---@param whichUnit unit default: `GetLastCreatedItem()`
 ---@param whichField unitweaponintegerfield
----@param index integer
----@param value integer
+---@param index integer default: `0`
+---@param value integer default: `1`
 function BlzSetUnitWeaponIntegerFieldBJ(whichUnit, whichField, index, value)
 	bj_lastInstObjFuncSuccessful = BlzSetUnitWeaponIntegerField(whichUnit, whichField, index, value)
 end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Set Unit Weapon Real Field'.
+--- <br> "Set Unit: `Unit`'s Weapon Real Field: `RealField` at Index:`Index` to Value: `Value`"
+---@see BlzSetUnitWeaponRealField
+---@param whichUnit unit default: `GetLastCreatedItem()`
 ---@param whichField unitweaponrealfield
----@param index integer
----@param value number
+---@param index integer default: `0`
+---@param value number default: `300`
 function BlzSetUnitWeaponRealFieldBJ(whichUnit, whichField, index, value)
 	bj_lastInstObjFuncSuccessful = BlzSetUnitWeaponRealField(whichUnit, whichField, index, value)
 end
 
 -- ===========================================================================
 
----@param whichUnit unit
+--- 'Unit - Set Unit Weapon String Field'.
+--- <br> "Set Unit: `Unit`'s Weapon String Field: `StringField` at Index:`Index` to Value: `Value`"
+---@see BlzSetUnitWeaponStringField
+---@param whichUnit unit default: `GetLastCreatedItem()`
 ---@param whichField unitweaponstringfield
----@param index integer
+---@param index integer default: `0`
 ---@param value string
 function BlzSetUnitWeaponStringFieldBJ(whichUnit, whichField, index, value)
 	bj_lastInstObjFuncSuccessful = BlzSetUnitWeaponStringField(whichUnit, whichField, index, value)
