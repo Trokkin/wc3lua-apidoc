@@ -1,0 +1,3 @@
+[submodule "src/jassdoc"]
+	path = src/jassdoc
+	url = https://github.com/lep/jassdoc.git
