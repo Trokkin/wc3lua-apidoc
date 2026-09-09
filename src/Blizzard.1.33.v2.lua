@@ -14,6 +14,7 @@
 --  Constants
 --
 --  Misc constants
+
 bj_PI = 3.14159	---@type number
 bj_E = 2.71828	---@type number
 bj_CELLWIDTH = 128.0	---@type number
@@ -46,7 +47,9 @@ bj_GAME_STARTED_THRESHOLD = 0.01	---@type number
 bj_WAIT_FOR_COND_MIN_INTERVAL = 0.10	---@type number
 bj_POLLED_WAIT_INTERVAL = 0.10	---@type number
 bj_POLLED_WAIT_SKIP_THRESHOLD = 2.00	---@type number
+
 --  Game constants
+
 bj_MAX_INVENTORY = 6	---@type integer
 bj_MAX_PLAYERS = GetBJMaxPlayers()	---@type integer
 bj_PLAYER_NEUTRAL_VICTIM = GetBJPlayerNeutralVictim()	---@type integer
@@ -56,12 +59,15 @@ bj_MAX_SKELETONS = 25	---@type integer
 bj_MAX_STOCK_ITEM_SLOTS = 11	---@type integer
 bj_MAX_STOCK_UNIT_SLOTS = 11	---@type integer
 bj_MAX_ITEM_LEVEL = 10	---@type integer
+
 --  Auto Save constants
+
 bj_MAX_CHECKPOINTS = 5	---@type integer
 --  Ideally these would be looked up from Units/MiscData.txt,
 --  but there is currently no script functionality exposed to do that
 bj_TOD_DAWN = 6.00	---@type number
 bj_TOD_DUSK = 18.00	---@type number
+
 --  Melee game settings:
 --    - Starting Time of Day (TOD)
 --    - Starting Gold
@@ -70,7 +76,8 @@ bj_TOD_DUSK = 18.00	---@type number
 --    - Max heroes allowed per player
 --    - Max heroes allowed per hero type
 --    - Distance from start loc to search for nearby mines
---
+
+
 bj_MELEE_STARTING_TOD = 8.00	---@type number
 bj_MELEE_STARTING_GOLD_V0 = 750	---@type integer
 bj_MELEE_STARTING_GOLD_V1 = 500	---@type integer
@@ -93,7 +100,9 @@ bj_STOCK_RESTOCK_INTERVAL = 30	---@type number
 bj_STOCK_MAX_ITERATIONS = 20	---@type integer
 --  Max events registered by a single "dest dies in region" event.
 bj_MAX_DEST_IN_REGION_EVENTS = 64	---@type integer
+
 --  Camera settings
+
 bj_CAMERA_MIN_FARZ = 100	---@type integer
 bj_CAMERA_DEFAULT_DISTANCE = 1650	---@type integer
 bj_CAMERA_DEFAULT_FARZ = 5000	---@type integer
@@ -103,7 +112,9 @@ bj_CAMERA_DEFAULT_ROLL = 0	---@type integer
 bj_CAMERA_DEFAULT_ROTATION = 90	---@type integer
 --  Rescue
 bj_RESCUE_PING_TIME = 2.00	---@type number
+
 --  Transmission behavior settings
+
 bj_NOTHING_SOUND_DURATION = 5.00	---@type number
 bj_TRANSMISSION_PING_TIME = 1.00	---@type number
 bj_TRANSMISSION_IND_RED = 255	---@type integer
@@ -111,10 +122,14 @@ bj_TRANSMISSION_IND_BLUE = 255	---@type integer
 bj_TRANSMISSION_IND_GREEN = 255	---@type integer
 bj_TRANSMISSION_IND_ALPHA = 255	---@type integer
 bj_TRANSMISSION_PORT_HANGTIME = 1.50	---@type number
+
 --  Cinematic mode settings
+
 bj_CINEMODE_INTERFACEFADE = 0.50	---@type number
 bj_CINEMODE_GAMESPEED = MAP_SPEED_NORMAL	---@type gamespeed
+
 --  Cinematic mode volume levels
+
 bj_CINEMODE_VOLUME_UNITMOVEMENT = 0.40	---@type number
 bj_CINEMODE_VOLUME_UNITSOUNDS = 0.00	---@type number
 bj_CINEMODE_VOLUME_COMBAT = 0.40	---@type number
@@ -123,7 +138,9 @@ bj_CINEMODE_VOLUME_UI = 0.00	---@type number
 bj_CINEMODE_VOLUME_MUSIC = 0.55	---@type number
 bj_CINEMODE_VOLUME_AMBIENTSOUNDS = 1.00	---@type number
 bj_CINEMODE_VOLUME_FIRE = 0.60	---@type number
+
 --  Speech mode volume levels
+
 bj_SPEECH_VOLUME_UNITMOVEMENT = 0.25	---@type number
 bj_SPEECH_VOLUME_UNITSOUNDS = 0.00	---@type number
 bj_SPEECH_VOLUME_COMBAT = 0.25	---@type number
@@ -132,13 +149,19 @@ bj_SPEECH_VOLUME_UI = 0.00	---@type number
 bj_SPEECH_VOLUME_MUSIC = 0.55	---@type number
 bj_SPEECH_VOLUME_AMBIENTSOUNDS = 1.00	---@type number
 bj_SPEECH_VOLUME_FIRE = 0.60	---@type number
+
 --  Smart pan settings
+
 bj_SMARTPAN_TRESHOLD_PAN = 500	---@type number
 bj_SMARTPAN_TRESHOLD_SNAP = 3500	---@type number
+
 --  QueuedTriggerExecute settings
+
 bj_MAX_QUEUED_TRIGGERS = 100	---@type integer
 bj_QUEUED_TRIGGER_TIMEOUT = 180.00	---@type number
+
 --  Campaign indexing constants
+
 bj_CAMPAIGN_INDEX_T = 0	---@type integer
 bj_CAMPAIGN_INDEX_H = 1	---@type integer
 bj_CAMPAIGN_INDEX_U = 2	---@type integer
@@ -148,7 +171,9 @@ bj_CAMPAIGN_INDEX_XN = 5	---@type integer
 bj_CAMPAIGN_INDEX_XH = 6	---@type integer
 bj_CAMPAIGN_INDEX_XU = 7	---@type integer
 bj_CAMPAIGN_INDEX_XO = 8	---@type integer
+
 --  Campaign offset constants (for mission indexing)
+
 bj_CAMPAIGN_OFFSET_T = 0	---@type integer
 bj_CAMPAIGN_OFFSET_H = 1	---@type integer
 bj_CAMPAIGN_OFFSET_U = 2	---@type integer
@@ -159,13 +184,17 @@ bj_CAMPAIGN_OFFSET_XH = 6	---@type integer
 bj_CAMPAIGN_OFFSET_XU = 7	---@type integer
 bj_CAMPAIGN_OFFSET_XO = 8	---@type integer
 --  Mission indexing constants
+
 --  Tutorial
+
 bj_MISSION_INDEX_T00 = bj_CAMPAIGN_OFFSET_T * 1000 + 0	---@type integer
 bj_MISSION_INDEX_T01 = bj_CAMPAIGN_OFFSET_T * 1000 + 1	---@type integer
 bj_MISSION_INDEX_T02 = bj_CAMPAIGN_OFFSET_T * 1000 + 2	---@type integer
 bj_MISSION_INDEX_T03 = bj_CAMPAIGN_OFFSET_T * 1000 + 3	---@type integer
 bj_MISSION_INDEX_T04 = bj_CAMPAIGN_OFFSET_T * 1000 + 4	---@type integer
+
 --  Human
+
 bj_MISSION_INDEX_H00 = bj_CAMPAIGN_OFFSET_H * 1000 + 0	---@type integer
 bj_MISSION_INDEX_H01 = bj_CAMPAIGN_OFFSET_H * 1000 + 1	---@type integer
 bj_MISSION_INDEX_H02 = bj_CAMPAIGN_OFFSET_H * 1000 + 2	---@type integer
@@ -178,7 +207,9 @@ bj_MISSION_INDEX_H08 = bj_CAMPAIGN_OFFSET_H * 1000 + 8	---@type integer
 bj_MISSION_INDEX_H09 = bj_CAMPAIGN_OFFSET_H * 1000 + 9	---@type integer
 bj_MISSION_INDEX_H10 = bj_CAMPAIGN_OFFSET_H * 1000 + 10	---@type integer
 bj_MISSION_INDEX_H11 = bj_CAMPAIGN_OFFSET_H * 1000 + 11	---@type integer
+
 --  Undead
+
 bj_MISSION_INDEX_U00 = bj_CAMPAIGN_OFFSET_U * 1000 + 0	---@type integer
 bj_MISSION_INDEX_U01 = bj_CAMPAIGN_OFFSET_U * 1000 + 1	---@type integer
 bj_MISSION_INDEX_U02 = bj_CAMPAIGN_OFFSET_U * 1000 + 2	---@type integer
@@ -189,7 +220,9 @@ bj_MISSION_INDEX_U08 = bj_CAMPAIGN_OFFSET_U * 1000 + 6	---@type integer
 bj_MISSION_INDEX_U09 = bj_CAMPAIGN_OFFSET_U * 1000 + 7	---@type integer
 bj_MISSION_INDEX_U10 = bj_CAMPAIGN_OFFSET_U * 1000 + 8	---@type integer
 bj_MISSION_INDEX_U11 = bj_CAMPAIGN_OFFSET_U * 1000 + 9	---@type integer
+
 --  Orc
+
 bj_MISSION_INDEX_O00 = bj_CAMPAIGN_OFFSET_O * 1000 + 0	---@type integer
 bj_MISSION_INDEX_O01 = bj_CAMPAIGN_OFFSET_O * 1000 + 1	---@type integer
 bj_MISSION_INDEX_O02 = bj_CAMPAIGN_OFFSET_O * 1000 + 2	---@type integer
@@ -201,7 +234,9 @@ bj_MISSION_INDEX_O07 = bj_CAMPAIGN_OFFSET_O * 1000 + 7	---@type integer
 bj_MISSION_INDEX_O08 = bj_CAMPAIGN_OFFSET_O * 1000 + 8	---@type integer
 bj_MISSION_INDEX_O09 = bj_CAMPAIGN_OFFSET_O * 1000 + 9	---@type integer
 bj_MISSION_INDEX_O10 = bj_CAMPAIGN_OFFSET_O * 1000 + 10	---@type integer
+
 --  Night Elf
+
 bj_MISSION_INDEX_N00 = bj_CAMPAIGN_OFFSET_N * 1000 + 0	---@type integer
 bj_MISSION_INDEX_N01 = bj_CAMPAIGN_OFFSET_N * 1000 + 1	---@type integer
 bj_MISSION_INDEX_N02 = bj_CAMPAIGN_OFFSET_N * 1000 + 2	---@type integer
@@ -212,7 +247,9 @@ bj_MISSION_INDEX_N06 = bj_CAMPAIGN_OFFSET_N * 1000 + 6	---@type integer
 bj_MISSION_INDEX_N07 = bj_CAMPAIGN_OFFSET_N * 1000 + 7	---@type integer
 bj_MISSION_INDEX_N08 = bj_CAMPAIGN_OFFSET_N * 1000 + 8	---@type integer
 bj_MISSION_INDEX_N09 = bj_CAMPAIGN_OFFSET_N * 1000 + 9	---@type integer
+
 --  Expansion Night Elf
+
 bj_MISSION_INDEX_XN00 = bj_CAMPAIGN_OFFSET_XN * 1000 + 0	---@type integer
 bj_MISSION_INDEX_XN01 = bj_CAMPAIGN_OFFSET_XN * 1000 + 1	---@type integer
 bj_MISSION_INDEX_XN02 = bj_CAMPAIGN_OFFSET_XN * 1000 + 2	---@type integer
@@ -224,7 +261,9 @@ bj_MISSION_INDEX_XN07 = bj_CAMPAIGN_OFFSET_XN * 1000 + 7	---@type integer
 bj_MISSION_INDEX_XN08 = bj_CAMPAIGN_OFFSET_XN * 1000 + 8	---@type integer
 bj_MISSION_INDEX_XN09 = bj_CAMPAIGN_OFFSET_XN * 1000 + 9	---@type integer
 bj_MISSION_INDEX_XN10 = bj_CAMPAIGN_OFFSET_XN * 1000 + 10	---@type integer
+
 --  Expansion Human
+
 bj_MISSION_INDEX_XH00 = bj_CAMPAIGN_OFFSET_XH * 1000 + 0	---@type integer
 bj_MISSION_INDEX_XH01 = bj_CAMPAIGN_OFFSET_XH * 1000 + 1	---@type integer
 bj_MISSION_INDEX_XH02 = bj_CAMPAIGN_OFFSET_XH * 1000 + 2	---@type integer
@@ -235,7 +274,9 @@ bj_MISSION_INDEX_XH06 = bj_CAMPAIGN_OFFSET_XH * 1000 + 6	---@type integer
 bj_MISSION_INDEX_XH07 = bj_CAMPAIGN_OFFSET_XH * 1000 + 7	---@type integer
 bj_MISSION_INDEX_XH08 = bj_CAMPAIGN_OFFSET_XH * 1000 + 8	---@type integer
 bj_MISSION_INDEX_XH09 = bj_CAMPAIGN_OFFSET_XH * 1000 + 9	---@type integer
+
 --  Expansion Undead
+
 bj_MISSION_INDEX_XU00 = bj_CAMPAIGN_OFFSET_XU * 1000 + 0	---@type integer
 bj_MISSION_INDEX_XU01 = bj_CAMPAIGN_OFFSET_XU * 1000 + 1	---@type integer
 bj_MISSION_INDEX_XU02 = bj_CAMPAIGN_OFFSET_XU * 1000 + 2	---@type integer
@@ -250,12 +291,16 @@ bj_MISSION_INDEX_XU10 = bj_CAMPAIGN_OFFSET_XU * 1000 + 10	---@type integer
 bj_MISSION_INDEX_XU11 = bj_CAMPAIGN_OFFSET_XU * 1000 + 11	---@type integer
 bj_MISSION_INDEX_XU12 = bj_CAMPAIGN_OFFSET_XU * 1000 + 12	---@type integer
 bj_MISSION_INDEX_XU13 = bj_CAMPAIGN_OFFSET_XU * 1000 + 13	---@type integer
+
 --  Expansion Orc
+
 bj_MISSION_INDEX_XO00 = bj_CAMPAIGN_OFFSET_XO * 1000 + 0	---@type integer
 bj_MISSION_INDEX_XO01 = bj_CAMPAIGN_OFFSET_XO * 1000 + 1	---@type integer
 bj_MISSION_INDEX_XO02 = bj_CAMPAIGN_OFFSET_XO * 1000 + 2	---@type integer
 bj_MISSION_INDEX_XO03 = bj_CAMPAIGN_OFFSET_XO * 1000 + 3	---@type integer
+
 --  Cinematic indexing constants
+
 bj_CINEMATICINDEX_TOP = 0	---@type integer
 bj_CINEMATICINDEX_HOP = 1	---@type integer
 bj_CINEMATICINDEX_HED = 2	---@type integer
@@ -267,7 +312,9 @@ bj_CINEMATICINDEX_NOP = 7	---@type integer
 bj_CINEMATICINDEX_NED = 8	---@type integer
 bj_CINEMATICINDEX_XOP = 9	---@type integer
 bj_CINEMATICINDEX_XED = 10	---@type integer
+
 --  Alliance settings
+
 bj_ALLIANCE_UNALLIED = 0	---@type integer
 bj_ALLIANCE_UNALLIED_VISION = 1	---@type integer
 bj_ALLIANCE_ALLIED = 2	---@type integer
@@ -276,31 +323,45 @@ bj_ALLIANCE_ALLIED_UNITS = 4	---@type integer
 bj_ALLIANCE_ALLIED_ADVUNITS = 5	---@type integer
 bj_ALLIANCE_NEUTRAL = 6	---@type integer
 bj_ALLIANCE_NEUTRAL_VISION = 7	---@type integer
+
 --  Keyboard Event Types
+
 bj_KEYEVENTTYPE_DEPRESS = 0	---@type integer
 bj_KEYEVENTTYPE_RELEASE = 1	---@type integer
+
 --  Keyboard Event Keys
+
 bj_KEYEVENTKEY_LEFT = 0	---@type integer
 bj_KEYEVENTKEY_RIGHT = 1	---@type integer
 bj_KEYEVENTKEY_DOWN = 2	---@type integer
 bj_KEYEVENTKEY_UP = 3	---@type integer
+
 --  Mouse Event Types
+
 bj_MOUSEEVENTTYPE_DOWN = 0	---@type integer
 bj_MOUSEEVENTTYPE_UP = 1	---@type integer
 bj_MOUSEEVENTTYPE_MOVE = 2	---@type integer
+
 --  Transmission timing methods
+
 bj_TIMETYPE_ADD = 0	---@type integer
 bj_TIMETYPE_SET = 1	---@type integer
 bj_TIMETYPE_SUB = 2	---@type integer
+
 --  Camera bounds adjustment methods
+
 bj_CAMERABOUNDS_ADJUST_ADD = 0	---@type integer
 bj_CAMERABOUNDS_ADJUST_SUB = 1	---@type integer
+
 --  Quest creation states
+
 bj_QUESTTYPE_REQ_DISCOVERED = 0	---@type integer
 bj_QUESTTYPE_REQ_UNDISCOVERED = 1	---@type integer
 bj_QUESTTYPE_OPT_DISCOVERED = 2	---@type integer
 bj_QUESTTYPE_OPT_UNDISCOVERED = 3	---@type integer
+
 --  Quest message types
+
 bj_QUESTMESSAGE_DISCOVERED = 0	---@type integer
 bj_QUESTMESSAGE_UPDATED = 1	---@type integer
 bj_QUESTMESSAGE_COMPLETED = 2	---@type integer
@@ -314,73 +375,103 @@ bj_QUESTMESSAGE_UNITACQUIRED = 9	---@type integer
 bj_QUESTMESSAGE_UNITAVAILABLE = 10	---@type integer
 bj_QUESTMESSAGE_ITEMACQUIRED = 11	---@type integer
 bj_QUESTMESSAGE_WARNING = 12	---@type integer
+
 --  Leaderboard sorting methods
+
 bj_SORTTYPE_SORTBYVALUE = 0	---@type integer
 bj_SORTTYPE_SORTBYPLAYER = 1	---@type integer
 bj_SORTTYPE_SORTBYLABEL = 2	---@type integer
+
 --  Cinematic fade filter methods
+
 bj_CINEFADETYPE_FADEIN = 0	---@type integer
 bj_CINEFADETYPE_FADEOUT = 1	---@type integer
 bj_CINEFADETYPE_FADEOUTIN = 2	---@type integer
+
 --  Buff removal methods
+
 bj_REMOVEBUFFS_POSITIVE = 0	---@type integer
 bj_REMOVEBUFFS_NEGATIVE = 1	---@type integer
 bj_REMOVEBUFFS_ALL = 2	---@type integer
 bj_REMOVEBUFFS_NONTLIFE = 3	---@type integer
+
 --  Buff properties - polarity
+
 bj_BUFF_POLARITY_POSITIVE = 0	---@type integer
 bj_BUFF_POLARITY_NEGATIVE = 1	---@type integer
 bj_BUFF_POLARITY_EITHER = 2	---@type integer
+
 --  Buff properties - resist type
+
 bj_BUFF_RESIST_MAGIC = 0	---@type integer
 bj_BUFF_RESIST_PHYSICAL = 1	---@type integer
 bj_BUFF_RESIST_EITHER = 2	---@type integer
 bj_BUFF_RESIST_BOTH = 3	---@type integer
+
 --  Hero stats
+
 bj_HEROSTAT_STR = 0	---@type integer
 bj_HEROSTAT_AGI = 1	---@type integer
 bj_HEROSTAT_INT = 2	---@type integer
+
 --  Hero skill point modification methods
+
 bj_MODIFYMETHOD_ADD = 0	---@type integer
 bj_MODIFYMETHOD_SUB = 1	---@type integer
 bj_MODIFYMETHOD_SET = 2	---@type integer
+
 --  Unit state adjustment methods (for replaced units)
+
 bj_UNIT_STATE_METHOD_ABSOLUTE = 0	---@type integer
 bj_UNIT_STATE_METHOD_RELATIVE = 1	---@type integer
 bj_UNIT_STATE_METHOD_DEFAULTS = 2	---@type integer
 bj_UNIT_STATE_METHOD_MAXIMUM = 3	---@type integer
+
 --  Gate operations
+
 bj_GATEOPERATION_CLOSE = 0	---@type integer
 bj_GATEOPERATION_OPEN = 1	---@type integer
 bj_GATEOPERATION_DESTROY = 2	---@type integer
+
 --  Game cache value types
+
 bj_GAMECACHE_BOOLEAN = 0	---@type integer
 bj_GAMECACHE_INTEGER = 1	---@type integer
 bj_GAMECACHE_REAL = 2	---@type integer
 bj_GAMECACHE_UNIT = 3	---@type integer
 bj_GAMECACHE_STRING = 4	---@type integer
+
 --  Hashtable value types
+
 bj_HASHTABLE_BOOLEAN = 0	---@type integer
 bj_HASHTABLE_INTEGER = 1	---@type integer
 bj_HASHTABLE_REAL = 2	---@type integer
 bj_HASHTABLE_STRING = 3	---@type integer
 bj_HASHTABLE_HANDLE = 4	---@type integer
+
 --  Item status types
+
 bj_ITEM_STATUS_HIDDEN = 0	---@type integer
 bj_ITEM_STATUS_OWNED = 1	---@type integer
 bj_ITEM_STATUS_INVULNERABLE = 2	---@type integer
 bj_ITEM_STATUS_POWERUP = 3	---@type integer
 bj_ITEM_STATUS_SELLABLE = 4	---@type integer
 bj_ITEM_STATUS_PAWNABLE = 5	---@type integer
+
 --  Itemcode status types
+
 bj_ITEMCODE_STATUS_POWERUP = 0	---@type integer
 bj_ITEMCODE_STATUS_SELLABLE = 1	---@type integer
 bj_ITEMCODE_STATUS_PAWNABLE = 2	---@type integer
+
 --  Minimap ping styles
+
 bj_MINIMAPPINGSTYLE_SIMPLE = 0	---@type integer
 bj_MINIMAPPINGSTYLE_FLASHY = 1	---@type integer
 bj_MINIMAPPINGSTYLE_ATTACK = 2	---@type integer
+
 --  Campaign Minimap icon styles
+
 bj_CAMPPINGSTYLE_PRIMARY = 0	---@type integer
 bj_CAMPPINGSTYLE_PRIMARY_GREEN = 1	---@type integer
 bj_CAMPPINGSTYLE_PRIMARY_RED = 2	---@type integer
@@ -390,16 +481,24 @@ bj_CAMPPINGSTYLE_BOSS = 5	---@type integer
 bj_CAMPPINGSTYLE_CONTROL_ALLY = 6	---@type integer
 bj_CAMPPINGSTYLE_CONTROL_NEUTRAL = 7	---@type integer
 bj_CAMPPINGSTYLE_CONTROL_ENEMY = 8	---@type integer
+
 --  Corpse creation settings
+
 bj_CORPSE_MAX_DEATH_TIME = 8.00	---@type number
+
 --  Corpse creation styles
+
 bj_CORPSETYPE_FLESH = 0	---@type integer
 bj_CORPSETYPE_BONE = 1	---@type integer
+
 --  Elevator pathing-blocker destructable code
+
 bj_ELEVATOR_BLOCKER_CODE = FourCC('DTep')	---@type integer
 bj_ELEVATOR_CODE01 = FourCC('DTrf')	---@type integer
 bj_ELEVATOR_CODE02 = FourCC('DTrx')	---@type integer
+
 --  Elevator wall codes
+
 bj_ELEVATOR_WALL_TYPE_ALL = 0	---@type integer
 bj_ELEVATOR_WALL_TYPE_EAST = 1	---@type integer
 bj_ELEVATOR_WALL_TYPE_NORTH = 2	---@type integer
@@ -409,13 +508,18 @@ bj_ELEVATOR_WALL_TYPE_WEST = 4	---@type integer
 --  Variables
 --
 --  Force predefs
+
 bj_FORCE_ALL_PLAYERS = nil	---@type force
 bj_FORCE_PLAYER = {}	---@type force
 bj_MELEE_MAX_TWINKED_HEROES = 0	---@type integer
+
 --  Map area rects
+
 bj_mapInitialPlayableArea = nil	---@type rect
 bj_mapInitialCameraBounds = nil	---@type rect
+
 --  Utility function vars
+
 bj_forLoopAIndex = 0	---@type integer
 bj_forLoopBIndex = 0	---@type integer
 bj_forLoopAIndexEnd = 0	---@type integer
@@ -423,13 +527,18 @@ bj_forLoopBIndexEnd = 0	---@type integer
 bj_slotControlReady = false	---@type boolean
 bj_slotControlUsed = {}	---@type boolean
 bj_slotControl = {}	---@type mapcontrol
+
 --  Game started detection vars
+
 bj_gameStartedTimer = nil	---@type timer
 bj_gameStarted = false	---@type boolean
 bj_volumeGroupsTimer = CreateTimer()	---@type timer
+
 --  Singleplayer check
 bj_isSinglePlayer = false	---@type boolean
+
 --  Day/Night Cycle vars
+
 bj_dncSoundsDay = nil	---@type trigger
 bj_dncSoundsNight = nil	---@type trigger
 bj_dayAmbientSound = nil	---@type sound
@@ -440,8 +549,11 @@ bj_dawnSound = nil	---@type sound
 bj_duskSound = nil	---@type sound
 bj_useDawnDuskSounds = true	---@type boolean
 bj_dncIsDaytime = false	---@type boolean
+
 --  Triggered sounds
+
 -- sound              bj_pingMinimapSound         = null
+
 bj_rescueSound = nil	---@type sound
 bj_questDiscoveredSound = nil	---@type sound
 bj_questUpdatedSound = nil	---@type sound
@@ -453,7 +565,9 @@ bj_questItemAcquiredSound = nil	---@type sound
 bj_questWarningSound = nil	---@type sound
 bj_victoryDialogSound = nil	---@type sound
 bj_defeatDialogSound = nil	---@type sound
+
 --  Marketplace vars
+
 bj_stockItemPurchased = nil	---@type trigger
 bj_stockUpdateTimer = nil	---@type timer
 bj_stockAllowedPermanent = {}	---@type boolean
@@ -461,7 +575,9 @@ bj_stockAllowedCharged = {}	---@type boolean
 bj_stockAllowedArtifact = {}	---@type boolean
 bj_stockPickedItemLevel = 0	---@type integer
 -- bj_stockPickedItemType	---@type itemtype
+
 --  Melee vars
+
 bj_meleeVisibilityTrained = nil	---@type trigger
 bj_meleeVisibilityIsDay = true	---@type boolean
 bj_meleeGrantHeroItems = false	---@type boolean
@@ -479,22 +595,30 @@ bj_playerIsExposed = {}	---@type boolean
 bj_finishSoonAllExposed = false	---@type boolean
 bj_finishSoonTimerDialog = nil	---@type timerdialog
 bj_meleeTwinkedHeroes = {}	---@type integer
+
 --  Rescue behavior vars
+
 bj_rescueUnitBehavior = nil	---@type trigger
 bj_rescueChangeColorUnit = true	---@type boolean
 bj_rescueChangeColorBldg = true	---@type boolean
+
 --  Transmission vars
+
 bj_cineSceneEndingTimer = nil	---@type timer
 bj_cineSceneLastSound = nil	---@type sound
 bj_cineSceneBeingSkipped = nil	---@type trigger
+
 --  Cinematic mode vars
+
 bj_cineModePriorSpeed = MAP_SPEED_NORMAL	---@type gamespeed
 bj_cineModePriorFogSetting = false	---@type boolean
 bj_cineModePriorMaskSetting = false	---@type boolean
 bj_cineModeAlreadyIn = false	---@type boolean
 bj_cineModePriorDawnDusk = false	---@type boolean
 bj_cineModeSavedSeed = 0	---@type integer
+
 --  Cinematic fade vars
+
 bj_cineFadeFinishTimer = nil	---@type timer
 bj_cineFadeContinueTimer = nil	---@type timer
 bj_cineFadeContinueRed = 0	---@type number
@@ -503,13 +627,17 @@ bj_cineFadeContinueBlue = 0	---@type number
 bj_cineFadeContinueTrans = 0	---@type number
 bj_cineFadeContinueDuration = 0	---@type number
 bj_cineFadeContinueTex = ""	---@type string
+
 --  QueuedTriggerExecute vars
+
 bj_queuedExecTotal = 0	---@type integer
 bj_queuedExecTriggers = {}	---@type trigger
 bj_queuedExecUseConds = {}	---@type boolean
 bj_queuedExecTimeoutTimer = CreateTimer()	---@type timer
 bj_queuedExecTimeout = nil	---@type trigger
+
 --  Helper vars (for Filter and Enum funcs)
+
 bj_destInRegionDiesCount = 0	---@type integer
 bj_destInRegionDiesTrig = nil	---@type trigger
 bj_groupCountUnits = 0	---@type integer
@@ -551,11 +679,15 @@ bj_delayedSuspendDecayTimer = CreateTimer()	---@type timer
 bj_delayedSuspendDecayTrig = nil	---@type trigger
 bj_livingPlayerUnitsTypeId = 0	---@type integer
 bj_lastDyingWidget = nil	---@type widget
+
 --  Random distribution vars
+
 bj_randDistCount = 0	---@type integer
 bj_randDistID = {}	---@type integer
 bj_randDistChance = {}	---@type integer
+
 --  Last X'd vars
+
 bj_lastCreatedUnit = nil	---@type unit
 bj_lastCreatedItem = nil	---@type item
 bj_lastRemovedItem = nil	---@type item
@@ -587,7 +719,9 @@ bj_lastCreatedImage = nil	---@type image
 bj_lastCreatedUbersplat = nil	---@type ubersplat
 bj_lastCreatedMinimapIcon = nil	---@type minimapicon
 bj_lastCreatedCommandButtonEffect = nil	---@type commandbuttoneffect
+
 --  Filter function vars
+
 filterIssueHauntOrderAtLocBJ = nil	---@type boolexpr
 filterEnumDestructablesInCircleBJ = nil	---@type boolexpr
 filterGetUnitsInRectOfPlayer = nil	---@type boolexpr
@@ -595,6 +729,7 @@ filterGetUnitsOfTypeIdAll = nil	---@type boolexpr
 filterGetUnitsOfPlayerAndTypeId = nil	---@type boolexpr
 filterMeleeTrainedUnitIsHeroBJ = nil	---@type boolexpr
 filterLivingPlayerUnitsOfTypeId = nil	---@type boolexpr
+
 --  Memory cleanup vars
 bj_wantDestroyGroup = false	---@type boolean
 --  Instanced Operation Results
@@ -1073,7 +1208,6 @@ end
 --  Attempt to execute the first trigger in the queue.  If it fails, remove
 --  it and execute the next one.  Continue this cycle until a trigger runs,
 --  or until the queue is empty.
---
 ---@return boolean
 function QueuedTriggerAttemptExec()
 	while true do
@@ -1145,7 +1279,6 @@ end
 
 --  Denotes the end of a queued trigger. Be sure to call this only once per
 --  queued trigger, lest you step on the toes of other queued triggers.
---
 function QueuedTriggerDoneBJ()
 	local index
 
@@ -1165,7 +1298,6 @@ end
 -- ===========================================================================
 
 --  Empty the trigger queue.
---
 function QueuedTriggerClearBJ()
 	PauseTimer(bj_queuedExecTimeoutTimer)
 	bj_queuedExecTotal = 0
@@ -1174,7 +1306,6 @@ end
 -- ===========================================================================
 
 --  Remove all but the currently executing trigger from the trigger queue.
---
 function QueuedTriggerClearInactiveBJ()
 	bj_queuedExecTotal = IMinBJ(bj_queuedExecTotal, 1)
 end
@@ -5070,7 +5201,6 @@ end
 -- ===========================================================================
 
 --  Pause all units
-
 ---@param pause boolean
 function PauseAllUnitsBJ(pause)
 	local index

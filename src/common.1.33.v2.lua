@@ -789,7 +789,9 @@ SOUND_VOLUMEGROUP_UI = ConvertVolumeGroup(4)	---@type volumegroup
 SOUND_VOLUMEGROUP_MUSIC = ConvertVolumeGroup(5)	---@type volumegroup
 SOUND_VOLUMEGROUP_AMBIENTSOUNDS = ConvertVolumeGroup(6)	---@type volumegroup
 SOUND_VOLUMEGROUP_FIRE = ConvertVolumeGroup(7)	---@type volumegroup
+
 -- Cinematic Sound Constants
+
 SOUND_VOLUMEGROUP_CINEMATIC_GENERAL = ConvertVolumeGroup(8)	---@type volumegroup
 SOUND_VOLUMEGROUP_CINEMATIC_AMBIENT = ConvertVolumeGroup(9)	---@type volumegroup
 SOUND_VOLUMEGROUP_CINEMATIC_MUSIC = ConvertVolumeGroup(10)	---@type volumegroup
@@ -805,7 +807,9 @@ GAME_STATE_DIVINE_INTERVENTION = ConvertIGameState(0)	---@type igamestate
 GAME_STATE_DISCONNECTED = ConvertIGameState(1)	---@type igamestate
 GAME_STATE_TIME_OF_DAY = ConvertFGameState(2)	---@type fgamestate
 PLAYER_STATE_GAME_RESULT = ConvertPlayerState(0)	---@type playerstate
+
 --  current resource levels
+
 PLAYER_STATE_RESOURCE_GOLD = ConvertPlayerState(1)	---@type playerstate
 PLAYER_STATE_RESOURCE_LUMBER = ConvertPlayerState(2)	---@type playerstate
 PLAYER_STATE_RESOURCE_HERO_TOKENS = ConvertPlayerState(3)	---@type playerstate
@@ -818,10 +822,14 @@ PLAYER_STATE_PLACED = ConvertPlayerState(9)	---@type playerstate
 PLAYER_STATE_OBSERVER_ON_DEATH = ConvertPlayerState(10)	---@type playerstate
 PLAYER_STATE_OBSERVER = ConvertPlayerState(11)	---@type playerstate
 PLAYER_STATE_UNFOLLOWABLE = ConvertPlayerState(12)	---@type playerstate
+
 --  taxation rate for each resource
+
 PLAYER_STATE_GOLD_UPKEEP_RATE = ConvertPlayerState(13)	---@type playerstate
 PLAYER_STATE_LUMBER_UPKEEP_RATE = ConvertPlayerState(14)	---@type playerstate
+
 --  cumulative resources collected by the player during the mission
+
 PLAYER_STATE_GOLD_GATHERED = ConvertPlayerState(15)	---@type playerstate
 PLAYER_STATE_LUMBER_GATHERED = ConvertPlayerState(16)	---@type playerstate
 PLAYER_STATE_NO_CREEP_SLEEP = ConvertPlayerState(25)	---@type playerstate
@@ -832,7 +840,9 @@ UNIT_STATE_MAX_MANA = ConvertUnitState(3)	---@type unitstate
 AI_DIFFICULTY_NEWBIE = ConvertAIDifficulty(0)	---@type aidifficulty
 AI_DIFFICULTY_NORMAL = ConvertAIDifficulty(1)	---@type aidifficulty
 AI_DIFFICULTY_INSANE = ConvertAIDifficulty(2)	---@type aidifficulty
+
 --  player score values
+
 PLAYER_SCORE_UNITS_TRAINED = ConvertPlayerScore(0)	---@type playerscore
 PLAYER_SCORE_UNITS_KILLED = ConvertPlayerScore(1)	---@type playerscore
 PLAYER_SCORE_STRUCT_BUILT = ConvertPlayerScore(2)	---@type playerscore
@@ -938,7 +948,9 @@ EVENT_UNIT_HIDDEN = ConvertUnitEvent(56)	---@type unitevent
 EVENT_UNIT_SELECTED = ConvertUnitEvent(57)	---@type unitevent
 EVENT_UNIT_DESELECTED = ConvertUnitEvent(58)	---@type unitevent
 EVENT_UNIT_STATE_LIMIT = ConvertUnitEvent(59)	---@type unitevent
+
 --  Events which may have a filter for the "other unit"
+
 EVENT_UNIT_ACQUIRED_TARGET = ConvertUnitEvent(60)	---@type unitevent
 EVENT_UNIT_TARGET_IN_RANGE = ConvertUnitEvent(61)	---@type unitevent
 EVENT_UNIT_ATTACKED = ConvertUnitEvent(62)	---@type unitevent
@@ -948,8 +960,10 @@ EVENT_UNIT_CONSTRUCT_FINISH = ConvertUnitEvent(65)	---@type unitevent
 EVENT_UNIT_UPGRADE_START = ConvertUnitEvent(66)	---@type unitevent
 EVENT_UNIT_UPGRADE_CANCEL = ConvertUnitEvent(67)	---@type unitevent
 EVENT_UNIT_UPGRADE_FINISH = ConvertUnitEvent(68)	---@type unitevent
+
 --  Events which involve the specified unit performing
 --  training of other units
+
 EVENT_UNIT_TRAIN_START = ConvertUnitEvent(69)	---@type unitevent
 EVENT_UNIT_TRAIN_CANCEL = ConvertUnitEvent(70)	---@type unitevent
 EVENT_UNIT_TRAIN_FINISH = ConvertUnitEvent(71)	---@type unitevent
@@ -2119,7 +2133,9 @@ ABILITY_SLF_ABILITY_UPGRADE_2 = ConvertAbilityStringLevelField(FourCC('Neg4'))	-
 ABILITY_SLF_ABILITY_UPGRADE_3 = ConvertAbilityStringLevelField(FourCC('Neg5'))	---@type abilitystringlevelfield
 ABILITY_SLF_ABILITY_UPGRADE_4 = ConvertAbilityStringLevelField(FourCC('Neg6'))	---@type abilitystringlevelfield
 ABILITY_SLF_SPAWN_UNIT_ID_NSY2 = ConvertAbilityStringLevelField(FourCC('Nsy2'))	---@type abilitystringlevelfield
+
 --  Item
+
 ITEM_IF_LEVEL = ConvertItemIntegerField(FourCC('ilev'))	---@type itemintegerfield
 ITEM_IF_NUMBER_OF_CHARGES = ConvertItemIntegerField(FourCC('iuse'))	---@type itemintegerfield
 ITEM_IF_COOLDOWN_GROUP = ConvertItemIntegerField(FourCC('icid'))	---@type itemintegerfield
@@ -2140,7 +2156,9 @@ ITEM_BF_USE_AUTOMATICALLY_WHEN_ACQUIRED = ConvertItemBooleanField(FourCC('ipow')
 ITEM_BF_CAN_BE_SOLD_TO_MERCHANTS = ConvertItemBooleanField(FourCC('ipaw'))	---@type itembooleanfield
 ITEM_BF_ACTIVELY_USED = ConvertItemBooleanField(FourCC('iusa'))	---@type itembooleanfield
 ITEM_SF_MODEL_USED = ConvertItemStringField(FourCC('ifil'))	---@type itemstringfield
+
 --  Unit
+
 UNIT_IF_DEFENSE_TYPE = ConvertUnitIntegerField(FourCC('udty'))	---@type unitintegerfield
 UNIT_IF_ARMOR_TYPE = ConvertUnitIntegerField(FourCC('uarm'))	---@type unitintegerfield
 UNIT_IF_LOOPING_FADE_IN_RATE = ConvertUnitIntegerField(FourCC('ulfi'))	---@type unitintegerfield
@@ -2222,7 +2240,9 @@ UNIT_SF_NAME = ConvertUnitStringField(FourCC('unam'))	---@type unitstringfield
 UNIT_SF_PROPER_NAMES = ConvertUnitStringField(FourCC('upro'))	---@type unitstringfield
 UNIT_SF_GROUND_TEXTURE = ConvertUnitStringField(FourCC('uubs'))	---@type unitstringfield
 UNIT_SF_SHADOW_IMAGE_UNIT = ConvertUnitStringField(FourCC('ushu'))	---@type unitstringfield
+
 --  Unit Weapon
+
 UNIT_WEAPON_IF_ATTACK_DAMAGE_NUMBER_OF_DICE = ConvertUnitWeaponIntegerField(FourCC('ua1d'))	---@type unitweaponintegerfield
 UNIT_WEAPON_IF_ATTACK_DAMAGE_BASE = ConvertUnitWeaponIntegerField(FourCC('ua1b'))	---@type unitweaponintegerfield
 UNIT_WEAPON_IF_ATTACK_DAMAGE_SIDES_PER_DIE = ConvertUnitWeaponIntegerField(FourCC('ua1s'))	---@type unitweaponintegerfield
@@ -2249,7 +2269,9 @@ UNIT_WEAPON_BF_ATTACK_SHOW_UI = ConvertUnitWeaponBooleanField(FourCC('uwu1'))	--
 UNIT_WEAPON_BF_ATTACKS_ENABLED = ConvertUnitWeaponBooleanField(FourCC('uaen'))	---@type unitweaponbooleanfield
 UNIT_WEAPON_BF_ATTACK_PROJECTILE_HOMING_ENABLED = ConvertUnitWeaponBooleanField(FourCC('umh1'))	---@type unitweaponbooleanfield
 UNIT_WEAPON_SF_ATTACK_PROJECTILE_ART = ConvertUnitWeaponStringField(FourCC('ua1m'))	---@type unitweaponstringfield
+
 --  Move Type
+
 MOVE_TYPE_UNKNOWN = ConvertMoveType(0)	---@type movetype
 MOVE_TYPE_FOOT = ConvertMoveType(1)	---@type movetype
 MOVE_TYPE_FLY = ConvertMoveType(2)	---@type movetype
@@ -2258,7 +2280,9 @@ MOVE_TYPE_HOVER = ConvertMoveType(8)	---@type movetype
 MOVE_TYPE_FLOAT = ConvertMoveType(16)	---@type movetype
 MOVE_TYPE_AMPHIBIOUS = ConvertMoveType(32)	---@type movetype
 MOVE_TYPE_UNBUILDABLE = ConvertMoveType(64)	---@type movetype
+
 --  Target Flag
+
 TARGET_FLAG_NONE = ConvertTargetFlag(1)	---@type targetflag
 TARGET_FLAG_GROUND = ConvertTargetFlag(2)	---@type targetflag
 TARGET_FLAG_AIR = ConvertTargetFlag(4)	---@type targetflag
@@ -2270,7 +2294,9 @@ TARGET_FLAG_WALL = ConvertTargetFlag(128)	---@type targetflag
 TARGET_FLAG_DEBRIS = ConvertTargetFlag(256)	---@type targetflag
 TARGET_FLAG_DECORATION = ConvertTargetFlag(512)	---@type targetflag
 TARGET_FLAG_BRIDGE = ConvertTargetFlag(1024)	---@type targetflag
+
 --  defense type
+
 DEFENSE_TYPE_LIGHT = ConvertDefenseType(0)	---@type defensetype
 DEFENSE_TYPE_MEDIUM = ConvertDefenseType(1)	---@type defensetype
 DEFENSE_TYPE_LARGE = ConvertDefenseType(2)	---@type defensetype
@@ -2279,24 +2305,32 @@ DEFENSE_TYPE_NORMAL = ConvertDefenseType(4)	---@type defensetype
 DEFENSE_TYPE_HERO = ConvertDefenseType(5)	---@type defensetype
 DEFENSE_TYPE_DIVINE = ConvertDefenseType(6)	---@type defensetype
 DEFENSE_TYPE_NONE = ConvertDefenseType(7)	---@type defensetype
+
 --  Hero Attribute
+
 HERO_ATTRIBUTE_STR = ConvertHeroAttribute(1)	---@type heroattribute
 HERO_ATTRIBUTE_INT = ConvertHeroAttribute(2)	---@type heroattribute
 HERO_ATTRIBUTE_AGI = ConvertHeroAttribute(3)	---@type heroattribute
+
 --  Armor Type
+
 ARMOR_TYPE_WHOKNOWS = ConvertArmorType(0)	---@type armortype
 ARMOR_TYPE_FLESH = ConvertArmorType(1)	---@type armortype
 ARMOR_TYPE_METAL = ConvertArmorType(2)	---@type armortype
 ARMOR_TYPE_WOOD = ConvertArmorType(3)	---@type armortype
 ARMOR_TYPE_ETHREAL = ConvertArmorType(4)	---@type armortype
 ARMOR_TYPE_STONE = ConvertArmorType(5)	---@type armortype
+
 --  Regeneration Type
+
 REGENERATION_TYPE_NONE = ConvertRegenType(0)	---@type regentype
 REGENERATION_TYPE_ALWAYS = ConvertRegenType(1)	---@type regentype
 REGENERATION_TYPE_BLIGHT = ConvertRegenType(2)	---@type regentype
 REGENERATION_TYPE_DAY = ConvertRegenType(3)	---@type regentype
 REGENERATION_TYPE_NIGHT = ConvertRegenType(4)	---@type regentype
+
 --  Unit Category
+
 UNIT_CATEGORY_GIANT = ConvertUnitCategory(1)	---@type unitcategory
 UNIT_CATEGORY_UNDEAD = ConvertUnitCategory(2)	---@type unitcategory
 UNIT_CATEGORY_SUMMONED = ConvertUnitCategory(4)	---@type unitcategory
@@ -2309,7 +2343,9 @@ UNIT_CATEGORY_NEUTRAL = ConvertUnitCategory(256)	---@type unitcategory
 UNIT_CATEGORY_WARD = ConvertUnitCategory(512)	---@type unitcategory
 UNIT_CATEGORY_STANDON = ConvertUnitCategory(1024)	---@type unitcategory
 UNIT_CATEGORY_TAUREN = ConvertUnitCategory(2048)	---@type unitcategory
+
 --  Pathing Flag
+
 PATHING_FLAG_UNWALKABLE = ConvertPathingFlag(2)	---@type pathingflag
 PATHING_FLAG_UNFLYABLE = ConvertPathingFlag(4)	---@type pathingflag
 PATHING_FLAG_UNBUILDABLE = ConvertPathingFlag(8)	---@type pathingflag
@@ -2369,7 +2405,6 @@ function SquareRoot(x) end	-- (native)
 --  computes x to the y power
 --  y == 0.0             => 1
 --  x ==0.0 and y < 0    => 0
-
 ---@param x number
 ---@param power number
 ---@return number
@@ -3354,6 +3389,7 @@ function GetDecayingUnit() end	-- (native)
 
 --  EVENT_PLAYER_UNIT_SELECTED
 -- constant native GetSelectedUnit takes nothing returns unit
+
 --  EVENT_PLAYER_UNIT_CONSTRUCT_START
 ---@return unit
 function GetConstructingStructure() end	-- (native)
@@ -3559,8 +3595,8 @@ function GetEventPlayerChatStringMatched() end	-- (native)
 function TriggerRegisterDeathEvent(whichTrigger, whichWidget) end	-- (native)
 
 -- ============================================================================
---  within a trigger action function...returns null handle when used incorrectly
 
+--  within a trigger action function...returns null handle when used incorrectly
 ---@return unit
 function GetTriggerUnit() end	-- (native)
 
@@ -3961,8 +3997,8 @@ function GetItemUserData(whichItem) end	-- (native)
 function SetItemUserData(whichItem, data) end	-- (native)
 
 -- ============================================================================
---  Facing arguments are specified in degrees
 
+--  Facing arguments are specified in degrees
 ---@param id player
 ---@param unitid integer
 ---@param x number
@@ -4327,6 +4363,7 @@ function GetUnitPointValue(whichUnit) end	-- (native)
 function GetUnitPointValueByType(unitType) end	-- (native)
 
 -- native        SetUnitPointValueByType takes integer unitType, integer newPointValue returns nothing
+
 ---@param whichUnit unit
 ---@param whichItem item
 ---@return boolean
@@ -5169,7 +5206,6 @@ function RemovePlayer(whichPlayer, gameResult) end	-- (native)
 
 --  Used to store hero level data for the scorescreen
 --  before units are moved to neutral passive in melee games
-
 ---@param whichPlayer player
 function CachePlayerHeroData(whichPlayer) end	-- (native)
 
@@ -6696,8 +6732,8 @@ function IsTimerDialogDisplayed(whichDialog) end	-- (native)
 function TimerDialogSetRealTimeRemaining(whichDialog, timeRemaining) end	-- (native)
 
 -- ============================================================================
---  Create a leaderboard object
 
+--  Create a leaderboard object
 ---@return leaderboard
 function CreateLeaderboard() end	-- (native)
 
@@ -6830,8 +6866,8 @@ function LeaderboardSetItemLabelColor(lb, whichItem, red, green, blue, alpha) en
 function LeaderboardSetItemValueColor(lb, whichItem, red, green, blue, alpha) end	-- (native)
 
 -- ============================================================================
---  Create a multiboard object
 
+--  Create a multiboard object
 ---@return multiboard
 function CreateMultiboard() end	-- (native)
 
@@ -6949,7 +6985,6 @@ function MultiboardSetItemIcon(mbi, iconFileName) end	-- (native)
 
 --  meant to unequivocally suspend display of existing and
 --  subsequently displayed multiboards
-
 ---@param flag boolean
 function MultiboardSuppressDisplay(flag) end	-- (native)
 
@@ -7905,6 +7940,7 @@ function RecycleGuardPosition(hUnit) end	-- (native)
 function RemoveAllGuardPositions(num) end	-- (native)
 
 -- ============================================================================
+
 ---@param cheatStr string
 function Cheat(cheatStr) end	-- (native)
 
@@ -7943,6 +7979,7 @@ function Preloader(filename) end	-- (native)
 function BlzHideCinematicPanels(enable) end	-- (native)
 
 --  Automation Test
+
 ---@param testType string
 function AutomationSetTestType(testType) end	-- (native)
 
@@ -7954,6 +7991,7 @@ function AutomationTestEnd() end	-- (native)
 function AutomationTestingFinished() end	-- (native)
 
 --  JAPI Functions
+
 ---@return number
 function BlzGetTriggerPlayerMouseX() end	-- (native)
 
@@ -8834,6 +8872,7 @@ function BlzPauseUnitEx(whichUnit, flag) end	-- (native)
 
 --  native BlzFourCC2S                                 takes integer value returns string
 --  native BlzS2FourCC                                 takes string value returns integer
+
 ---@param whichUnit unit
 ---@param facingAngle number
 function BlzSetUnitFacingEx(whichUnit, facingAngle) end	-- (native)
@@ -8855,6 +8894,7 @@ function CreateLearnCommandButtonEffect(abilityId) end	-- (native)
 function DestroyCommandButtonEffect(whichEffect) end	-- (native)
 
 --  Bit Operations
+
 ---@param x integer
 ---@param y integer
 ---@return integer
@@ -8871,7 +8911,9 @@ function BlzBitAnd(x, y) end	-- (native)
 function BlzBitXor(x, y) end	-- (native)
 
 --  Intanced Object Operations
+
 --  Ability
+
 ---@param whichAbility ability
 ---@param whichField abilitybooleanfield
 ---@return boolean
@@ -9197,6 +9239,7 @@ function BlzSetUnitRealField(whichUnit, whichField, value) end	-- (native)
 function BlzSetUnitStringField(whichUnit, whichField, value) end	-- (native)
 
 --  Unit Weapon
+
 ---@param whichUnit unit
 ---@param whichField unitweaponbooleanfield
 ---@param index integer
@@ -9250,6 +9293,7 @@ function BlzSetUnitWeaponRealField(whichUnit, whichField, index, value) end	-- (
 function BlzSetUnitWeaponStringField(whichUnit, whichField, index, value) end	-- (native)
 
 --  Skin
+
 ---@param whichUnit unit
 ---@return integer
 function BlzGetUnitSkin(whichUnit) end	-- (native)
@@ -9259,6 +9303,7 @@ function BlzGetUnitSkin(whichUnit) end	-- (native)
 function BlzGetItemSkin(whichItem) end	-- (native)
 
 --  native BlzGetDestructableSkin                         takes destructable whichDestructable returns integer
+
 ---@param whichUnit unit
 ---@param skinId integer
 function BlzSetUnitSkin(whichUnit, skinId) end	-- (native)
@@ -9268,6 +9313,7 @@ function BlzSetUnitSkin(whichUnit, skinId) end	-- (native)
 function BlzSetItemSkin(whichItem, skinId) end	-- (native)
 
 --  native BlzSetDestructableSkin                         takes destructable whichDestructable, integer skinId returns nothing
+
 ---@param itemid integer
 ---@param x number
 ---@param y number
@@ -9405,4 +9451,3 @@ function BlzUnitClearOrders(whichUnit, onlyQueued) end	-- (native)
 ---@param whichUnit unit
 ---@param clearQueue boolean
 function BlzUnitForceStopOrder(whichUnit, clearQueue) end	-- (native)
-
