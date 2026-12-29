@@ -1,4 +1,4 @@
-"""Build api/common*.lua, api/Blizzard*.lua and api/HiddenNatives*.lua.
+"""Build api/common.lua, api/Blizzard.lua and api/HiddenNatives.lua.
 
 Everything comes from the sources, in this order:
 
@@ -30,9 +30,9 @@ import refine_docs
 ROOT = Path(__file__).resolve().parent.parent
 FILES = {
     # lua file: (game script, jassdoc file)
-    "common.1.33.v3.lua": ("common.j", "common.j"),
-    "Blizzard.1.33.v3.lua": ("blizzard.j", "Blizzard.j"),
-    "HiddenNatives.1.33.v3.lua": (None, None),  # see hidden_sources
+    "common.lua": ("common.j", "common.j"),
+    "Blizzard.lua": ("blizzard.j", "Blizzard.j"),
+    "HiddenNatives.lua": (None, None),  # see hidden_sources
 }
 # The rest of common.ai only works in AI scripts.
 AI_NATIVES = ["UnitAlive", "GetUnitGoldCost", "GetUnitWoodCost", "GetUnitBuildTime", "GetPlayerUnitTypeCount"]

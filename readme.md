@@ -6,9 +6,9 @@ type checking in any editor with [LuaLS](https://luals.github.io/), e.g. VS Code
 
 | In `api/` | Contents |
 | --- | --- |
-| `common.*.lua` | natives, types and constants of `common.j` |
-| `Blizzard.*.lua` | BJ functions and `bj_` globals of `blizzard.j`, with their Lua bodies |
-| `HiddenNatives.*.lua` | natives missing from both, e.g. `FourCC`, and useful ones from `common.ai` |
+| `common.lua` | natives, types and constants of `common.j` |
+| `Blizzard.lua` | BJ functions and `bj_` globals of `blizzard.j`, with their Lua bodies |
+| `HiddenNatives.lua` | natives missing from both, e.g. `FourCC`, and useful ones from `common.ai` |
 | `id/` | ids of units, items, abilities, buffs, orders, tiles and weather |
 | `assets/`, `constants/` | paths of models, icons, textures and sounds; animations, attachment points, frame names |
 

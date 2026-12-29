@@ -1,7 +1,7 @@
 """Translate JASS function bodies and constant expressions to Lua.
 
 Covers the JASS subset used by Blizzard.j. Output follows the conventions of
-the existing api/Blizzard*.lua (originally produced by cjass2lua).
+the existing api/Blizzard.lua (originally produced by cjass2lua).
 """
 
 from __future__ import annotations
