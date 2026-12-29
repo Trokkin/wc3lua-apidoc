@@ -19,7 +19,10 @@ TOKEN = re.compile(
     )""",
     re.X,
 )
-KEYWORDS = {"and", "or", "not", "null", "true", "false", "function"}
+PRIMITIVES = {
+    "integer": "integer", "real": "number", "boolean": "boolean",
+    "string": "string", "code": "function",
+}
 LUA_RESERVED = {
     "and", "break", "do", "else", "elseif", "end", "false", "for", "function",
     "goto", "if", "in", "local", "nil", "not", "or", "repeat", "return", "then",

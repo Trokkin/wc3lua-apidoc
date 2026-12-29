@@ -1,3 +1,5 @@
+"""Convert the id, asset and constant lists of WurstStdlib2 to Lua tables in api/."""
+
 import re
 import urllib.request
 from pathlib import Path
@@ -38,12 +40,12 @@ CONST = re.compile(r"^([ \t]*)static constant\s+")
 DOC = re.compile(r"(?ms)^([ \t]*)/\*\*(.*?)\*/")
 
 
-def fetch(name):
+def fetch(name: str) -> str:
     with urllib.request.urlopen(f"{URL}/{name}.wurst", timeout=30) as r:
         return r.read().decode()
 
 
-def docs_to_lua(source):
+def docs_to_lua(source: str) -> str:
     def replace(match):
         indent, body = match.groups()
         lines = [line.strip().lstrip("*").strip() for line in body.splitlines()]
@@ -51,7 +53,7 @@ def docs_to_lua(source):
     return DOC.sub(replace, source)
 
 
-def transpile(source, root_name=None):
+def transpile(source: str, root_name: str | None = None) -> str:
     source = docs_to_lua(source)
     out, classes = [], []
     disabled_indent = None
@@ -107,14 +109,14 @@ def transpile(source, root_name=None):
         class_indent = classes.pop()
         out.append(" " * class_indent + ("}," if classes else "}"))
 
-    prefix = "---@meta\n" + (\
-        "Model = Model or {}\n" if root_name and root_name.startswith("Model.") \
-        else "Ids = Ids or {}\n" if root_name and root_name.startswith("Ids.") \
-        else "")
-    return prefix + "\n".join(out).strip() + "\n"
+    header = "---@meta\n"
+    if root_name and "." in root_name:
+        parent = root_name.split(".")[0]
+        header += f"{parent} = {parent} or {{}}\n"
+    return header + "\n".join(out).strip() + "\n"
 
 
-def animations(source):
+def animations(source: str) -> str:
     source = source.replace(
         "tuple animationData(int idx, real duration)",
         "---@param id integer\n---@param duration number\n"
@@ -123,14 +125,18 @@ def animations(source):
     return transpile(source, "Model.Animation")
 
 
-def write(relative, content):
+def write(relative: str, content: str):
     path = OUT / relative
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8", newline="\n")
     print(path)
 
 
-for source, output, root_name in FILES:
-    write(output, transpile(fetch(source), root_name))
+def main():
+    for source, output, root_name in FILES:
+        write(output, transpile(fetch(source), root_name))
+    write("assets/ModelAnimations.lua", animations(fetch("UnitAnimations")))
 
-write("assets/ModelAnimations.lua", animations(fetch("UnitAnimations")))
+
+if __name__ == "__main__":
+    main()

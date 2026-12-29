@@ -53,7 +53,7 @@ The game files are not included in this repo.
 `scripts` and `ui` folders to `src/scripts` and `src/ui`, and `_locales/enus/ui` to `src/ui/en_us`.
 2. Update jassdoc: `git submodule update --init --remote src/jassdoc`.
 3. Run `python tools/update_api.py --game-version <version>`. It stops if a correction no longer applies.
-4. Look through `similar_paragraphs`, `text_lost` and `copied_text_not_at_owner` in `generated/update_report.json`: these need a human decision.
+4. Look through `similar_paragraphs` and `text_lost` in `generated/update_report.json`: these need a human decision.
 
 `HiddenNatives`, `id/`, `assets/` and `constants/` are not updated by this script.
 How docs are shared between functions is described at the top of `tools/refine_docs.py`.
@@ -64,7 +64,7 @@ These come from the internet, not from the game files, so they are as recent as 
 
 - `python tools/fetch_wurst_refs.py` converts the latest WurstStdlib2 files to Lua.
 It writes everything in `id/`, `assets/` and `constants/`, except `OrderIds.lua`.
-- `python tools/fetchOrderIds.py` writes `id/OrderIds.lua` from the spreadsheet.
+- `python tools/fetch_order_ids.py` writes `id/OrderIds.lua` from the spreadsheet.
 It reads columns by letter, so check the result if the spreadsheet's layout changes.
 
 Both overwrite the files, so don't edit them by hand. Review the git diff: names and IDs can also disappear upstream.
