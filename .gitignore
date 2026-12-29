@@ -1,3 +1,8 @@
 src/triggerdata.txt
 src/triggerstrings.txt
-api/wc3_ui/
+backup_api/
+generated/
+src/ui
+src/units
+src/scripts
+__pycache__/

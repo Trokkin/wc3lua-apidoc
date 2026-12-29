@@ -11,13 +11,14 @@ def get_query(sheet_id: str, query: dict[str, int | str]) -> str:
 
 
 ORDER_ID_SHEET_ID = "10hNbIwFr4-y90pS5R9olWNT6lmD8-iZcBOafck58Xm4"
+# F and G hold usages in one particular map.
 ORDER_ID_QUERY = {
     "gid": 0,
-    "range": "A2:F",
+    "range": "A2:H",
     "tqx": "out:csv",
-    "tq": "select A, B, C, D, E, F where C<>'' or D<>'' or E<>'' or F<>''",
+    "tq": "select A, B, C, D, E, H where C<>'' or D<>'' or E<>'' or H<>''",
 }
-OUTPUT_PATH = Path("id/OrderIds.lua")
+OUTPUT_PATH = Path(__file__).resolve().parent.parent / "api/id/OrderIds.lua"
 
 
 url = get_query(ORDER_ID_SHEET_ID, ORDER_ID_QUERY)

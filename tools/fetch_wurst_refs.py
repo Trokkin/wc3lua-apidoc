@@ -3,7 +3,7 @@ import urllib.request
 from pathlib import Path
 
 URL = "https://raw.githubusercontent.com/wurstscript/WurstStdlib2/master/wurst/_wurst/assets"
-OUT = Path(__file__).resolve().parent
+OUT = Path(__file__).resolve().parent.parent / "api"
 
 FILES = [
     # source, output, top-level Wurst class -> Lua table
