@@ -281,6 +281,12 @@ function SyncSelections() end
 ---@add Always shows fully opaque text, regardless of alpha value set.
 function DisplayTextToPlayer(toPlayer, x, y, message) end
 
+---@add **Note:** Default `(red,green,blue)` of the game's own pings: normal `(0,255,0)`, attack `(255,0,0)`, advisor `(255,255,0)`, waypoint `(255,255,255)`.
+function PingMinimapEx(x, y, duration, red, green, blue, extraEffects) end
+
+---@add **Note:** Default `(red,green,blue)` of selection circles: friend `(0,255,0)`, neutral `(255,255,0)`, enemy `(255,0,0)`.
+function AddIndicator(whichWidget, red, green, blue, alpha) end
+
 ---@see LeaderboardResizeBJ to fit the board to its items afterwards, like `LeaderboardAddItemBJ` does.
 function LeaderboardAddItem(lb, label, value, p) end
 

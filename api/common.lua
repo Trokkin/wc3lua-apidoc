@@ -18193,6 +18193,9 @@ function UnitAddIndicator(whichUnit, red, green, blue, alpha) end	-- (native)
 --- **Note:** The size of the indicator depends on a widget's selection size. To modify this, you
 --- must edit the object editor field of the widget listed as "Art - Selection Size".
 ---
+--- **Note:** Default `(red,green,blue)` of selection circles:
+--- friend `(0,255,0)`, neutral `(255,255,0)`, enemy `(255,0,0)`.
+---
 ---@see UnitAddIndicatorBJ
 ---@see DestructableAddIndicatorBJ
 ---@see SetImageType for more.
@@ -18242,6 +18245,9 @@ function PingMinimap(x, y, duration) end	-- (native)
 --- **Note:** There can only be 16 pings at a time. When a new one is created but there are already
 --- 16, the oldest will be deleted in favor of the new one. This includes user pings: user pings can
 --- be deleted by this function and user pings can overwrite scripted pings.
+---
+--- **Note:** Default `(red,green,blue)` of the game's own pings: normal `(0,255,0)`, attack
+--- `(255,0,0)`, advisor `(255,255,0)`, waypoint `(255,255,255)`.
 ---
 --- **Patch:** 1.07.
 ---@param x number = `GetLocationX(GetRectCenter)`. horizontal world coordinate of the ping.
